@@ -4,4 +4,4 @@ Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo,
 
 | date | file | idea | hook | music | media id |
 |---|---|---|---|---|---|
-| 2026-12-18 | reel-no-resistor.mp4 | LED wired with no resistor, circuit check flags E102 and explains why | you forgot the resistor. again. | Mixkit 234 (from 20s) | pending |
+| 2026-12-18 | reel-no-resistor.mp4 | LED wired with no resistor, circuit check flags E102 and explains why | you forgot the resistor. again. | Mixkit 234 (from 20s) | reel 18028001696954392, story 18587729017074881 |
