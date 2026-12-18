@@ -1,0 +1,7 @@
+# Posted reels log
+
+Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo, reel-websites, reel-wheel, reel-ohm-ep1, ohm-ep2, ohm-date, ugc-1, ugc-2.
+
+| date | file | idea | hook | music | media id |
+|---|---|---|---|---|---|
+| 2026-12-18 | reel-no-resistor.mp4 | LED wired with no resistor, circuit check flags E102 and explains why | you forgot the resistor. again. | Mixkit 234 (from 20s) | pending |
