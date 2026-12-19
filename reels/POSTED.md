@@ -5,4 +5,4 @@ Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo,
 | date | file | idea | hook | music | media id |
 |---|---|---|---|---|---|
 | 2026-12-18 | reel-no-resistor.mp4 | LED wired with no resistor, circuit check flags E102 and explains why | you forgot the resistor. again. | Mixkit 234 (from 20s) | reel 18028001696954392, story 18587729017074881 |
-| 2026-12-19 | reel-pot-dimmer.mp4 | potentiometer dimmer demo: knob sweep fades LED in 2D, then same circuit running in 3D | dimming an LED with zero parts on my desk | Mixkit 738 (from 20s) | pending |
+| 2026-12-19 | reel-pot-dimmer.mp4 | potentiometer dimmer demo: knob sweep fades LED in 2D, then same circuit running in 3D | dimming an LED with zero parts on my desk | Mixkit 738 (from 20s) | reel 18123481015998521, story 18024926597976911 |
