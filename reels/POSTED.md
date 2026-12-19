@@ -6,3 +6,4 @@ Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo,
 |---|---|---|---|---|---|
 | 2026-12-18 | reel-no-resistor.mp4 | LED wired with no resistor, circuit check flags E102 and explains why | you forgot the resistor. again. | Mixkit 234 (from 20s) | reel 18028001696954392, story 18587729017074881 |
 | 2026-12-19 | reel-pot-dimmer.mp4 | potentiometer dimmer demo: knob sweep fades LED in 2D, then same circuit running in 3D | dimming an LED with zero parts on my desk | Mixkit 738 (from 20s) | reel 18123481015998521, story 18024926597976911 |
+| 2026-12-19 | reel-parking-sensor.mp4 | distance alarm demo: HC-SR04 slider dragged 400cm to 12cm, buzzer goes off; light cyan dot-grid bg, split canvas + slider cards | i built a parking sensor with zero parts | Mixkit 167 electronic (from 20s) | reel 17877346824640509, story 18097247351289987 |
