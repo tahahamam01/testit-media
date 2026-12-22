@@ -1,6 +1,6 @@
 # Posted reels log
 
-Owner-approved format (2026-12-22): motion-graphics ad on a desk monitor. Use it for about one post in three, always with a new story, words and music. Kit and steps: kits/desk-ad/README.md
+Owner instruction (2026-12-22): make the daily reels full-screen motion graphics, engaging, always a new story. Kit and steps: kits/fullscreen/README.md. This replaces plain screen recordings as the default. Do not use the desk monitor version (kits/desk-ad) unless the owner asks.
 
 
 Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo, reel-websites, reel-wheel, reel-ohm-ep1, ohm-ep2, ohm-date, ugc-1, ugc-2.
