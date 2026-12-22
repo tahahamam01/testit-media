@@ -14,3 +14,5 @@ What makes it engaging:
 - Keep text between y=200 and y=1600 (Instagram's buttons cover the rest).
 - End on the wordmark, testitlab.xyz and "comment TESTIT for the free Arduino guide".
 - Be truthful: only show errors TESTIT really gives. They are E102 LED without resistor, E201 missing ground, E301 pin conflict, W101 floating input, E401 motor without a driver, E402-E405 and W401/W403 for L293D wiring. It does NOT detect a backwards LED. No made-up statistics.
+
+`example-code-quiz.html` is a second example (reels/reel-code-quiz.mp4): code card, A/B/C options, countdown bar, glowing LED row. The owner wants 3 posts a day, so check the log for what already went out the same day.
