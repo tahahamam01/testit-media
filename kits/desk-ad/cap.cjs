@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:400}});
+const F='fonts/inter-latin-700-normal.woff2';
+const fs=require('fs');for(const [n,l] of [['c1',['POV: you make an ad for','your own Arduino simulator']],['c2',['comment TESTIT','for the free Arduino guide']]]){
+fs.writeFileSync('c.html',`<style>@font-face{font-family:I;src:url(${F})}body{margin:0;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 52px I;letter-spacing:-.02em;color:#111}div{background:#fff;padding:12px 30px;border-radius:18px;margin-top:-10px;filter:drop-shadow(0 3px 10px #0002)}div{position:relative}div:first-child{z-index:2;filter:none}div:first-child span{position:relative}</style>`+l.map(x=>`<div>${x}</div>`).join(''));
+await p.goto('file://'+process.cwd()+'/c.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:n+'.png',omitBackground:true})}await b.close()})()
