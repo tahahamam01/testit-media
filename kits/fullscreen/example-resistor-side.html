@@ -1,0 +1,72 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.3334,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+const mark=o=>g(at(540,1590,.62),wm(()=>1,INK,AC),o),full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const CA='#7a4dff',CB='#ff7a1a',LR='#ff3140';
+// loop path: 13 (left) -> down -> LED -> up -> GND (right)
+const PTS=[[-170,110],[-170,640],[-34,640],[-34,430],[34,430],[34,640],[170,640],[170,110]];
+const SEG=PTS.slice(1).map((p,i)=>Math.hypot(p[0]-PTS[i][0],p[1]-PTS[i][1])),TOT=SEG.reduce((a,b)=>a+b);
+const on=d=>{d=((d%TOT)+TOT)%TOT;for(let i=0;i<SEG.length;i++){if(d<=SEG[i]){const k=d/SEG[i];return[mix(PTS[i][0],PTS[i+1][0],k),mix(PTS[i][1],PTS[i+1][1],k),i]}d-=SEG[i]}return[0,0,0]};
+const ln=(d,c,w=16)=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round />`;
+const res=(x,y,s=1,o=1)=>g(at(x,y,s),`<rect x=-33 y=-96 width=66 height=192 rx=28 fill="#c99f63"/><rect x=-33 y=-96 width=66 height=192 rx=28 fill="#e9c68d" transform="translate(-3 -4)"/>`+[['#d5202c',-58],['#d5202c',-24],['#7a4420',10],['#d9a520',56]].map(([c,yy])=>`<rect x=-36 y=${yy} width=66 height=17 fill="${c}"/>`).join(''),o);
+// k: glow 0..1, dead: 0..1
+const led=(k,dead=0)=>{const col=dead?`rgb(${mix(255,72,dead)},${mix(49,66,dead)},${mix(64,66,dead)})`:LR;
+ return (k>0?`<circle cy=320 r=${260} fill="url(#gl)" opacity=${cl(k)} />`:'')+`<path d="M-76 418V306A76 76 0 0 1 76 306V418Z" fill="${col}" opacity=${dead?1:.55+.45*cl(k)} /><path d="M-48 400V310A46 46 0 0 1 -18 268" fill=none stroke="#fff" stroke-width=13 stroke-linecap=round opacity=${.65*(1-dead*.7)} /><rect x=-90 y=408 width=180 height=34 rx=9 fill="${col}"/><rect x=-90 y=408 width=180 height=34 rx=9 fill="#000" opacity=.14 />`};
+// side: -1 resistor before, 1 after, 0 none
+const loop=(b,o)=>{const {side,k=0,flow=0,dead=0,rk=1,ry=0}=o;
+ let c=ln('M-170 110V616Q-170 640 -146 640H-58Q-34 640 -34 616V600','#e5303f')+ln('M170 110V616Q170 640 146 640H58Q34 640 34 616V600','#333a43')+ln('M-34 430V606','#aeb7c1',12)+ln('M34 430V606','#aeb7c1',12);
+ if(flow>0)for(let i=0;i<22;i++){const [x,y]=on(i*TOT/22+b*46);if(y<432)if(Math.abs(x)<40)continue;c+=`<circle cx=${x} cy=${y} r=10 fill="#fff" stroke="${INK}" stroke-width=4 opacity=${flow} />`}
+ c+=led(k,dead);
+ if(side)c+=res(side*170,360+ry,rk>0?rk:0,o.ro??1);
+ c+=`<rect x=-232 y=8 width=464 height=136 rx=26 fill="#08798f"/><rect x=-232 y=0 width=464 height=136 rx=26 fill="${AC}"/><rect x=-206 y=84 width=412 height=40 rx=8 fill="${INK}"/>`+[-170,-102,-34,34,102,170].map(x=>`<circle cx=${x} cy=104 r=${Math.abs(x)==170?11:7} fill="${Math.abs(x)==170?'#fff':'#59626d'}"/>`).join('')+`<text x=-170 y=66 text-anchor=middle font-size=50 fill="#fff">13</text><text x=158 y=66 text-anchor=middle font-size=50 fill="#fff">GND</text>`;
+ return c};
+const pill=(x,y,txt,c,s=1,z=54,w=null)=>{w=w||txt.length*z*.56+56;return g(at(x,y,s),`<rect x=${-w/2} y=${-z*.8} width=${w} height=${z*1.6} rx=${z*.5} fill="${c}"/><text y=${z*.35} text-anchor=middle font-size=${z} fill="#fff">${txt}</text>`)};
+function draw(t){const b=t/P,beat=Math.exp(-(b%2)*2.4);let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=14 stdDeviation=18 flood-color="#0b3040" flood-opacity=.28 /></filter><radialGradient id=gl><stop offset=0 stop-color="${LR}" stop-opacity=.6 /><stop offset=.5 stop-color="${LR}" stop-opacity=.2 /><stop offset=1 stop-color="${LR}" stop-opacity=0 /></radialGradient></defs>`;
+ if(b<18){
+  const win=b>=12,w=spr(u(b,12,13.4)),lit=win?cl((b-12)*4):0;
+  h+=full('#fff')+`<rect width=540 height=1920 fill="#efe9ff"/><rect x=540 width=540 height=1920 fill="#fff0e2"/>`+dots('#fff',.95,540,1000,((b%4)/4)*1500,t*36);
+  if(b<4)h+=g(at(540,0,1),`<text y=315 text-anchor=middle font-size=152 fill="${INK}">which LED</text><text y=470 text-anchor=middle font-size=152 fill="${INK}">is <tspan fill="${LR}">safe?</tspan></text>`);
+  else if(b<8)h+=slam(b,['resistor before','or after?'],315,132,4,99,INK,{before:CA,'after?':CB});
+  else if(!win){const n=Math.floor(b)-8;h+=g(at(540,440,1+.25*(1-out(b%1))),`<text text-anchor=middle font-size=${n?310:180} y=${n?30:0} fill="${INK}">${['pick one','3','2','1'][n]}</text>`)}
+  else h+=g(at(540,430,.6+.4*w),`<text text-anchor=middle font-size=330 fill="${INK}">both.</text>`);
+  [-1,1].forEach((sd,i)=>{const x=i?810:270,f=b>=4&&b<8?(Math.floor(b/2)%2==i?1:0):0,hop=b<4?.1*Math.exp(-((b%2))*3):f*.14*Math.exp(-(b%2)*1.6);
+   h+=g(at(x,690+(win?-12*beat:0),1.08),loop(b,{side:sd,rk:1+hop*1.4,k:lit*(.85+.15*beat),flow:lit}));
+   h+=pill(x,580,i?'B':'A',i?CB:CA,1+hop,78,120);
+   const q=spr(u(b,i?6:4,i?7.2:5.2));
+   if(b>=4)h+=pill(x,1470,i?'after':'before',i?CB:CA,Math.max(.001,q),64)});
+  if(win){const q=(b-12)*P;for(let i=0;i<54;i++){const a=i*2.4,v=700+(i*137%700);h+=`<rect x=-13 y=-9 width=26 height=18 rx=4 fill="${[CA,AM,CY,CB,'#3ee07f'][i%5]}" opacity=${1-u(q,.6,1.1)} transform="translate(${540+Math.cos(a)*v*q*1.2} ${600+Math.sin(a)*v*q+900*q*q}) rotate(${i*50+q*500})"/>`}
+   h+=`<rect width=1080 height=1920 fill="#fff" opacity=${.85*(1-u(b,12,12.8))} />`}
+  h+=mark(.32);
+ }else if(b<34){
+  const sw=b>=26,gone=io(u(b,26,27.4)),die=u(b,29,30),k=sw?(b<27.4?1+.3*gone:b<29?1.3:1.3*(1-die)*(Math.sin(b*40)>0?1:.35)):1;
+  const zoom=1.4+.03*beat*(b<29?1:0),bad=u(b,28,28.4);
+  h+=full(sw?'#fff6f6':'#f1fbfd')+dots(sw?'#ffc9cd':'#b5dfe9',.6,540,1000,((b-18)%4)*420,t*36);
+  if(!sw)h+=slam(b,b<22?["it's one loop."]:['same current','everywhere.'],b<22?390:310,b<22?150:142,b<22?18:22,b<22?22:26,INK,{one:AC,'loop.':AC,'everywhere.':AC});
+  else h+=slam(b,b<30?['but no','resistor?']:['your LED','can burn out.'],310,b<30?160:148,b<30?26:30,b<30?30:99,INK,{'resistor?':LR,burn:LR,'out.':LR});
+  const sx=b>29&&b<30?Math.sin(b*60)*7*(1-die):0;
+  h+=g(at(540+sx,540,zoom),loop(b*(b>=27.4&&b<29?1:1),{side:-1,ro:1-gone,ry:gone*420,k:Math.max(0,k),flow:b<27.2||b<29&&b>27.2?1:1-die,dead:die}));
+  if(!sw)[[540-238,1285,22.8],[540+238,1285,24]].forEach(([x,y,a],i)=>{if(b>=a)h+=pill(x,y,'14 mA',INK,Math.max(.001,spr(u(b,a,a+1.2))),58)});
+  if(b>=29.4)for(let i=0;i<9;i++){const q=((b-29.4)*.35+i/9)%1,l=u(b,29.4,30.4);h+=`<circle cx=${540+Math.sin(i*2.1+q*4)*55} cy=${880-q*300} r=${24+q*62} fill="#8a939d" opacity=${.34*(1-q)*l} />`}
+  if(b>=30.6){const e=spr(u(b,30.6,31.8));h+=g(at(540,1425,Math.max(.001,e)),`<rect x=-440 y=-92 width=880 height=184 rx=40 fill="#fff" stroke="${RD}" stroke-width=8 filter="url(#sh)"/><rect x=-404 y=-52 width=230 height=104 rx=26 fill="${RD}"/><text x=-289 y=23 text-anchor=middle font-size=66 fill="#fff">E102</text><text x=-144 y=-8 font-size=50 fill="${INK}">LED without</text><text x=-144 y=48 font-size=50 fill="${INK}">a resistor</text>`)}
+  h+=mark(.32)+`<rect width=1080 height=1920 fill="#fff" opacity=${1-u(b,18,18.6)} />`;
+ }else{
+  h+=full('#fff')+`<rect x=${-540*io(u(b,34,35))} width=540 height=1920 fill="#efe9ff"/><rect x=${540+540*io(u(b,34,35))} width=540 height=1920 fill="#fff0e2"/>`+dots('#b5dfe9',.6,540,600,(b-34)*420,t*30);
+  h+=g(at(540,560,1.72),wm(i=>spr(u(b,34.2+i*.13,35.4+i*.13)),INK,AC));
+  const k=out(u(b,35,35.9)),e=spr(u(b,35.6,36.9));
+  h+=g(`translate(540 ${mix(830,800,k)})`,`<text text-anchor=middle font-size=66 fill="${INK}" style="font-weight:600">make mistakes here, free</text><text y=96 text-anchor=middle font-size=76 fill="${AC}">testitlab.xyz</text>`,k);
+  h+=g(at(540,1150,Math.max(.001,e)*(1+beat*.03)),`<rect x=-440 y=-150 width=880 height=300 rx=60 fill="${INK}" filter="url(#sh)"/><text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text><text y=74 text-anchor=middle font-size=54 fill="#fff" style="font-weight:600;letter-spacing:-.02em">for the free Arduino guide</text>`);
+ }
+ s_.innerHTML=h}
+</script>
