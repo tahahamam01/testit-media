@@ -1,0 +1,72 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+.m text{font-family:M;font-weight:500;letter-spacing:0}</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.375,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+const cursor=(x,y,s=1)=>g(at(x,y,s*3.6),`<path d="M0 0L0 26L6.4 20.2L10.6 30L15 28.2L10.8 18.6L19.4 18.2Z" fill="#fff" stroke="${INK}" stroke-width=2 stroke-linejoin=round />`,1,'filter="url(#sh)"');
+
+
+// LED race: A delay(200)/delay(200) against B delay(100)/delay(400), real time, first to 10 blinks
+const mark=(o,y=1575)=>g(at(540,y,.62),wm(()=>1,INK,AC),o),CA='#ff4b3e',CB='#2f6bff',GO=12,R=[{c:CA,on:.2,off:.2,y:500,n:'A'},{c:CB,on:.1,off:.4,y:1300,n:'B'}];
+const full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const lit=(r,s)=>s<0||s>=4?0:(s+1e-6)%(r.on+r.off)<r.on?1:0,cnt=(r,s)=>Math.floor((cl(s,0,4)+1e-6)/(r.on+r.off));
+// LED, 220 ohm resistor and two board pins
+const rig=(c,k)=>`<circle cy=-90 r=250 fill="${c}" opacity=${.16*k} /><circle cy=-90 r=165 fill="${c}" opacity=${.24*k} /><path d="M-26 0V200M26 0V200" stroke="#8a94a0" stroke-width=12 /><rect x=4 y=55 width=44 height=112 rx=18 fill="#e9cfa0"/><rect x=4 y=76 width=44 height=12 fill="#d8432f"/><rect x=4 y=102 width=44 height=12 fill="#d8432f"/><rect x=4 y=128 width=44 height=12 fill="#7a4a21"/><path d="M-68 0V-100A68 68 0 0 1 68 -100V0Z" fill="${c}" opacity=${.4+.6*k} /><rect x=-80 y=-12 width=160 height=30 rx=9 fill="${c}" opacity=${.6+.4*k} /><path d="M-36 -96A38 38 0 0 1 -6 -136" stroke="#fff" stroke-width=12 fill=none stroke-linecap=round opacity=${.45+.5*k} />${k?'<circle cy=-86 r=32 fill="#fff" opacity=.85 />':''}<rect x=-125 y=190 width=250 height=112 rx=26 fill="${AC}"/><rect x=-60 y=199 width=120 height=34 rx=8 fill="#0b0d10"/><circle cx=-26 cy=216 r=8 fill="#e8edf2"/><circle cx=26 cy=216 r=8 fill="#e8edf2"/><text x=-52 y=280 text-anchor=middle font-size=36 fill="#fff" letter-spacing=0>GND</text><text x=36 y=280 text-anchor=middle font-size=40 fill="#fff">9</text>`;
+const ln=(n,p)=>{let x=0;return p.map(([t,c])=>{const r=`<text x=${x*26.4} y=${n*72} font-size=44 fill="${c}">${t.replace(/ /g,'&#160;')}</text>`;x+=t.length;return r}).join('')};
+const code=(r,hl)=>{const W='#eef1f5',F=CY,N=AM,M='#ff8be6',d=[r.on,r.off].map(v=>String(Math.round(v*1000)));
+ return `<rect x=-325 y=-190 width=650 height=380 rx=40 fill="${INK}" filter="url(#sh)"/><rect x=-306 y=${hl?92:-52} width=612 height=66 rx=14 fill="${r.c}" opacity=.5 />`+g('translate(-290 -78)',ln(0,[['digitalWrite',F],['(9, ',W],['HIGH',M],[');',W]])+ln(1,[['delay',F],['(',W],[d[0],N],[');',W]])+ln(2,[['digitalWrite',F],['(9, ',W],['LOW',M],[');',W]])+ln(3,[['delay',F],['(',W],[d[1],N],[');',W]]),1,'class=m')};
+const badge=(r,x,y,s=1)=>g(at(x,y,s),`<circle r=62 fill="${r.c}" stroke="#fff" stroke-width=10 /><text y=26 text-anchor=middle font-size=74 fill="#fff">${r.n}</text>`);
+const band=(txt,o={})=>g(at(540,925,o.s||1,-3),`<rect x=-700 y=-100 width=1400 height=200 fill="${o.f||INK}" filter="url(#sh)"/><text y=${(o.z||120)*.35} text-anchor=middle font-size=${o.z||120} fill="#fff">${txt}</text>`);
+function draw(t){const b=t/P,s=(b-GO)*P;let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=14 stdDeviation=18 flood-color="#0b3040" flood-opacity=.28 /></filter></defs>`;const beat=Math.exp(-(b%2)*2.4);
+ if(b<25){
+  const race=io(u(b,11.3,12.1)),win=b>=GO+4/P,w=spr(u(b,GO+4/P,GO+4/P+1.4));
+  const ka=lit(R[0],s),kb=lit(R[1],s),push=win?90*w:0;
+  h+=full('#fff1ee')+`<rect y=${925+push} width=1080 height=1100 fill="#ebf1ff"/>`+`<rect width=1080 height=925 fill="${CA}" opacity=${.13*ka+(win?.16*w:0)} /><rect y=${925+push} width=1080 height=1000 fill="${CB}" opacity=${.13*kb} />`+dots('#ffffff',.9,540,925,((b%4)/4)*1500,t*36);
+  R.forEach((r,i)=>{const k=i?kb:ka,n=cnt(r,s),pop=s>0&&s<4?Math.exp(-((s%(r.on+r.off))*9)):0,demo=b<10.9&&Math.floor(b/2)%2==i?1:0;
+   const e=b<1?1+.06*(1-out(b)):1,dy=win?(i?30:20)*w:0,dim=win&&i?1-.45*cl(w):1;
+   let c=g(at(185,-20,1.12),rig(r.c,win?(i?0:1):k));
+   if(race<1)c+=g(at(690+race*900,20,e*(1+.035*demo)),code(r,b%4>=2))+badge(r,372+race*900,-182);
+   if(race>0){const x=690+(1-race)*900;
+    c+=badge(r,x-265,-150,.9)+`<text x=${x+20} y=110 text-anchor=middle font-size=${(win&&!i?410:360)*(1+.09*pop)} fill="${INK}">${n}</text>`;
+    for(let j=0;j<10;j++)c+=`<rect x=${x-318+j*64} y=180 width=52 height=52 rx=15 fill="${j<n?r.c:'#fff'}" stroke="${r.c}" stroke-width=6 stroke-opacity=${j<n?1:.35} />`}
+   h+=g(`translate(0 ${r.y+dy})`,c,dim)});
+  if(b<4)h+=band('first to 10 blinks',{s:1+.03*beat+(b<1?.08*(1-out(b)):0),z:116});
+  else if(b<8)h+=band(`who wins, <tspan fill="#ff9d94">A</tspan> or <tspan fill="#8fb1ff">B</tspan>?`,{s:1+.1*(1-out(u(b,4,4.8)))+.03*beat,z:112});
+  else if(b<GO){const n=Math.floor(b)-8;h+=band(['pick one','3','2','1'][n],{s:1+.22*(1-out(b%1)),z:n?170:130})}
+  else if(!win)h+=band(b<13.2?'go':s.toFixed(2)+' s',{s:1+.25*(1-out(u(b,12,12.8))),z:b<13.2?170:140});
+  else h+=g(`translate(0 ${90*w})`,band('A wins, 10 to 8',{f:CA,s:1+.14*(1-cl(w)),z:122}));
+  if(win){const q=(b-GO-4/P)*P;for(let i=0;i<46;i++){const a=i*2.4,v=700+(i*137%600);h+=`<rect x=-13 y=-9 width=26 height=18 rx=4 fill="${[CA,AM,CY,CB,'#3ee07f'][i%5]}" opacity=${1-u(q,.5,.87)} transform="translate(${540+Math.cos(a)*v*q*1.2} ${560+Math.sin(a)*v*q+900*q*q}) rotate(${i*50+q*500})"/>`}}
+  h+=mark(.32,1640);
+  if(b>=GO&&b<13)h+=`<rect width=1080 height=1920 fill="#fff" opacity=${.8*(1-u(b,12,12.7))} />`;
+ }else if(b<33){
+  h+=full('#fff')+dots('#b5dfe9',.6,540,1000,((b-25)%4)*420,t*36);
+  h+=slam(b,['a blink is','on + off.'],330,160,25,99,INK,{'on':AC,'off.':AC});
+  const S=1.72; // px per ms
+  R.forEach((r,i)=>{const a=26.6+i*1.6,y=[700,1080][i],on=r.on*1000,off=r.off*1000,k1=out(u(b,a,a+.8)),k2=out(u(b,a+.6,a+1.4)),k3=spr(u(b,a+1.2,a+2.3)),x0=110;
+   if(b<a)return;
+   h+=badge(r,x0+40,y-85,.85*cl(k1*2))+g('',`<text x=${x0+120} y=${y-60} font-size=74 fill="${INK}">${on} + ${off} = <tspan fill="${r.c}">${on+off} ms</tspan></text>`,cl(k3));
+   h+=`<rect x=${x0} y=${y} width=${on*S*k1} height=150 rx=22 fill="${r.c}"/>`+(k2>0?`<rect x=${x0+on*S+5} y=${y+5} width=${Math.max(1,(off*S-10)*k2)} height=140 rx=20 fill="#fff" stroke="${r.c}" stroke-width=8 />`:'');
+   h+=g('',`<text x=${x0+on*S/2} y=${y+94} text-anchor=middle font-size=60 fill="#fff">on</text><text x=${x0+on*S+off*S/2} y=${y+94} text-anchor=middle font-size=60 fill="${r.c}">off</text>`,cl(k3))});
+  const q=out(u(b,30.2,31));if(q>0)h+=g(at(540,mix(1500,1420,q)),`<text text-anchor=middle font-size=100 fill="${INK}">did you pick B?</text>`,q);
+  h+=mark(.32)+`<rect width=1080 height=1920 fill="#fff" opacity=${1-u(b,25,25.5)} />`;
+ }else{
+  const q=io(u(b,33,34));
+  h+=full('#fff')+dots('#b5dfe9',.6,540,600,(b-33)*420,t*30)+`<rect y=${-960-960*q+960} width=1080 height=960 fill="${CA}" opacity=${1-q} /><rect y=${960+960*q} width=1080 height=960 fill="${CB}" opacity=${1-q} />`;
+  h+=g(at(540,560,1.72),wm(i=>spr(u(b,33.2+i*.13,34.4+i*.13)),INK,AC));
+  const k=out(u(b,34,34.9)),e=spr(u(b,34.6,35.9));
+  h+=g(`translate(540 ${mix(800,770,k)})`,`<text text-anchor=middle font-size=68 fill="${INK}" style="font-weight:600">run your own race, free</text><text y=92 text-anchor=middle font-size=72 fill="${AC}">testitlab.xyz</text>`,k);
+  h+=g(at(540,1110,e*(1+beat*.03)),`<rect x=-440 y=-150 width=880 height=300 rx=60 fill="${INK}" filter="url(#sh)"/><text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text><text y=74 text-anchor=middle font-size=54 fill="#fff" style="font-weight:600;letter-spacing:-.02em">for the free Arduino guide</text>`);
+  R.forEach((r,i)=>{const on=(t%(r.on+r.off))<r.on;h+=`<circle cx=${470+i*140} cy=1390 r=${on?44:36} fill="${r.c}" opacity=${e*(on?1:.25)} />`});
+ }
+ s_.innerHTML=h}
+</script>

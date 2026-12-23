@@ -26,3 +26,7 @@ Watermark (owner's rule, 2026-12-23): every Reel carries the TESTIT wordmark, sm
 Something to promote: testitlab.xyz has 12 free Arduino lessons and a final project at https://testitlab.xyz/#/lessons. A Reel can teach one lesson and end with "lesson N is free at testitlab.xyz".
 
 Story type to use at most once a day: "fix one problem, the next one shows up". The recipe is at the end of kits/blender3d/README.md.
+
+`example-blink-race.html` is a fourth example (reel-blink-race.mp4): split-screen race with live counters; the race starts on the music drop.
+
+Music note (2026-12-23): the Mixkit listing page can answer 429 with a bot check. Direct files at assets.mixkit.co/music/<id>/<id>.mp3 still worked; 270 (P=.3335) and 285 (P=.4) are unused and available.
