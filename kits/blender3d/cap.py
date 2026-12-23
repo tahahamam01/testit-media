@@ -5,7 +5,7 @@ src,out,a,b,st=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]); os.makedirs(out,
 FP={w:(lambda s,w=w:ImageFont.truetype(f'inter{w}.ttf',s)) for w in(600,800)}
 CAP=[(0,1.55,'put wheels on *two motors*,'),(1.6,3,'and you get a *robot*.'),(3.05,4.65,'except it just *sits there*.'),(4.75,6.45,'so give it a *battery*.'),(6.55,7.95,'now it *moves*...'),(8.05,9.25,"but it *can't stop*."),
 (9.35,11.45,'so add a *motor driver*.'),(11.55,13.65,'now it can *stop*,|*reverse* and *turn*.'),(13.75,15.05,'but it has no idea *when*.'),(15.15,17.25,'so give it a *brain*.'),(17.35,19.15,'now it follows *your code*.'),(19.75,20.65,"but it's *blind*."),
-(20.75,22.65,'so give it *eyes*.'),(22.8,24.4,'it *hears* the wall,'),(24.4,25.95,'stops, and *turns away*.'),(26.05,27.6,'*now* you got a robot.')]
+(20.75,22.65,'so give it *eyes*.'),(22.8,24.0,'it *hears* the wall,'),(24.0,25.95,'stops, and *turns away*.'),(26.05,27.6,'*now* you got a robot.')]
 LB=json.load(open('labels.json')); f1=FP[800](71); f2=FP[800](34)
 out3=lambda x:1-(1-x)**3
 def words(d,y,s,k):

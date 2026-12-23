@@ -10,6 +10,8 @@
 
 Too slow for the scheduled posts; make these by hand. Never reuse the same film: change the story and the build.
 
+`aud.py` cuts a narration (`vo.mp3`) into lines, places each on its scene and dips the music under it. An AI voice needs `is_ai_generated: true` when posting. The scheduled posts stay without a voice.
+
 ## The story recipe (works in the flat 2D kit too)
 
 Learned from a viral robot-arm video the owner likes (2026-12-23). Take the idea, never its scenes or words.
