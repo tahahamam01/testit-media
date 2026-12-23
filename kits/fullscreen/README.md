@@ -24,3 +24,5 @@ Hosting: main is over jsDelivr's 50 MB limit. Do NOT commit new MP4s to main. Ru
 Watermark (owner's rule, 2026-12-23): every Reel carries the TESTIT wordmark, small, centred at about y=1575, very faint (opacity about .3, see `mark()` in example-course.html), until the end card shows the real logo.
 
 Something to promote: testitlab.xyz has 12 free Arduino lessons and a final project at https://testitlab.xyz/#/lessons. A Reel can teach one lesson and end with "lesson N is free at testitlab.xyz".
+
+Story type to use at most once a day: "fix one problem, the next one shows up". The recipe is at the end of kits/blender3d/README.md.
