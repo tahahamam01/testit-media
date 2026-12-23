@@ -8,9 +8,16 @@
     v/bin/python car.py fin 576 1024 10 0 662 1   # final frames, about 90 min on 4 cores: run in the background, it resumes
     v/bin/python cap.py fin cap 0 738 1           # then ffmpeg at 24 fps with music
 
-Too slow for the scheduled posts; make these by hand. Never reuse the same film: change the story and the build.
+## Making a new film in a scheduled run (15 to 20 seconds)
 
-`aud.py` cuts a narration (`vo.mp3`) into lines, places each on its scene and dips the music under it. An AI voice needs `is_ai_generated: true` when posting. The scheduled posts stay without a voice.
+- Work in a copy outside the repo. Keep from `car.py`: the materials, the helpers (box, cyl, ball, text, wire), the lights, the render settings, `look()`, `snap()`, `bump()`. Replace: the object between "the car" and "the room", the room colours and props, and all of `pose(t)`. Set `END`. In `cap.py` replace `CAP`, every 662 and the end-card frame.
+- NEVER reuse the robot car film. New machine, new room colours, new story each time (robot arm, line follower, automatic door, plant waterer, parking gate, fan, radar, alarm, traffic light, walking robot...).
+- Write the voice first, then time `pose(t)` to it. See kits/voice.
+- Check stills of 6 moments, then a tiny preview of the motion, before the real render.
+- Time 3 real frames first. Total render must stay under about 70 minutes (480 frames at 8 s each on 4 cores). If it is slower, use fewer samples or a smaller size. Run it in the background and wait for it; it resumes if it stops.
+- If Blender won't install or the film doesn't look good, tell the same story with kits/fullscreen instead, with the voice.
+
+`aud.py` cuts a narration (`vo.mp3`) into lines, places each on its scene and dips the music under it. An AI voice needs `is_ai_generated: true` when posting. For new films use kits/voice/mix.py.
 
 ## The story recipe (works in the flat 2D kit too)
 

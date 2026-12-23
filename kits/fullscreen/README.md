@@ -32,3 +32,5 @@ Story type to use at most once a day: "fix one problem, the next one shows up". 
 Music note (2026-12-23): the Mixkit listing page can answer 429 with a bot check. Direct files at assets.mixkit.co/music/<id>/<id>.mp3 still worked; 285 (P=.4) is unused and available (270 was used on 2026-12-23).
 
 `example-resistor-side.html` is a fifth example (reel-resistor-side.mp4): this-or-that with two wire loops, moving current dots, a burnt LED and an error card.
+
+Voice (2026-12-23): the owner wants the voice in most Reels. See kits/voice/README.md. Time the scenes to the voice first, then to the beat.

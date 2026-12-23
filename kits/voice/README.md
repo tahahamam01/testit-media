@@ -1,0 +1,12 @@
+# Voice for Reels (the owner loves it, 2026-12-23)
+One voice for the whole account: ElevenLabs v3 "Chris", through the aitopia connector.
+
+1. Write the script like someone telling a friend: short lines, contractions, a small surprise. Read it once for truth.
+2. Price it with `dryRun: true`, then generate ONCE: `generate_audio`, selectedModelId `elevenlabs/v3`, input `{"voice":"Chris","stability":0.5,"timestamps":true}`. Start with a tag such as `[casual, amused]` and put `[pause]` between lines so they can be cut apart.
+   Cost: about 1 credit per 200 characters, tags included, rounded up. The account gets 10 free credits a day for ALL runs. Never retry a paid run just to get a nicer take, never spend more than 2 on one Reel.
+3. `python3 mix.py lines vo.mp3` lists the chunks. Match them to the script in order (a long line can split in two), choose when each starts, and time the scenes to them.
+4. `python3 mix.py mix vo.mp3 music.mp3 plan.json aud.m4a` places the lines and dips the music. It refuses overlapping lines.
+5. Captions show the same words as the voice. Say "test it" in the script for TESTIT.
+6. Post the Reel with `is_ai_generated: true` (Instagram asks for the label on realistic AI voices).
+
+No credits, or the aitopia tools are missing: make the Reel without a voice, with captions and music, and say so in the summary.
