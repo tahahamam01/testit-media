@@ -16,3 +16,11 @@ What makes it engaging:
 - Be truthful: only show errors TESTIT really gives. They are E102 LED without resistor, E201 missing ground, E301 pin conflict, W101 floating input, E401 motor without a driver, E402-E405 and W401/W403 for L293D wiring. It does NOT detect a backwards LED. No made-up statistics.
 
 `example-code-quiz.html` is a second example (reels/reel-code-quiz.mp4): code card, A/B/C options, countdown bar, glowing LED row. The owner wants 3 posts a day, so check the log for what already went out the same day.
+
+`example-course.html` is a third example (reel-course.mp4): 12 mini scenes in 8 seconds, one per 2 beats, then a gate that opens.
+
+Hosting: main is over jsDelivr's 50 MB limit. Do NOT commit new MP4s to main. Run `./host.sh /path/to/reel.mp4` from the repo root: it pushes the video on its own branch and prints the URL to post.
+
+Watermark (owner's rule, 2026-12-23): every Reel carries the TESTIT wordmark, small, centred at about y=1575, very faint (opacity about .3, see `mark()` in example-course.html), until the end card shows the real logo.
+
+Something to promote: testitlab.xyz has 12 free Arduino lessons and a final project at https://testitlab.xyz/#/lessons. A Reel can teach one lesson and end with "lesson N is free at testitlab.xyz".

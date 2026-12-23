@@ -22,3 +22,7 @@ Earlier files (before this log): reel-launch, reel-meme, reel-robot, reel-servo,
 | 2026-12-23 | reel-echo-quiz.mp4 | full-screen motion graphics: how an HC-SR04 sees. blinking sensor, one screams / one listens, ping flies to a box and back, A/B/C quiz on 1160 µs = 20 cm (not 40, it went there and back), cm = us / 58 (kit: kits/fullscreen) | these aren't eyes. | Mixkit 371 hip-hop (from 29.83s, P=.4615) | reel 17942292768415513, story 18129680681317985 |
 
 Hosting note (2026-12-23): main is over jsDelivr's 50 MB package limit, so new commits on main return 403. The echo quiz was served from a standalone commit holding only that MP4, on branch claude/festive-goodall-kbpol7. Main needs old videos removed (owner's decision) before its jsDelivr links work again.
+
+| 2026-12-23 | reel-course.mp4 (branch host/reel-course) | full-screen motion graphics: promo for the 12 free lessons. dashed empty board, "learn it anyway", 12 mini scenes in 8 s with a progress bar, a gate opens for a car, end card (example: kits/fullscreen/example-course.html) | no arduino? | Mixkit 369 hip-hop (from 13.28s, P=.3215) | reel 17923866081495650, story 17917030197570685 |
+
+Hosting, watermark and what to promote: see the end of kits/fullscreen/README.md (use ./host.sh, not main, for new MP4s).
