@@ -11,3 +11,5 @@ One voice for the whole account: ElevenLabs v3 "Chris", through the aitopia conn
 6. Post the Reel with `is_ai_generated: true` (Instagram asks for the label on realistic AI voices).
 
 OWNER'S RULE (2026-12-24, newer than the routine's stored prompt): NO Reel or Story without the voice. Check for the aitopia tools and the credits FIRST, before making anything. If the tools are missing or the credits are used up, post nothing, and notify the owner: say which one it is, and that aitopia has to be added under Connectors in the routine if the tools are missing.
+
+Cheaper (2026-12-24): one recording with the lines of TWO Reels (290 characters, no timestamps, ending from cta.mp3) cost 2 credits in total. Separate recordings cost 2 to 3 each. Put several Reels in one recording when you can.
