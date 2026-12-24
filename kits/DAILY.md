@@ -20,11 +20,13 @@ What the types mean:
 - 3D ROBOT STORY: real 3D made with Blender in the spirit of reel-robot-car ("put wheels on two motors, and you get a robot. except it just sits there..."): a machine built part by part, every fix shows the next problem. 15 to 20 seconds. Follow kits/blender3d/README.md, always a new machine, a new room and a new story.
 - FLAT ROBOT STORY: the same story recipe (end of kits/blender3d/README.md) drawn with kits/fullscreen, 12 to 15 seconds, a different machine from the day's 3D ones.
 
-VOICE (the owner's rule, 2026-12-24: NO REEL AND NO STORY WITHOUT THE VOICE)
-- Before making anything, check that the aitopia tools exist and read get_credit_balance. Tools missing, or fewer than 3 credits left: make nothing, post nothing, and tell the owner which one it is. (Tools missing: aitopia has to be added under Connectors in this scheduled task.)
-- Follow kits/voice/README.md (ElevenLabs v3 "Chris"). Generate once per Reel. A run really costs 2 to 3 credits, more than the estimate says. Never buy credits, never retry a limited or failed run.
-- If AITOPIA answers that generation is limited, stop, post nothing, and pass its message on to the owner.
-- Write it the way a person talks to a friend. Post with is_ai_generated true.
+VOICE (the owner's rule: NO REEL AND NO STORY WITHOUT THE VOICE)
+- The voices for all 8 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
+- FIRST: check that "date" in day.json is today in Africa/Casablanca and that your slot is in it. If not: make nothing, post nothing, and tell the owner today's recording is missing.
+- `python3 kits/voice/day.py plan kits/voice/today/day.json SLOT` prints your lines with start and end times. Your Reel tells exactly that idea and says exactly those lines, in that order, ending line included. Don't generate any voice yourself.
+- Put [start, end, at] of each line in a plan.json and mix with kits/voice/mix.py, using today/vo.mp3. Time the scenes to the voice. Captions show the same words.
+- If a line turns out to be false or can't be shown, leave that line out rather than post something wrong.
+- Post with is_ai_generated true.
 
 ACCOUNT / POSTING (Windsor.ai connector)
 - Instagram account id: 17841458210321280.

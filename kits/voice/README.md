@@ -10,6 +10,12 @@ One voice for the whole account: ElevenLabs v3 "Chris", through the aitopia conn
 5. Captions show the same words as the voice. Say "test it" in the script for TESTIT.
 6. Post the Reel with `is_ai_generated: true` (Instagram asks for the label on realistic AI voices).
 
-OWNER'S RULE (2026-12-24, newer than the routine's stored prompt): NO Reel or Story without the voice. Check for the aitopia tools and the credits FIRST, before making anything. If the tools are missing or the credits are used up, post nothing, and notify the owner: say which one it is, and that aitopia has to be added under Connectors in the routine if the tools are missing.
+OWNER'S RULE (2026-12-24): NO Reel or Story without the voice.
 
-Cheaper (2026-12-24): one recording with the lines of TWO Reels (290 characters, no timestamps, ending from cta.mp3) cost 2 credits in total. Separate recordings cost 2 to 3 each. Put several Reels in one recording when you can.
+# The morning recording (one recording for all 8 Reels)
+Done every morning by the owner's main session, the only one with the aitopia tools. The posting runs only use the result.
+1. `git pull`. Read kits/DAILY.md (today's plan by slot) and the last 16 rows of reels/POSTED.md. Think of 8 new ideas, all different from each other and from the log.
+2. Write kits/voice/today/day.json: date (Africa/Casablanca) and for each slot type, idea (2 sentences: what is shown, which parts, which pins, what is the payoff), hook, lines. Slots 6 and 7: 8 to 10 short lines. The others: 4 to 6. No ending line, it is added. Under about 900 characters in all. Every line must be true.
+3. `python3 day.py text today/day.json` gives the text. dryRun, read the balance, then generate ONCE (elevenlabs/v3, `{"voice":"Chris","stability":0.5}`). If the estimate is above the balance minus 1, shorten the lines of slots 8, 5 and 4 first. Never retry a paid or limited run by yourself.
+4. Download it to a scratch folder, `python3 day.py cut today/day.json raw.mp3`, and read the list: each length must fit its words (about 14 characters a second). Tested on two recordings, all lines right.
+5. Commit today/ to main (it replaces yesterday's) and push.
