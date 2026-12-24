@@ -36,3 +36,5 @@ Music note (2026-12-23): the Mixkit listing page can answer 429 with a bot check
 Voice (2026-12-23): the owner wants the voice in most Reels. See kits/voice/README.md. Time the scenes to the voice first, then to the beat.
 
 `example-ctrl-z.html` is a sixth example (reel-ctrl-z.mp4): keycaps, a burnt LED, wires that draw and undo, motor and pin-conflict drawings, error cards. TESTIT really has Undo on Ctrl+Z.
+
+`example-flat-3d.html` is a seventh example (reel-flat-3d.mp4): a flat circuit that pops into real 3D (three.js, no Blender, about a minute to render). The 3D model (Uno, breadboard, LED, servo, wires) is in `example-flat-3d.scene.js`: `npm i three@0.160 esbuild`, `npx esbuild example-flat-3d.scene.js --bundle --format=iife --minify --outfile=bundle.js`, then render with `ren-3d.cjs` (4th argument = a comma list of frames for a quick look). `render3({el,az,d,...,k})` sets the camera and the height k (keep k at .03 or more, lower makes the labels flicker).
