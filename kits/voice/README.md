@@ -9,4 +9,4 @@ One voice for the whole account: ElevenLabs v3 "Chris", through the aitopia conn
 5. Captions show the same words as the voice. Say "test it" in the script for TESTIT.
 6. Post the Reel with `is_ai_generated: true` (Instagram asks for the label on realistic AI voices).
 
-No credits, or the aitopia tools are missing: make the Reel without a voice, with captions and music, and say so in the summary.
+OWNER'S RULE (2026-12-24, newer than the routine's stored prompt): NO Reel or Story without the voice. Check for the aitopia tools and the credits FIRST, before making anything. If the tools are missing or the credits are used up, post nothing, and notify the owner: say which one it is, and that aitopia has to be added under Connectors in the routine if the tools are missing.
