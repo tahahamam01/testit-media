@@ -38,3 +38,8 @@ Hosting, watermark and what to promote: see the end of kits/fullscreen/README.md
 
 OWNER'S RULE (2026-12-24, newer than the routine's stored prompt): never post a Reel or Story without the voice. No aitopia tools or no credits = post nothing and notify the owner. See kits/voice/README.md.
 
+| 2026-12-24 | reel-ctrl-z-voice.mp4 (branch host/reel-ctrl-z-voice) | REPOST of reel-ctrl-z with the voice (owner's request; the owner deletes the silent one by hand) | same | same | reel 18187468666432397, story 18155053657566186 |
+| 2026-12-24 | reel-haunted-button-voice.mp4 (branch host/reel-haunted-button-voice) | REPOST of reel-haunted-button with the voice | same | same | reel 18131260960927631, story 18106452320552474 |
+| 2026-12-24 | reel-gift-tree-voice.mp4 (branch host/reel-gift-tree-voice) | REPOST of reel-gift-tree with the voice | same | same | reel 17971208465979545, story 18112794665245509 |
+
+Still to repost with the voice, only when the owner says so (AITOPIA limited the account on 2026-12-24): reel-flat-3d, reel-breadboard-xray.
