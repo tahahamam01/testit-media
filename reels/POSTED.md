@@ -29,3 +29,5 @@ Hosting note (2026-12-23): main is over jsDelivr's 50 MB package limit, so new c
 | 2026-12-23 | reel-resistor-side.mp4 (branch host/reel-resistor-side) | type: this or that / myth. full-screen motion graphics, split violet / orange screen: pin 13 loop with the resistor before vs after the LED, 3-2-1, both light up, one loop = same current (14 mA each side, 220 ohm), then no resistor: LED burns, E102 (example: kits/fullscreen/example-resistor-side.html) | which LED is safe? | Mixkit 270 (from 28.0s, P=.3334) | reel 18104980913439102, story 18212867188375044 |
 
 Hosting, watermark and what to promote: see the end of kits/fullscreen/README.md (use ./host.sh, not main, for new MP4s).
+
+| 2026-12-24 | reel-ctrl-z.mp4 (branch host/reel-ctrl-z) | slot 1, MARKETING. full-screen motion graphics: burnt LED on a peach desk, ctrl+Z keys do nothing, then TESTIT: three wiring mistakes flagged (E102, E401, E301) and undone with ctrl+Z, "3 mistakes. 0 parts burnt.", right build runs. voice: no, aitopia tools missing (example: kits/fullscreen/example-ctrl-z.html) | real life has no ctrl+Z. | Mixkit 285 (from 19.23s, P=.4) | reel 18130266952902784, story 17987113632070009 |
