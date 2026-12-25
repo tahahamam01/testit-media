@@ -48,3 +48,5 @@ Voice (2026-12-23): the owner wants the voice in most Reels. See kits/voice/READ
 `example-receipt.html` is an eleventh example (reel-receipt.mp4): a printed receipt that tears, detailed Uno / HC-SR04 / servo drawings with real pin headers and wires that reach the right pins, a browser tab with a run button. Track 288 is now used (quiet break before its drop at 25.9s).
 
 `example-robot-arm.html` is a twelfth example (reel-robot-arm.mp4): a jointed arm with inverse kinematics (`ik(x,y,wrist)` and the KEY pose list), cables that follow the arm, four servos on a separate 5 V supply with common GND, a claw that carries a box. Track 272 is now used. Trap: write `opacity=${x} />` with a space, without it the tag never closes and the next shapes vanish.
+
+`example-led-legs.html` is a thirteenth example (reel-led-legs.mp4): a giant LED with one camera (`CAM` key list) that zooms along its legs and pulls back into a full circuit, colour wipes per scene. Track 286 is now used (quiet until its drop at 9.31s). Unused track checked: 280 (P=.528).
