@@ -9,7 +9,7 @@ src=open(os.path.join(H,'mix.py')).read().split("if sys.argv[1]=='lines'")[0]; e
 cmd,f=A[1],A[2]; J=json.load(open(f)); S=J['slots']; order=sorted(S,key=int)
 L=[(s,i,t) for s in order for i,t in enumerate(S[s]['lines'])]
 if cmd=='text':
-    T='[casual] '+' [long pause] '.join(' [pause] '.join(S[s]['lines']) for s in order); print(T); print(len(T),'characters',len(L),'lines',file=sys.stderr)
+    T='[casual] '+' [pause] '.join(' [pause] '.join(S[s]['lines']) for s in order); print(T); print(len(T),'characters',len(L),'lines',file=sys.stderr)
 elif cmd=='cut':
     raw=A[3]; C=chunks(raw); n,m=len(C),len(L)
     if n<m: sys.exit(f'only {n} chunks for {m} lines: two lines run together, cut by hand')
