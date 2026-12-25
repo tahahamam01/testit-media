@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.5334,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+
+const full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+// reel-robot-arm: t in seconds, timed to the voice
+const OR='#ff7a1a',OD='#d95f08',BG='#d9d0ff',BN='#3a2c8f',RED='#e5303f',BLK='#333a43',C9='#ff9d1e',C10='#8a4dff',C11='#18b67a',C6='#ff2bd6';
+const FIX=3.0,GRB=5.95,CLW=7.45,END=11.3;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle';
+const ln=(d,c,p=1,w=11)=>p<=0?'':`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${p} 2"/>`;
+const PINX={'11':-96,'10':-58,'9':-20,'6':106};
+const uno=(on,hi)=>{let c=R(-290,-122,580,260,24,'#08798f')+R(-290,-130,580,260,24,AC)+R(-318,-86,86,76,8,'#c3ccd5')+R(-306,44,96,62,10,INK);
+ c+=R(-228,-124,344,36,6,INK)+R(74,-124,202,36,6,INK);
+ for(let i=0;i<8;i++)c+=`<circle cx=${-210+i*38} cy=-106 r=6 fill="#6a747f"/>`;
+ for(let i=0;i<6;i++)c+=`<circle cx=${68+i*38} cy=-106 r=6 fill="#6a747f"/>`;
+ c+=R(-90,86,292,36,6,INK);for(let i=0;i<7;i++)c+=`<circle cx=${-70+i*42} cy=104 r=6 fill="#6a747f"/>`;
+ for(const [l,x] of Object.entries(PINX))c+=`<circle cx=${x} cy=-106 r=9 fill="#fff"/>`+T(x,-54,30,'#fff',l,MID);
+ c+=`<circle cx=98 cy=104 r=9 fill="#fff"/>`+T(98,72,28,'#fff','GND',MID);
+ c+=R(-20,-22,250,58,8,INK)+T(-180,30,56,'#fff','UNO')+`<circle cx=252 cy=20 r=10 fill="${on?'#7dff8a':'#066275'}"/>`;return c};
+const supply=on=>R(-130,-98,260,212,24,'#1f2329')+R(-130,-106,260,212,24,INK)+[[-40,-90,'+',RED],[40,-90,'−','#6a747f'],[40,90,'−','#6a747f']].map(([x,y,l,c])=>`<circle cx=${x} cy=${y} r=15 fill="${c}"/><circle cx=${x} cy=${y} r=6 fill="#fff"/>`+T(x+(l=='+'?-34:36),y+13,40,'#fff',l,MID)).join('')+T(0,6,76,'#fff','5 V',MID)+T(0,48,34,'#9aa5b1','servo power',MID)+`<circle cx=-88 cy=82 r=9 fill="${on?'#7dff8a':'#454d57'}"/>`;
+// arm: absolute angles in degrees, y down, -90 is straight up
+const SH=[400,1022],L=[260,240],D=Math.PI/180,pol=(p,a,l)=>[p[0]+Math.cos(a*D)*l,p[1]+Math.sin(a*D)*l];
+const ik=(x,y,w)=>{const dx=x-SH[0],dy=y-SH[1],d=Math.hypot(dx,dy),A=Math.acos((L[0]**2+d*d-L[1]**2)/(2*L[0]*d)),a=Math.atan2(dy,dx)-A,ex=SH[0]+Math.cos(a)*L[0],ey=SH[1]+Math.sin(a)*L[0];return[a/D,Math.atan2(y-ey,x-ex)/D,w]};
+const UP=[-90,-90,-90],REST=ik(650,760,20),HOV=ik(790,870,90),TCH=ik(790,955,90),HIGH=ik(620,690,90),W1=[-120,-50,10],W2=[-70,-125,-160];
+const KEY=[[0,UP],[4.25,UP],[4.7,W1],[5.15,W2],[5.7,REST],[5.95,REST],[6.3,HOV],[6.5,TCH],[6.62,TCH],[6.82,HOV],[7.02,TCH],[7.14,TCH],[7.5,REST],[8.55,REST],[8.95,HOV],[9.2,TCH],[9.5,TCH],[9.95,HOV],[10.5,HIGH],[99,HIGH]];
+const sm=x=>x*x*(3-2*x),pose=t=>{let i=0;while(KEY[i+1][0]<=t)i++;const k=sm(u(t,KEY[i][0],KEY[i+1][0]));return KEY[i][1].map((a,j)=>mix(a,KEY[i+1][1][j],k))};
+const shd=(a,b,w=58)=>`<path d="M${a}L${b}" stroke="${OD}" stroke-width=${w} stroke-linecap=round transform="translate(7 5)"/>`;
+const link=(a,b,w=58)=>`<path d="M${a}L${b}" stroke="${OR}" stroke-width=${w} stroke-linecap=round />`;
+const sv=(r,l,c)=>g(`rotate(${r})`,R(-66,-40,132,80,14,'#27527f')+R(-52,-40,104,80,14,'#3572b0')+`<circle r=33 fill="#fff" stroke="${INK}" stroke-width=6 />`)+T(0,12,l.length>1?34:38,c,l,MID);
+const box=R(-50,-50,100,100,10,'#c98d4e')+R(-50,-50,100,26,10,'#b87b3c')+R(-11,-50,22,100,0,'#22e3ff');
+const say=(t,a,z,lines,s,hl,y)=>{if(t<a||t>=z)return'';const k=a<=0?1:out(u(t,a,a+.28));return g(at(540,y+(1-k)*45,.9+.1*k),lines.map((l,i)=>T(0,i*s*1.0,s,INK,l.split(' ').map(w=>`<tspan fill="${hl[w]||INK}">${w}</tspan>`).join('&#160;'),MID)).join(''),k)};
+const tag=(x,y,s,c,l)=>s<=0?'':g(at(x,y,Math.max(.001,s)),R(-78,-32,156,64,32,c)+T(0,15,42,'#fff',l,MID));
+function draw(t){const beat=Math.exp(-((t%P)/P)*3.2);let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=12 stdDeviation=14 flood-color="#1c1150" flood-opacity=.28 /></filter></defs>`;
+ if(t<END){
+  const cam=1-io(u(t,FIX-.15,FIX+.6)),A=pose(t),E=pol(SH,A[0],L[0]),Wr=pol(E,A[1],L[1]),hasC=t>=CLW+.35;
+  h+=full(BG)+`<circle cx=720 cy=${800+cam*150} r=${430+beat*8} fill="#e8e2ff"/><circle cx=720 cy=${800+cam*150} r=${300+beat*14} fill="#f3efff"/>`;
+  // stiff try: the whole thing tips over its foot and falls back
+  const tip=t>1.65&&t<2.95?(t<2.35?15*sm(u(t,1.65,2.3)):15*(1-inn(u(t,2.35,2.62)))+(t>2.62?-4*Math.exp(-(t-2.62)*9)*Math.sin((t-2.62)*28):0)):0,str=t>1.75&&t<2.35?Math.sin(t*95)*.7:0;
+  const s1=[FIX+.1,FIX+.35,FIX+.6].map(a=>u(t,a,a+.4));
+  let c='';
+  c+=R(-600,1180,2300,1400,0,'#fbfaff')+R(-600,1180,2300,34,0,BN);
+  // electronics in the bench front
+  const el=spr(u(t,FIX+.25,FIX+1.0)),yy=(1-el)*700;
+  const W=(s,d,col,w)=>ln(d,col,io(u(t,s,s+.45)),w),w4=CLW+.55;
+  if(el>0){const on=t>4.2;
+   c+=g(at(400,1430+yy,.85),uno(on))+g(at(845,1430+yy,.9),supply(on));
+   const PW=[[3.75,'M318 1160V1340',C11],[3.7,'M351 1160V1340',C10],[3.65,'M383 1160V1340',C9],[w4,'M416 1160V1308H490V1340',C6],[3.85,'M450 1160V1274H809V1349',RED],[3.95,'M483 1160V1238H881V1349',BLK],[4.05,'M483 1518V1556H881V1511',BLK]];
+   PW.forEach(([s,d,col])=>c+=W(s,d,col));
+   if(t>4.3)PW.forEach(([s,d,col],i)=>{if(i!=3||t>w4+.45)c+=`<path d="${d}" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round stroke-dasharray="1 30" stroke-dashoffset=${(t-4.3)*150*(i==4?1:i>4?-1:1)} opacity=.9 />`});
+  }
+  // plinth with a face
+  let r='';const look=t<1.6?[7,-7]:t<3?[9,6]:t<5.9?[0,-10]:t<7.4?[10,2]:[8,-6],sad=(t>1.7&&t<3.2)||(t>6.4&&t<7.6),bl=(t%2.3)>2.18?.12:1;
+  const face=R(290,1050,220,130,26,BN)+R(312,1066,176,70,20,'#fff')+[342,458].map(x=>g(`translate(${x} 1106) scale(1 ${bl})`,`<circle r=24 fill="${INK}"/><circle cx=${look[0]} cy=${look[1]} r=9 fill="#fff"/>`)).join('')+(sad?`<path d="M306 1060H392L306 1100Z M494 1060H408L494 1100Z" fill="${BN}"/>`:'')+[318,351,383,416,450,483].map(x=>`<circle cx=${x} cy=1160 r=9 fill="#fff" opacity=${el} />`).join('');
+  const tipE=pol(Wr,A[2],hasC?58:78);r+=shd(SH,E)+shd(E,Wr)+shd(Wr,tipE)+link(SH,E)+link(E,Wr)+link(Wr,tipE);
+  // cables run down the arm, one signal colour per servo + red + dark
+  const off=(p,a,o)=>[p[0]-Math.sin(a*D)*o,p[1]+Math.cos(a*D)*o];
+  const cab=(js,o,col,k)=>k<=0?'':js.map(([p,q,a])=>ln(`M${off(p,a,o)}L${off(q,a,o)}`,col,k,5)).join('');
+  const ck=u(t,3.7,4.2),l1=[SH,E,A[0]],l2=[E,Wr,A[1]],kk=u(t,w4-.1,w4+.3);
+  r+=cab([l1,l2],-16,C11,ck)+cab([l1],-9,C10,ck)+cab([l1,l2],9,RED,ck)+cab([l1,l2],16,BLK,ck)+cab([l1,l2],0,C6,kk);
+  // claw on its own servo
+  const ce=u(t,CLW,CLW+.4),opn=t<9.2?(t>8&&t<8.45?.5+.5*Math.cos((t-8)/.45*2*Math.PI):1):1-sm(u(t,9.22,9.45));
+  const claw=ce>0?g(at(mix(1250,Wr[0],out(ce)),mix(500,Wr[1],out(ce)),1,A[2]+(1-out(ce))*200),R(96,-62,26,124,10,BN)+[1,-1].map(s=>g(`translate(108 ${s*mix(61,88,opn)})`,`<path d="M0 0H100L92 ${-s*10}" stroke="${BN}" stroke-width=22 fill=none stroke-linecap=round stroke-linejoin=round />`)).join('')+R(108-11,-99,22,198,11,BN)+g('translate(60 0)',g(`rotate(${-A[2]})`,`<circle r=39 fill="#3572b0"/><circle r=28 fill="#fff" stroke="${INK}" stroke-width=6 />`+T(0,13,36,C6,'6',MID)))):'';
+  const B0=[790,1130],held=t>=9.45,bp=held?pol(Wr,A[2],175):[B0[0],B0[1]],nud=(t>6.5&&t<6.62)||(t>7.02&&t<7.14)?3:0;
+  let bx=`<ellipse cx=${B0[0]} cy=1180 rx=${held?mix(56,30,u(bp[1],1130,870)):56} ry=9 fill="#1c1150" opacity=.25 />`+g(at(bp[0],bp[1]+nud,1,held?A[2]-90:0),box);
+  c+=bx;
+  // joints
+  const J=[[SH,'9',C9,A[0]+90],[E,'10',C10,A[1]+90],[Wr,'11',C11,A[2]+90]];
+  let jo='';J.forEach(([p,l,col,rot],i)=>{const k=out(s1[i]);if(s1[i]<=0)return;jo+=g(at(mix([-200,1300,-200][i],p[0],k),mix([700,500,300][i],p[1],k),1+.25*Math.sin(u(s1[i],.5,1)*Math.PI)*(1-k)*4,(1-k)*220),sv(rot,l,col))});
+  // tags so nobody has to guess what the numbers are
+  const tg=spr(u(t,3.95,4.35))*(1-u(t,4.45,4.6));
+  if(tg>0)J.forEach(([p,l,col])=>jo+=tag(p[0]+165,p[1]-0,tg,col,'pin '+l));
+  c+=`<g transform="rotate(${tip+str} 510 1180)">`+face+r+claw+jo+'</g>';
+  if(t>8.05&&t<8.6){const p=pol(Wr,A[2],60);c+=tag(p[0]+20,p[1]-150,spr(u(t,8.05,8.4)),C6,'pin 6')}
+  // a dashed line shows where it wants to go
+  if(t>.5&&t<2.9){const k=io(u(t,.6,1.5))*(1-u(t,2.6,2.9));c+=`<path d="M440 480C700 480 790 700 790 1030" fill=none stroke="${BN}" stroke-width=9 stroke-linecap=round stroke-dasharray="2 26" opacity=${k*.7} />`+g('translate(790 1040)',`<path d="M-24 -24L0 0L24 -24" fill=none stroke="${BN}" stroke-width=10 stroke-linecap=round stroke-linejoin=round />`,k*.7)}
+  h+=`<g transform="translate(540 ${1180+cam*250}) scale(${1+cam*.13}) translate(-540 -1180)">${c}</g>`;
+  if(t>10.1){const q=t-10.1;for(let i=0;i<40;i++){const a=i*2.4,v=500+(i*137%600);h+=`<rect x=-13 y=-9 width=26 height=18 rx=4 fill="${[C6,C9,CY,C10,C11][i%5]}" opacity=${1-u(q,.6,1.1)} transform="translate(${620+Math.cos(a)*v*q*1.2} ${800+Math.sin(a)*v*q+800*q*q}) rotate(${i*50+q*500})"/>`}}
+  const hy=cam*40;
+  h+=say(t,-1,1.55,['this is','an arm.'],190,{'arm.':OD},270+hy)+say(t,1.62,2.98,["but it can't",'bend.'],165,{'bend.':RD},260+hy)+say(t,3.0,4.4,['so add','servos.'],150,{'servos.':'#27639f'},225)+say(t,4.4,5.92,['now it bends.'],150,{'bends.':'#27639f'},330)+say(t,5.95,7.4,["but it can't",'grab.'],155,{'grab.':RD},250)+say(t,7.4,9.4,['so add','a claw.'],155,{'claw.':'#c2119f'},250)+say(t,9.45,END,['now this is','an arm.'],155,{'arm.':OD},250);
+  h+=g(at(540,1625,.42),wm(()=>1,INK,AC),.3);
+ }else{const e0=(t-END)/P;
+  h+=full('#fff')+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#f1edff"/>`+dots('#c9bdf5',.6,540,560,e0*420,t*30);
+  h+=g(at(540,520,1.72),wm(i=>spr(u(e0,.05+i*.1,1+i*.1)),INK,AC));
+  const k=out(u(e0,.7,1.5)),e=spr(u(e0,.5,1.6));
+  h+=g(`translate(540 ${mix(810,770,k)})`,T(0,0,66,INK,'build your robot in a browser.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1150,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK,'filter="url(#sh)"')+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+ }
+ s_.innerHTML=h}
+</script>

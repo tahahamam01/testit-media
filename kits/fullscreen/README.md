@@ -46,3 +46,5 @@ Voice (2026-12-23): the owner wants the voice in most Reels. See kits/voice/READ
 `example-breadboard-xray.html` is a tenth example (reel-breadboard-xray.mp4): a full breadboard with real hole columns, an x-ray of its metal strips, a camera that zooms to each section, current dots that follow the wires. In TESTIT the breadboard is only a visual part, so don't claim it simulates the strips. Track 284 is now used.
 
 `example-receipt.html` is an eleventh example (reel-receipt.mp4): a printed receipt that tears, detailed Uno / HC-SR04 / servo drawings with real pin headers and wires that reach the right pins, a browser tab with a run button. Track 288 is now used (quiet break before its drop at 25.9s).
+
+`example-robot-arm.html` is a twelfth example (reel-robot-arm.mp4): a jointed arm with inverse kinematics (`ik(x,y,wrist)` and the KEY pose list), cables that follow the arm, four servos on a separate 5 V supply with common GND, a claw that carries a box. Track 272 is now used. Trap: write `opacity=${x} />` with a space, without it the tag never closes and the next shapes vanish.
