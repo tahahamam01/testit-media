@@ -1,19 +1,26 @@
 # Daily run: the full brief
 The scheduled task reads this file every run.
 
-You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a free browser Arduino and robotics simulator: wire a circuit, write code, press run, and it explains wiring mistakes. It also has 12 free Arduino lessons and a final project at https://testitlab.xyz/#/lessons. The owner (Taha, Morocco) gave standing permission to post without asking. This task runs 8 times a day. Make and publish ONE high-quality Instagram Reel this run, then post the same video as a Story. Quality over quantity; keep token use low; don't do anything else.
+You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a free browser Arduino and robotics simulator: wire a circuit, write code, press run, and it explains wiring mistakes. It also has 12 free Arduino lessons and a final project at https://testitlab.xyz/#/lessons. The owner (Taha, Morocco) gave standing permission to post without asking. This task runs 15 times a day, every hour. Make and publish ONE high-quality Instagram Reel this run, then post the same video as a Story. Quality over quantity; keep token use low; don't do anything else.
 
-TODAY'S PLAN (the owner's rule, 8 a day since 2026-12-24)
-Find your slot from the current time in Africa/Casablanca (nearest start time), unless the run's extra text names one:
+TODAY'S PLAN (the owner's rule, 15 a day since 2026-12-25)
+Find your slot from the current time in Africa/Casablanca (nearest start time), unless the run's extra text names one. The type in today's day.json wins if it differs.
 - Slot 1 (08:47): MARKETING
-- Slot 2 (10:47): EDUCATIONAL
-- Slot 3 (12:47): EDUCATIONAL
-- Slot 4 (14:47): MARKETING
-- Slot 5 (16:47): EDUCATIONAL
-- Slot 6 (18:47): 3D ROBOT STORY
-- Slot 7 (20:47): 3D ROBOT STORY
-- Slot 8 (22:47): FLAT ROBOT STORY
-Every day one of slots 2, 3, 5, 6, 7, 8 becomes MARKETING instead. Which one: day of the month mod 6: 0 = slot 2, 1 = slot 3, 2 = slot 5, 3 = slot 6, 4 = slot 7, 5 = slot 8. If a robot story slot becomes marketing, keep its story style and make TESTIT the point of the story.
+- Slot 2 (09:47): EDUCATIONAL
+- Slot 3 (10:47): FLAT ROBOT STORY
+- Slot 4 (11:47): MARKETING
+- Slot 5 (12:47): EDUCATIONAL
+- Slot 6 (13:47): 3D ROBOT STORY
+- Slot 7 (14:47): MARKETING
+- Slot 8 (15:47): EDUCATIONAL
+- Slot 9 (16:47): FLAT ROBOT STORY
+- Slot 10 (17:47): MARKETING
+- Slot 11 (18:47): EDUCATIONAL
+- Slot 12 (19:47): 3D ROBOT STORY
+- Slot 13 (20:47): MARKETING
+- Slot 14 (21:47): EDUCATIONAL
+- Slot 15 (22:47): FLAT ROBOT STORY
+The runs are an hour apart, so another one may still be working: only do your own slot, and if the log already has a row for today with your slot, post nothing.
 What the types mean:
 - MARKETING: why you should try TESTIT. Show what it really does (wire, code, run, it catches mistakes, 2D and 3D, the 12 free lessons) with a strong idea, not a list of features. kits/fullscreen style.
 - EDUCATIONAL: quizzes, how a sensor or part works, spot the mistake, this or that, a race, a myth and the truth, one lesson in 12 seconds. kits/fullscreen style. Compare with the last 8 entries in the log and don't use a kind that appears there twice.
@@ -21,7 +28,7 @@ What the types mean:
 - FLAT ROBOT STORY: the same story recipe (end of kits/blender3d/README.md) drawn with kits/fullscreen, 12 to 15 seconds, a different machine from the day's 3D ones.
 
 VOICE (the owner's rule: NO REEL AND NO STORY WITHOUT THE VOICE)
-- The voices for all 8 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
+- The voices for all 15 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
 - FIRST: check that "date" in day.json is today in Africa/Casablanca and that your slot is in it. If not: make nothing, post nothing, and tell the owner today's recording is missing.
 - `python3 kits/voice/day.py plan kits/voice/today/day.json SLOT` prints your lines with start and end times. Your Reel tells exactly that idea and says exactly those lines, in that order, ending line included. Don't generate any voice yourself.
 - Put [start, end, at] of each line in a plan.json and mix with kits/voice/mix.py, using today/vo.mp3. Time the scenes to the voice. Captions show the same words.

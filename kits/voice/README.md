@@ -12,10 +12,10 @@ One voice for the whole account: ElevenLabs v3 "Chris", through the aitopia conn
 
 OWNER'S RULE (2026-12-24): NO Reel or Story without the voice.
 
-# The morning recording (one recording for all 8 Reels)
+# The morning recording (one recording for all 15 Reels)
 Done every morning by the owner's main session, the only one with the aitopia tools. The posting runs only use the result.
-1. `git pull`. Read kits/DAILY.md (today's plan by slot) and the last 16 rows of reels/POSTED.md. Think of 8 new ideas, all different from each other and from the log.
-2. Write kits/voice/today/day.json: date (Africa/Casablanca) and for each slot type, idea (2 sentences: what is shown, which parts, which pins, what is the payoff), hook, lines. Slots 6 and 7: 8 to 10 short lines. The others: 4 to 6. No ending line, it is added. Under about 900 characters in all. Every line must be true.
-3. `python3 day.py text today/day.json` gives the text. dryRun, read the balance, then generate ONCE (elevenlabs/v3, `{"voice":"Chris","stability":0.5}`). If the estimate is above the balance minus 1, shorten the lines of slots 8, 5 and 4 first. Never retry a paid or limited run by yourself.
+1. `git pull`. Read kits/DAILY.md (today's plan by slot) and the last 30 rows of reels/POSTED.md. Think of 15 new ideas, all different from each other and from the log.
+2. Write kits/voice/today/day.json: date (Africa/Casablanca) and for each slot type, idea (2 sentences: what is shown, which parts, which pins, what is the payoff), hook, lines. Robot stories (3, 6, 9, 12, 15): 5 to 6 short lines. The others: 3 to 4. No ending line, it is added. The printed text, tags included, must stay under 1600 characters (the price is about 1 credit per 200, and there are 10 free credits a day). Every line must be true.
+3. `python3 day.py text today/day.json` gives the text. dryRun, read the balance, then generate ONCE (elevenlabs/v3, `{"voice":"Chris","stability":0.5}`). If the estimate is above the balance minus 1, shorten lines, then leave out whole slots in this order: 13, 9, 5, 14, 3, 11 (a missing slot posts nothing). Never retry a paid or limited run by yourself.
 4. Download it to a scratch folder, `python3 day.py cut today/day.json raw.mp3`, and read the list: each length must fit its words (about 14 characters a second). Tested on two recordings, all lines right.
 5. Commit today/ to main (it replaces yesterday's) and push.
