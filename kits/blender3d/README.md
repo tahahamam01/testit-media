@@ -29,3 +29,5 @@ Learned from a viral robot-arm video the owner likes (2026-12-23). Take the idea
 5. End with the finished thing working, and call back the first line.
 
 `example-plant.py` + `example-plant-cap.py` are a second film (reel-thirsty-plant.mp4, 331 frames, about 35 min on 4 cores): a potted sunflower that droops and rises (`plant(w,sway,t)`), a drawn pot face (`face()`), glass, water, pump, tube, window with hills. Same usage as car.py / cap.py. Trap: clamp `snap()` with max(0, ...) for things that land on a surface, or they sink into it. Track 280 is now used.
+
+`example-solar.py` + `example-solar-cap.py` are a third film (reel-solar-tracker.mp4, 346 frames, about 30 min on 4 cores as two processes with split frame ranges): a solar panel on a tilted axle (`panA(t)`), a toy sun that really lights the scene (`sunA(t)`), wires that follow a moving part (`setw()`), a battery with a face and charge bars, a desert. Captions sit in the sky (y 262) so they don't cover the machine. Trap: the last lines overwrite the names S, H, R, a, b, so don't use them for scene constants. Track 303 is now used.
