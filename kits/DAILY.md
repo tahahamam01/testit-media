@@ -66,6 +66,7 @@ CAPTION
 - Then 6-10 relevant hashtags.
 
 COMMENTS AND DMS
+- OWNER'S RULE (2026-12-25): never ask people a question in a DM or a comment reply. They ask, we answer. Give what they wanted, short, and stop. No follow-up message if they leave it on seen. This also goes for the text of the Zernio rule.
 - Don't answer comments or DMs. A Zernio rule already sends the guide by DM and replies in public to everyone who comments "testit" or "test it", on every post.
 
 AVOID REPEATS
