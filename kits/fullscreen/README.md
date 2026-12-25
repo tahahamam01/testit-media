@@ -44,3 +44,5 @@ Voice (2026-12-23): the owner wants the voice in most Reels. See kits/voice/READ
 `example-gift-tree.html` is a ninth example (reel-gift-tree.mp4): a gift box, snow, a multi-LED circuit with one column per pin and no crossing wires, a typed code card, a day-to-night switch on the drop. Unused tracks checked: 272 (P=.5334), 284 (P=.3636, full from 17.5s), 288 (P=.5458).
 
 `example-breadboard-xray.html` is a tenth example (reel-breadboard-xray.mp4): a full breadboard with real hole columns, an x-ray of its metal strips, a camera that zooms to each section, current dots that follow the wires. In TESTIT the breadboard is only a visual part, so don't claim it simulates the strips. Track 284 is now used.
+
+`example-receipt.html` is an eleventh example (reel-receipt.mp4): a printed receipt that tears, detailed Uno / HC-SR04 / servo drawings with real pin headers and wires that reach the right pins, a browser tab with a run button. Track 288 is now used (quiet break before its drop at 25.9s).
