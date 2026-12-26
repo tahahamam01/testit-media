@@ -22,6 +22,7 @@ Find your slot from the current time in Africa/Casablanca (nearest start time), 
 - Slot 15 (22:47): EDUCATIONAL
 The runs are an hour apart, so another one may still be working: only do your own slot, and if the log already has a row for today with your slot, post nothing.
 What the types mean:
+- FIRST read "What works" in kits/fullscreen/README.md (real numbers of this account) and build the first second after it.
 - ROBOT STORIES are the account's best format (reel-robot-car, the owner wants more like it, 2026-12-25): "this is a robot. but it can't move. so we add...". Always the same chain: here is a machine, but it can't do X, so we add part Y, now it does X, but... until it really works. Never the same machine twice within 30 log rows, and change the opening words, the room or background, the colours and the music each time.
 - MARKETING: why you should try TESTIT. Show what it really does (wire, code, run, it catches mistakes, 2D and 3D, the 50 free video lessons) with a strong idea, not a list of features. kits/fullscreen style.
 - EDUCATIONAL: quizzes, how a sensor or part works, spot the mistake, this or that, a race, a myth and the truth, one lesson in 12 seconds. kits/fullscreen style. Compare with the last 8 entries in the log and don't use a kind that appears there twice.

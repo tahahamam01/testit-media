@@ -7,6 +7,26 @@ Work in a copy outside the repo; don't commit frames or music.
 3. `mkdir fr; for w in 0 1 2 3; do NODE_PATH=$(npm root -g) node ren.cjs $w 4 <frames> & done; wait`
 4. ffmpeg: frames at 30fps + music, loudnorm I=-15, fade out. Check a contact sheet for overlapping text.
 
+## What works (numbers of 2026-12-26, 11:20 UTC)
+Small samples, and the Reels of 12-25 were only 12 to 27 hours old. Trust the direction, not the exact numbers. Views per Reel:
+- before 12-22 (screen recordings, UGC style, Ohm): 17 Reels, median 117, best 137.
+- full-screen graphics WITHOUT voice (12-22, 12-23): 6 Reels, median 125, best 133. The graphics alone did not bring more views.
+- WITH the voice (robot car, the 5 of 12-24, the 14 of 12-25): 20 Reels, median 271, six above 900. Never post without it.
+- 12-25 by type: robot stories median 454 (7), educational 265 (4), marketing 159 (3).
+
+Every Reel above 900 views had an average watch time of 6.4 s or more. No Reel with a skip rate above 65% got past 150 views. So the first second decides: make it better before anything else.
+
+Make more:
+- "This is a X. But it can't Y." with a thing everybody knows (arm 1302, train gate 1160, solar panel 975, robot car 1287).
+- One small thing everybody has seen but can't explain, shown huge: led legs 1379, inside a breadboard 1332.
+- Marketing as a picture you recognise yourself in: messy desk or clean tab 683 (21 likes, 9 saves, the best marketing Reel).
+
+Make less:
+- Marketing that opens with a list or a price: receipt 120 views, 82% skipped.
+- Code words or numbers as the hook (delay or millis 148, 262 or 440 Hz 174). Start from the thing that goes wrong, show the code after.
+- Seasonal hooks (gift tree 111).
+Not clear yet: the same recipe also gave 127 to 188 (cat feeder, bin, air boat), so one weak Reel is no reason to drop a format.
+
 What makes it engaging:
 - Frame 0 already shows the problem and the hook. No logo intro.
 - Give people a reason to stay: a puzzle, a countdown, a guess, a this-or-that, a payoff at about 10s.
