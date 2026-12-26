@@ -1,0 +1,150 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.409,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+
+const full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle';
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e} />`;
+const pa=(d,c,w,e='')=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round ${e} />`;
+const sm=x=>x*x*(3-2*x);
+const key=(K,t)=>{let i=0;while(i<K.length-2&&K[i+1][0]<=t)i++;const k=sm(u(t,K[i][0],K[i+1][0]));return K[i].slice(1).map((a,j)=>mix(a,K[i+1][j+1],k))};
+const say=(t,a,z,lines,s,hl,y)=>{if(t<a||t>=z)return'';const k=a<=0?1:out(u(t,a,a+.28));return g(at(540,y+(1-k)*45,.9+.1*k),lines.map((l,i)=>T(0,i*s,s,INK,l.split(' ').map(w=>`<tspan fill="${hl[w]||INK}">${w}</tspan>`).join('&#160;'),MID)).join(''),k)};
+const ln2=(d,c,p=1,w=10)=>p<=0?'':`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${p} 2"/>`;
+// reel-umbrella: t in seconds, timed to the voice
+const RED='#e5303f',BLK='#333a43',C9='#ff9d1e',CA='#8a4dff',TEAL='#0f8f8a',CO='#ff5a5f',CR='#fff6e6',PK='#ff8fb0';
+const SRV=3.0,NOF=6.0,SEN=8.0,HIT=10.2,DROP=10.72,END=12.95,CX=480,TOP=560,FLR=1230,TB=1080;
+const hex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),k)).toString(16).padStart(2,'0')).join('');
+const tag=(x,y,s,c,l,w=156)=>s<=0?'':g(at(x,y,Math.max(.001,s)),R(-w/2,-32,w,64,32,c)+T(0,15,42,'#fff',l,MID));
+// real Uno header order; bottom: IOREF RESET 3V3 5V GND GND VIN | A0..A5
+const uno=on=>{let c=R(-290,-122,580,260,24,'#08798f')+R(-290,-130,580,260,24,AC)+R(-318,-60,86,76,8,'#c3ccd5')+R(-306,54,96,58,10,INK);
+ c+=R(-253,-124,252,36,6,INK)+R(-1,-124,288,36,6,INK);
+ for(let i=0;i<7;i++)c+=C(-235+i*36,-106,6,'#6a747f');for(let i=0;i<8;i++)c+=C(17+i*36,-106,6,'#6a747f');
+ c+=R(-168,86,216,36,6,INK)+R(56,86,190,36,6,INK);for(let i=0;i<7;i++)c+=C(-150+i*30,104,6,'#6a747f');for(let i=0;i<6;i++)c+=C(75+i*30,104,6,'#6a747f');
+ c+=C(-91,-106,9,'#fff')+T(-91,-54,34,'#fff','9',MID)+C(-60,104,9,'#fff')+C(-30,104,9,'#fff')+C(75,104,9,'#fff');
+ c+=T(-68,74,25,'#fff','5V',MID)+T(-20,74,25,'#fff','GND',MID)+T(77,74,28,'#fff','A0',MID);
+ return c+R(20,-26,220,54,8,INK)+T(-120,24,56,'#fff','UNO',MID)+C(262,10,10,on?'#7dff8a':'#066275')};
+const rail=R(758,1378,204,150,18,'#d8dde2')+R(758,1372,204,150,18,'#fff')+[[810,'#3a4654','−'],[900,RED,'+']].map(([x,c,l])=>R(x-31,1392,62,110,10,c,'opacity=.14')+T(x,1467,46,c,l,MID)+[1405,1489].map(y=>[-15,15].map(d=>C(x+d,y,6,'#6a747f')).join('')).join('')).join('');
+// umbrella linkage: servo arm -> rod -> runner -> stretchers -> ribs
+const RL=330,AT=.45,ST=170,PX=CX+62,PY=946,ARM=80,ROD=151;
+const runner=th=>{const a=th*Math.PI/180,hx=PX+Math.sin(a)*ARM,hy=PY+Math.cos(a)*ARM;return[hx,hy,hy-Math.sqrt(ROD*ROD-(hx-CX-16)**2)]};
+const ribs=ry=>{let lo=.09,hi=1.24;for(let i=0;i<24;i++){const m=(lo+hi)/2,y=TOP+RL*AT*Math.cos(m)+Math.sqrt(Math.max(0,ST*ST-(RL*AT*Math.sin(m))**2));y>ry?lo=m:hi=m}return lo};
+const F=[-1,-.52,0,.52,1];
+const canopy=(a,sag)=>{const W=RL*Math.sin(a),H=RL*Math.cos(a),e=F.map(f=>[CX+f*W,TOP+H+(1-f*f)*W*.16+sag*Math.abs(f)]);let c='';
+ const ctl=f=>[CX+f*W*.72,TOP+H*mix(.42,.02,u(a,.1,1.2))-4];
+ for(let i=0;i<4;i++){const p=e[i],q=e[i+1],m=ctl(F[i]),n=ctl(F[i+1]);
+  c+=`<path d="M${CX} ${TOP}Q${m[0]} ${m[1]} ${p[0]} ${p[1]}Q${(p[0]+q[0])/2} ${(p[1]+q[1])/2-W*.11} ${q[0]} ${q[1]}Q${n[0]} ${n[1]} ${CX} ${TOP}Z" fill="${i%2?CR:CO}" stroke="${i%2?CR:CO}" stroke-width=2 />`}
+ return{c,W,H}};
+const zz=(t,x,y,o)=>o<=0?'':[0,1,2].map(i=>{const q=(t*.55+.25+i/3)%1;return T(x+q*120+Math.sin(q*7)*12,y-q*170,40+q*50,INK,'z',`opacity=${o*Math.sin(q*Math.PI)}`)}).join('');
+// eye style: 0 sleep, 1 open
+const eyes=(x,y,dx,r,k,lx,ly)=>[-1,1].map(s=>k<.15?pa(`M${x+s*dx-r} ${y}Q${x+s*dx} ${y+r*.9} ${x+s*dx+r} ${y}`,INK,Math.max(5,r*.32)):g(`translate(${x+s*dx} ${y}) scale(1 ${k})`,C(0,0,r,'#fff',`stroke="${INK}" stroke-width=3`)+C(lx*r*.4,ly*r*.4,r*.58,INK)+C(lx*r*.4+r*.2,ly*r*.4-r*.22,r*.19,'#fff'))).join('');
+const cake=(mood,wet,lx,ly,t)=>{let c=`<ellipse cx=0 cy=-4 rx=118 ry=12 fill="#fff"/><ellipse cx=0 cy=0 rx=80 ry=8 fill="#cfd8df"/>`;
+ c+=R(-84,-124,168,118,16,'#ffd79a')+R(-84,-62,168,18,0,'#fff')+R(-84,-44,168,12,0,CO);
+ c+=`<path d="M-90 -108Q-90 -142 -56 -142H56Q90 -142 90 -108V-96Q90 -82 76 -82Q64 -82 62 ${-92+wet*24}Q58 -104 46 -98Q40 ${-70+wet*36} 26 ${-72+wet*36}Q14 -74 12 -96Q0 -108 -12 -96Q-16 -80 -30 -80Q-44 -80 -46 ${-96+wet*20}Q-58 -106 -64 -92Q-68 -80 -78 -82Q-90 -84 -90 -100Z" fill="${PK}"/>`;
+ c+=g(`translate(0 -146) rotate(${wet*24}) `,`<path d="M-30 -22Q0 -44 30 -22Q30 14 0 26Q-30 14 -30 -22Z" fill="${RED}" transform="translate(0 -14)"/><path d="M-24 -42Q0 -26 24 -42Q10 -52 0 -48Q-10 -52 -24 -42Z" fill="#3d9b45"/>`+[[-12,-16],[10,-18],[0,-4]].map(([x,y])=>C(x,y,3,'#ffe0a0')).join(''));
+ c+=eyes(0,-100,34,17,mood==2?.05:(t%2.3>2.2?.2:1),lx,ly);
+ c+=mood==1?pa('M-16 -58Q0 -74 16 -58',INK,7):mood==3?`<ellipse cx=0 cy=-62 rx=10 ry=12 fill="${INK}"/>`:pa('M-18 -72Q0 -52 18 -72',INK,7);return c};
+const tear=(x,y,s,o=1)=>`<path d="M0 -26C10 -10 17 0 17 10A17 17 0 0 1 -17 10C-17 0 -10 -10 0 -26Z" transform="translate(${x} ${y}) scale(${s})" fill="#1c86f2" stroke="#fff" stroke-width=3 opacity=${o} />`;
+const spl=(x,y,q,s=1)=>q<=0||q>=1?'':[-1,-.5,0,.5,1].map(d=>C(x+d*70*q*s,y-Math.sin(q*Math.PI)*(60-Math.abs(d)*26)*s,8*(1-q)*s+1,'#1c86f2')).join('');
+// plate of the rain sensor: two combs that never touch
+const plate=wet=>{let c=R(-92,-66,184,126,12,'#1d2733')+R(-92,-70,184,126,12,'#27405c');c+=pa('M-78 -56H78',"#e8c56a",7)+pa('M-78 42H78',"#e8c56a",7);
+ for(let i=0;i<9;i++)c+=i%2?pa(`M${-68+i*17} -56V26`,'#e8c56a',7):pa(`M${-68+i*17} 42V-40`,'#e8c56a',7);
+ return c+(wet>0?`<ellipse cx=0 cy=-8 rx=${46*wet} ry=${30*wet} fill="#4aa8ff" opacity=.8 /><ellipse cx=-12 cy=-18 rx=${12*wet} ry=${6*wet} fill="#fff" opacity=.8 />`:'')};
+const TH=[[0,0],[1.75,0],[1.9,34],[2.05,16],[2.2,38],[2.35,14],[2.5,36],[2.72,0],[4.3,0],[4.58,176],[5.0,176],[5.22,0],[5.36,0],[5.56,176],[5.72,176],[5.94,0],[DROP-.04,0],[DROP+.2,178],[99,178]];
+const cloud=(x,y,s,c)=>g(at(x,y,s),C(-90,0,60,c)+C(-20,-34,84,c)+C(70,-8,66,c)+R(-150,-2,290,62,31,c));
+const lerpP=(P,k)=>{let L=[],s=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);s+=d}let r=k*s;for(let i=0;i<L.length;i++){if(r<=L[i]){const q=r/L[i];return[mix(P[i][0],P[i+1][0],q),mix(P[i][1],P[i+1][1],q)]}r-=L[i]}return P[P.length-1]};
+const dd=P=>'M'+P.map(p=>p.join(' ')).join('L');
+const PIN9=[[318,1355],[318,1300],[560,1300],[560,1210]],AO=[[850,1210],[850,1335],[710,1335],[710,1560],[467,1560],[467,1544]];
+function draw(t){const beat=Math.exp(-(((t+P*40-DROP)%P)/P)*3.2);let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=12 stdDeviation=14 flood-color="#0c2338" flood-opacity=.28 /></filter></defs>`;
+ if(t<END){
+  const cam=1-io(u(t,SRV-.1,SRV+.55)),dk=sm(u(t,5.95,6.7)),th=key(TH,t)[0],[hx,hy,ry]=runner(th),
+   back=t>DROP+.18?Math.exp(-(t-DROP-.18)*5)*Math.sin((t-DROP)*26)*.07:0,a=ribs(ry)+back;
+  h+=full(hex('#ffd66b','#9fb9dc',dk));let c='';
+  // sky, sun, clouds, town
+  c+=g('',C(850,640,170,'#ffe9a8')+C(850,640,118,'#fff8dc'),1-dk);
+  const cx=(1-dk)*900,cc=hex('#ffffff','#e4ebf5',dk);c+=cloud(230-cx,640,1.25,cc)+cloud(840+cx,600,1.35,cc);
+  const b1=hex('#ffb84d','#7f9cc6',dk),b2=hex('#ff9f45','#6d8bb8',dk),wn=hex('#ffe3a0','#ffe08a',dk);
+  c+=[[-260,860,240,b2],[-40,790,190,b1],[140,900,220,b2],[340,840,170,b1],[500,910,220,b2],[700,820,180,b1],[870,880,240,b2],[1100,800,240,b1]].map(([x,y,w,f])=>R(x,y,w,500,0,f)+`<path d="M${x-10} ${y}L${x+w/2} ${y-70}L${x+w+10} ${y}Z" fill="${f}"/>`+[0,1,2].map(r=>[.26,.62].map(q=>R(x+w*q-10,y+40+r*90,34,50,6,wn,'opacity=.75')).join('')).join('')).join('');
+  c+=R(-600,FLR-20,2300,1500,0,hex('#fff3dd','#dfe7f2',dk))+R(-600,FLR-20,2300,14,0,TEAL);
+  c+=`<ellipse cx=${CX} cy=${FLR+4} rx=230 ry=14 fill="#0c2338" opacity=.2 />`;
+  // electronics
+  const el=spr(u(t,SRV+.1,SRV+.7)),HL=hex('#fff3dd','#dfe7f2',dk),W=(s,P,col)=>{const k=io(u(t,s,s+.4)),d=dd(P);return k<=0?'':`<path d="${d}" fill=none stroke="${HL}" stroke-width=19 stroke-linejoin=round pathLength=1 stroke-dasharray="${k} 2"/>`+ln2(d,col,k)};
+  if(el>0)c+=g(`translate(0 ${(1-el)*700})`,g(at(400,1450,.9),uno(t>4.1))+rail);
+  c+=W(3.55,[[346,1544],[346,1614],[885,1614],[885,1489]],RED)+W(3.55,[[373,1544],[373,1585],[795,1585],[795,1489]],BLK);
+  c+=W(3.75,[[590,1210],[590,1300],[795,1300],[795,1405]],BLK)+W(3.75,[[620,1210],[620,1268],[885,1268],[885,1405]],RED)+W(3.75,PIN9.slice().reverse(),C9);
+  c+=W(8.85,AO,CA)+W(8.75,[[880,1210],[880,1235],[915,1235],[915,1405]],RED)+W(8.75,[[865,1210],[865,1370],[825,1370],[825,1405]],BLK);
+  // pole foot + table legs
+  c+=R(CX-9,TOP-34,18,FLR-TOP+30,9,'#8b5a33')+R(CX-90,FLR-26,180,30,15,TEAL);
+  // servo cables down the pole
+  const sk=out(u(t,SRV+.05,SRV+.45)),ck=io(u(t,3.45,3.75));
+  c+=[[560,C9],[590,BLK],[620,RED]].map(([x,q])=>ln2(`M${x} 990V1212`,q,ck,8)).join('');
+  // stretchers, runner
+  const m=[-1,1].map(s=>[CX+s*RL*AT*Math.sin(a),TOP+RL*AT*Math.cos(a)]);
+  const under=m.map(p=>pa(`M${CX} ${ry}L${p[0]} ${p[1]}`,'#6b7785',8)).join('');
+  c+=under;
+  const cn=canopy(a,0),jig=t>1.75&&t<2.75?Math.sin(t*46)*5:0;
+  // rod + runner are behind the closed canopy
+  const pre=R(CX-22,ry-16,44,32,8,'#434c56')+(sk>.95?pa(`M${CX+16} ${ry}L${hx} ${hy}`,'#434c56',10)+C(CX+16,ry,8,'#fff'):'');
+  c+=pre;
+  // umbrella face
+  const op=u(a,.25,1.0),aw=t>1.62&&t<2.8?.9:(t>4.3&&t<5.96)||t>DROP?1:0,fy=TOP+mix(cn.H*.6,cn.H*.78,op),lx=t>DROP?-.5:0;
+  c+=g(`rotate(${jig*.55} ${CX} ${TOP})`,cn.c+C(CX,TOP-34,15,'#8b5a33')+g(`translate(0 0)`,eyes(CX,fy,mix(16,64,op),mix(12,27,op),aw>.5&&t%1.9<1.8?1:0,lx,.4)+(aw>.5?(op>.5?`<path d="M${CX-26} ${fy+30}Q${CX} ${fy+64} ${CX+26} ${fy+30}Z" fill="${INK}"/>`:pa(`M${CX-10} ${fy+34}Q${CX} ${fy+24} ${CX+10} ${fy+34}`,INK,5)):`<ellipse cx=${CX} cy=${fy+34} rx=7 ry=${6+2*Math.sin(t*3)} fill="${INK}"/>`)));
+  // table with cake and cup
+  c+=R(CX-270,TB,540,26,13,TEAL)+R(CX-250,TB+26,500,10,5,'#0a6a66');
+  c+=[-200,200].map(s=>pa(`M${CX+s} ${TB+36}L${CX+s*1.05} ${FLR}`,TEAL,14)).join('');
+  const cup=g(at(695,TB),R(-34,-60,60,56,12,'#fff')+pa('M26 -46Q52 -44 46 -26Q42 -14 26 -16','#fff',9)+`<ellipse cx=-4 cy=-2 rx=48 ry=6 fill="#fff"/>`+R(-34,-60,60,12,6,'#7b4a2b'));c+=cup;
+  // servo clamped to the pole
+  if(sk>0)c+=g(at(mix(1300,PX,sk),mix(500,PY,sk),1+.2*(1-sk),(1-sk)*200),R(-70,-22,40,16,6,'#434c56')+R(-34,-34,132,92,12,'#27527f')+R(-28,-28,120,80,10,'#3572b0')+T(58,22,26,'#fff','servo',MID)+T(40,-6,0,'#fff','')+C(0,0,24,'#27527f')+g(`rotate(${-th})`,R(-13,-13,26,ARM+26,13,'#fff',`stroke="${INK}" stroke-width=4`)+C(0,ARM,6,INK))+C(0,0,9,INK));
+  // cake
+  const d1=u(t,6.95,7.05),d2=u(t,7.6,7.7),wet=.5*d1+.5*d2-.0,fix=1-u(t,9.0,9.5),hap=t>DROP+.1||t>4.4&&t<5.05,ck2=(t>6.95&&t<7.15?Math.sin(u(t,6.95,7.15)*Math.PI):0)+(t>7.6&&t<7.8?Math.sin(u(t,7.6,7.8)*Math.PI):0);
+  const cj=hap?-Math.abs(Math.sin((t-DROP)*Math.PI/P/2))*22:0;
+  c+=g(`translate(310 ${TB+cj}) scale(${1+ck2*.1} ${1-ck2*.12})`,cake(hap?0:t>9.6?3:t>6.1?1:t>1.75&&t<2.9?3:0,wet*fix,t>9.6&&t<DROP?.9:t>3&&t<4.3?.9:.4,t>9.6?-.2:t>8&&t<9.4?-.1:-.8,t));
+  // planter + rain sensor
+  const PXX=880,pk=spr(u(t,SEN+.05,SEN+.65));
+  c+=R(PXX-86,FLR-130,172,126,14,hex('#c9683f','#b35c38',dk))+R(PXX-98,FLR-142,196,34,12,'#dd7a4d');
+  c+=[-62,-38,40,64].map((x,i)=>pa(`M${PXX+x} ${FLR-142}Q${PXX+x*1.1} ${FLR-180} ${PXX+x*1.25+Math.sin(t*2+i)*4} ${FLR-196-(i%2)*18}`,'#2f8f4e',9)+C(PXX+x*1.25+Math.sin(t*2+i)*4,FLR-198-(i%2)*18,15,['#fff',PK,'#ffe14d','#fff'][i])).join('');
+  const wetS=out(u(t,HIT,HIT+.18));
+  if(pk>0)c+=g(at(PXX,mix(300,960,pk),1.02,(1-pk)*60),R(-9,50,18,90,4,'#8b98a5')+plate(wetS));
+  if(pk>.9)c+=[[850,CA],[865,BLK],[880,RED]].map(([x,q])=>ln2(`M${x} 1018V1212`,q,io(u(t,8.55,8.85)),7)).join('')+g(at(PXX-10,1150),R(-62,-30,124,58,8,'#1f5fd0')+T(0,12,27,'#fff','sensor',MID));
+  // raindrops
+  const fall=(x,t0,t1,y0,y1,s)=>t<t0||t>=t1?'':tear(x,mix(y0,y1,u(t,t0,t1)**1.6),s);
+  c+=fall(318,6.45,6.95,480,930,1.3)+spl(318,930,u(t,6.95,7.35))+fall(290,7.1,7.6,480,930,1.3)+spl(290,930,u(t,7.6,8.0));
+  c+=fall(PXX,9.55,HIT,480,935,1.9)+spl(PXX,935,u(t,HIT,HIT+.4),1.3);
+  if(t>HIT){for(let i=0;i<3;i++){const q=u(t,HIT+i*.12,HIT+.5+i*.12);if(q>0&&q<1)c+=`<ellipse cx=${PXX} cy=955 rx=${60+q*110} ry=${40+q*75} fill=none stroke="#1c86f2" stroke-width=${9*(1-q)+1} opacity=${1-q} />`}
+   const s1=u(t,HIT+.06,HIT+.32),s2=u(t,HIT+.32,HIT+.5);
+   if(s1>0&&s1<1){const p=lerpP(AO,s1);c+=C(p[0],p[1],30,CA,'opacity=.35')+C(p[0],p[1],17,'#fff')}if(s2>0&&s2<1){const p=lerpP(PIN9,s2);c+=C(p[0],p[1],30,C9,'opacity=.35')+C(p[0],p[1],17,'#fff')}}
+  // downpour: drops stop at the canopy
+  if(t>DROP-.1){const n=Math.floor(170*u(t,DROP-.1,DROP+.35));let r='',sp='';for(let i=0;i<n;i++){const x=-60+(i*397%1200),v=1500+(i*73%500),d=Math.abs(x-CX),in_=d<cn.W-4,yE=in_?TOP+cn.H*Math.pow(d/cn.W,2)*1.0-2:FLR+(i*31%60),y0=420,per=(yE-y0)/v+.12,q=((t+i*.137)%per),y=y0+q*v;
+    if(y<yE-20)r+=`M${x} ${y}V${Math.min(yE,y+46)}`;else sp+=spl(x,yE,cl((y-yE+20)/(v*.13)),.45)}
+   c+=pa(r,'#1668cf',8,'opacity=.85')+sp}
+  c+=zz(t,CX+40,690,(t<1.6?1:0)+(t>6.1&&t<DROP-.3?u(t,6.1,6.4):0));
+  c+=tag(160,1290,spr(u(t,4.0,4.3))*(1-u(t,5.8,6.0)),C9,'pin 9');
+  c+=tag(590,1505,0,CA,'');
+  if(t>9.25)c+=tag(180,1290,spr(u(t,9.25,9.55)),wetS>.3?'#1c70d8':CA,wetS>.3?'A0: 430':'A0: 1015',230);
+  h+=`<g transform="translate(${CX+cam*60} ${FLR+cam*210}) scale(${1+cam*.22}) translate(${-CX} ${-FLR})">${c}</g>`;
+  h+=say(t,-1,1.42,['this is an','umbrella.'],170,{'umbrella.':'#c92d3a'},290)+say(t,1.45,SRV,["but it can't",'open.'],165,{'open.':'#c92d3a'},290)+say(t,SRV,NOF-.05,['so add','a servo.'],150,{'servo.':'#1f5590'},270)+say(t,NOF-.05,SEN,["but it can't",'feel rain.'],150,{'rain.':'#1450b8','feel':'#1450b8'},270)+say(t,SEN,DROP,['so add a','rain sensor.'],150,{'rain':'#1450b8','sensor.':'#1450b8'},270)+say(t,DROP,END,['no wet','cake.'],170,{'cake.':'#c92d3a'},280);
+  h+=g(at(540,1665,.42),wm(()=>1,INK,AC),.3);
+ }else{const e0=(t-END)/P;
+  h+=full('#fff');for(let i=0;i<4;i++){const q=((t-END)*.5+i/4)%1;h+=`<circle cx=540 cy=520 r=${q*1100} fill=none stroke="#8fd9f0" stroke-width=${26*(1-q)} opacity=${(1-q)*.7} />`}
+  h+=[...Array(26)].map((_,i)=>{const x=(i*211)%1080,y=((i*337+(t-END)*620)%2100)-90;return tear(x,y,.9,.16)}).join('');
+  h+=g(at(540,520,1.72),wm(i=>spr(u(e0,.05+i*.1,1.1+i*.1)),INK,AC));
+  const k=out(u(e0,.4,1.3)),e=spr(u(e0,.3,1.6));
+  h+=g(`translate(540 ${mix(810,770,k)})`,T(0,0,62,INK,'build it free in your browser.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1150,Math.max(.001,e)*(1+beat*.02)),R(-440,-150,880,300,60,INK,'filter="url(#sh)"')+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+ }
+ s_.innerHTML=h}
+
+</script>
