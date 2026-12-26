@@ -1,564 +1,552 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "slots": {
   "1": {
    "type": "MARKETING",
-   "idea": "A shop receipt prints item by item: Uno, motor, servo, sensor, then the total rolls to 0. The receipt tears and the same parts drop onto the TESTIT board as a running circuit in a browser tab.",
-   "hook": "a board. a motor. a sensor.",
+   "idea": "The 50 free video lessons as a staircase: step 1 is a blinking LED, the last step 50 is the smart gate (HC-SR04, servo, two LEDs). A small ball hops up the steps past real lesson names, the gate opens at the top.",
+   "hook": "fifty lessons. zero price.",
    "lines": [
-    "A board, a motor, a sensor.",
-    "Total price? Zero.",
-    "All in your browser."
+    "Fifty lessons.",
+    "You start with one light.",
+    "You end with a smart gate."
    ],
    "cut": [
     [
-     0,
-     1.99,
-     "A board, a motor, a sensor."
+     0.04,
+     1.17,
+     "Fifty lessons."
     ],
     [
-     2.88,
-     4.59,
-     "Total price? Zero."
+     2.1,
+     3.2,
+     "You start with one light."
     ],
     [
-     5.37,
-     6.46,
-     "All in your browser."
+     4.38,
+     5.92,
+     "You end with a smart gate."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "2": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A robot arm built part by part: stiff arm, then servos in its joints (signal pins 9, 10, 11, own 5 V supply, common GND), then a claw on a fourth servo that lifts a small box.",
-   "hook": "this is an arm. but it can't bend.",
+   "idea": "An umbrella stand on a cafe terrace: closed umbrella, a servo (pin 9) opens it, then a rain sensor (A0) feels the first drops and opens it before the cake gets wet.",
+   "hook": "this is an umbrella. but it's asleep.",
    "lines": [
-    "This is an arm.",
-    "But it can't bend.",
-    "So add servos.",
-    "But it can't grab.",
-    "So add a claw."
+    "This is an umbrella.",
+    "But it can't open.",
+    "So add a servo.",
+    "But it can't feel rain.",
+    "So add a rain sensor."
    ],
    "cut": [
     [
-     7.22,
-     8.52,
-     "This is an arm."
+     6.99,
+     8.14,
+     "This is an umbrella."
     ],
     [
-     8.87,
-     9.9,
-     "But it can't bend."
+     9.02,
+     10.21,
+     "But it can't open."
     ],
     [
-     10.37,
-     11.57,
-     "So add servos."
+     10.71,
+     11.85,
+     "So add a servo."
     ],
     [
-     11.88,
-     13.04,
-     "But it can't grab."
+     12.88,
+     14.18,
+     "But it can't feel rain."
     ],
     [
-     13.48,
-     14.57,
-     "So add a claw."
+     14.4,
+     15.89,
+     "So add a rain sensor."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "3": {
    "type": "EDUCATIONAL",
-   "idea": "How a part works: giant LED, camera runs down its two legs. Long leg = anode = plus, short leg = cathode = minus, then a correct loop pin 13, 220 ohm, LED, GND lights up. Don't say TESTIT detects a backwards LED.",
-   "hook": "one leg is longer. why?",
+   "idea": "Why a resistor's colours mean something: 220 ohm bands red, red, brown get read one by one: 2, 2, one zero. Then the same with 1k: brown, black, red.",
+   "hook": "these stripes are a number.",
    "lines": [
-    "One leg is longer. Why?",
-    "Long leg, plus.",
-    "Short leg, minus."
+    "These stripes are a number.",
+    "Red, two. Red, two.",
+    "Brown, one zero. Two twenty!"
    ],
    "cut": [
     [
-     15.02,
-     16.46,
-     "One leg is longer. Why?"
+     16.36,
+     17.66,
+     "These stripes are a number."
     ],
     [
-     17.07,
-     18.34,
-     "Long leg, plus."
+     17.77,
+     19.44,
+     "Red, two. Red, two."
     ],
     [
-     18.34,
-     19.77,
-     "Short leg, minus."
+     19.82,
+     21.86,
+     "Brown, one zero. Two twenty!"
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "4": {
    "type": "3D ROBOT STORY",
-   "idea": "A drooping plant in a pot on a sunny windowsill. Soil moisture sensor (A0) goes in, then a small pump in a glass of water, switched by the Uno through a driver (never straight from a pin). Water runs, the plant stands up.",
-   "hook": "this plant is thirsty.",
+   "idea": "A small lighthouse on a rock in the evening: the lamp only shines one way, a motor through a driver turns it, but it also burns all day, then a light sensor (A0) with a divider switches it on only at night and a toy ship finds its way.",
+   "hook": "this is a lighthouse. but it can't turn.",
    "lines": [
-    "This plant is thirsty.",
-    "But it can't tell you.",
-    "So add a soil sensor.",
-    "But it can't drink.",
-    "So add a pump.",
-    "Now it waters itself!"
+    "This is a lighthouse.",
+    "But it can't turn.",
+    "So add a motor.",
+    "But it's on all day.",
+    "So add a light sensor."
    ],
    "cut": [
     [
-     20.39,
-     21.77,
-     "This plant is thirsty."
+     22.6,
+     23.76,
+     "This is a lighthouse."
     ],
     [
-     22.07,
-     23.09,
-     "But it can't tell you."
+     24.23,
+     25.54,
+     "But it can't turn."
     ],
     [
-     23.65,
-     25.31,
-     "So add a soil sensor."
+     25.65,
+     26.85,
+     "So add a motor."
     ],
     [
-     25.74,
-     26.74,
-     "But it can't drink."
+     27.44,
+     28.56,
+     "But it's on all day."
     ],
     [
-     26.99,
-     28.22,
-     "So add a pump."
+     28.98,
+     30.15,
+     "So add a light sensor."
     ],
     [
-     28.59,
-     30.09,
-     "Now it waters itself!"
-    ],
-    [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "5": {
    "type": "MARKETING",
-   "idea": "Spot the mistake with TESTIT: an LED and a servo both wired to pin 9, chaos, then the real pin conflict card E301 appears, the LED moves to pin 13 and both work.",
-   "hook": "two parts. one pin.",
+   "idea": "No parts yet, the package is still on its way: a parcel tracker crawls along while the same project already runs in TESTIT in the browser. When the parcel arrives, the code is ready.",
+   "hook": "your parts arrive in two weeks.",
    "lines": [
-    "Two parts, one pin.",
-    "Why is it going crazy?",
-    "Test It tells you why."
+    "Your parts are still in the mail.",
+    "Your project isn't.",
+    "Build it on Test It today."
    ],
    "cut": [
     [
-     30.76,
-     32.28,
-     "Two parts, one pin."
+     30.61,
+     32.08,
+     "Your parts are still in the mail."
     ],
     [
-     32.62,
-     33.77,
-     "Why is it going crazy?"
+     32.39,
+     33.52,
+     "Your project isn't."
     ],
     [
-     33.96,
-     35.27,
-     "Test It tells you why."
+     34.09,
+     35.64,
+     "Build it on Test It today."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "6": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A smart trash bin with a small face: lid closed, a servo (pin 9) opens it, then an HC-SR04 as eyes (trig 7, echo 6) sees a hand coming with a banana peel and opens the lid by itself.",
-   "hook": "this is a bin. but you have to touch it.",
+   "idea": "A fish tank with a hungry fish: a food tub that can't turn, a servo (pin 9) tips it, but the fish gets food in the middle of the night too, then a push button (pin 2) lets the kid decide when.",
+   "hook": "this fish is hungry.",
    "lines": [
-    "This is a bin.",
-    "But you have to touch it. Ew.",
+    "This fish is hungry.",
+    "But the food can't move.",
     "So add a servo.",
-    "But it can't see you.",
-    "So give it eyes.",
-    "Now it opens by itself!"
+    "But who says when?",
+    "So add a button."
    ],
    "cut": [
     [
-     35.89,
-     36.87,
-     "This is a bin."
+     36.35,
+     37.66,
+     "This fish is hungry."
     ],
     [
-     37.23,
-     39.16,
-     "But you have to touch it. Ew."
+     38.27,
+     39.72,
+     "But the food can't move."
     ],
     [
-     39.6,
-     40.8,
+     39.87,
+     41.12,
      "So add a servo."
     ],
     [
-     41.07,
-     42.31,
-     "But it can't see you."
+     41.5,
+     42.75,
+     "But who says when?"
     ],
     [
-     42.45,
-     43.74,
-     "So give it eyes."
+     43.26,
+     44.49,
+     "So add a button."
     ],
     [
-     44.05,
-     45.42,
-     "Now it opens by itself!"
-    ],
-    [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "7": {
    "type": "EDUCATIONAL",
-   "idea": "How a passive buzzer makes notes: square wave from pin 8, faster pulses = higher note, then a guess between tone(8, 262) and tone(8, 440). Answer: 440 is higher. The real tones may play softly, no beeps as sound effects.",
-   "hook": "which one sounds higher?",
+   "idea": "A guess: an if with one equals sign, if (x = 5), against if (x == 5), x is 3. One = stores 5, so the if is always true; two compare.",
+   "hook": "one of these is always true.",
    "lines": [
-    "Which one sounds higher?",
-    "Two sixty two, or four forty?",
-    "Faster pulses, higher note."
+    "Which one is broken?",
+    "One equals sign stores.",
+    "Two of them compare."
    ],
    "cut": [
     [
-     46.13,
-     47.47,
-     "Which one sounds higher?"
+     45.09,
+     46.19,
+     "Which one is broken?"
     ],
     [
-     47.84,
-     49.94,
-     "Two sixty two, or four forty?"
+     46.68,
+     48.21,
+     "One equals sign stores."
     ],
     [
-     50.58,
-     52.43,
-     "Faster pulses, higher note."
+     48.46,
+     49.63,
+     "Two of them compare."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "8": {
    "type": "3D ROBOT STORY",
-   "idea": "A small solar panel on a stand on a desert or rooftop base. The sun moves away, a servo tilts the panel, then two light sensors (A0, A1) with a divider between them let it turn to the brighter side and follow the sun.",
-   "hook": "this is a solar panel. but the sun moves.",
+   "idea": "A little snow plough truck in a snowy toy village: it rolls but the snow stays, a blade goes on, it can't lift the blade over a bump, a servo (pin 9) lifts it, the road is clear.",
+   "hook": "this is a truck. but the snow wins.",
    "lines": [
-    "This is a solar panel.",
-    "But the sun moves.",
-    "So add a servo.",
-    "But it can't find the light.",
-    "So add two light sensors.",
-    "Now it follows the sun!"
+    "This is a truck.",
+    "But the snow wins.",
+    "So add a blade.",
+    "But it gets stuck.",
+    "So a servo lifts it.",
+    "Now the road is clear!"
    ],
    "cut": [
     [
-     53.26,
-     54.74,
-     "This is a solar panel."
+     50.4,
+     51.42,
+     "This is a truck."
     ],
     [
-     55.01,
-     56.33,
-     "But the sun moves."
+     51.59,
+     52.98,
+     "But the snow wins."
     ],
     [
-     56.59,
-     57.95,
-     "So add a servo."
+     53.22,
+     54.27,
+     "So add a blade."
     ],
     [
-     58.38,
-     59.71,
-     "But it can't find the light."
+     54.55,
+     55.58,
+     "But it gets stuck."
     ],
     [
-     59.97,
-     61.55,
-     "So add two light sensors."
+     56.06,
+     57.3,
+     "So a servo lifts it."
     ],
     [
-     61.89,
-     63.39,
-     "Now it follows the sun!"
+     57.65,
+     58.84,
+     "Now the road is clear!"
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "9": {
    "type": "MARKETING",
-   "idea": "Split picture: a messy desk drawn with tangled wires and tiny parts, wiped away to the same circuit clean on the TESTIT board, then run.",
-   "hook": "this is your desk.",
+   "idea": "Same project on a laptop, a tablet and an old school computer: nothing to install, a browser tab opens and the circuit runs in each. Show the address testitlab.xyz.",
+   "hook": "no download. no install.",
    "lines": [
-    "This is your desk.",
-    "This is your desk on Test It.",
-    "Same circuit. No mess."
+    "No download.",
+    "No install.",
+    "Open a tab, and build."
    ],
    "cut": [
     [
-     64.09,
-     65.13,
-     "This is your desk."
+     59.55,
+     60.48,
+     "No download."
     ],
     [
-     65.37,
-     67.29,
-     "This is your desk on Test It."
+     60.52,
+     61.4,
+     "No install."
     ],
     [
-     67.71,
-     69.37,
-     "Same circuit. No mess."
+     61.72,
+     63.34,
+     "Open a tab, and build."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "10": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A railway crossing: gate stuck up, a servo (pin 9) moves it, then an HC-SR04 beside the track sees the toy train early and the gate closes before it, a toy car stops in time.",
-   "hook": "this is a gate. but it can't move.",
+   "idea": "A mailbox with a face in a front garden: the owner walks to it in vain again and again, a switch at the flap (pin 2, INPUT_PULLUP) notices a letter, but nobody sees it, so an LED (pin 13, 220 ohm) in the house lights up.",
+   "hook": "this is a mailbox. but it can't tell you.",
    "lines": [
-    "This is a gate.",
-    "But it can't move.",
-    "So add a servo.",
-    "But it can't see the train.",
-    "So add a sensor.",
-    "Now it closes in time!"
+    "This is a mailbox.",
+    "But is there mail?",
+    "So add a switch.",
+    "But nobody can see it.",
+    "So add a light inside.",
+    "You've got mail!"
    ],
    "cut": [
     [
-     70.04,
-     71.05,
-     "This is a gate."
+     63.95,
+     65.12,
+     "This is a mailbox."
     ],
     [
-     71.22,
-     72.38,
-     "But it can't move."
+     65.49,
+     66.91,
+     "But is there mail?"
     ],
     [
-     72.51,
-     73.83,
-     "So add a servo."
+     67.42,
+     68.53,
+     "So add a switch."
     ],
     [
-     74.16,
-     75.47,
-     "But it can't see the train."
+     69.02,
+     70.25,
+     "But nobody can see it."
     ],
     [
-     75.74,
-     76.89,
-     "So add a sensor."
+     70.41,
+     71.89,
+     "So add a light inside."
     ],
     [
-     77.17,
-     78.7,
-     "Now it closes in time!"
+     72.43,
+     73.32,
+     "You've got mail!"
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "11": {
    "type": "EDUCATIONAL",
-   "idea": "One lesson: a button press is ignored while delay(1000) runs (board drawn asleep), then the same blink written with millis() reacts at once.",
-   "hook": "why does your button feel slow?",
+   "idea": "How a servo knows where it is: the case opens, inside are a small motor, gears and a potentiometer on the shaft. The potentiometer reports the position and the motor corrects until it matches.",
+   "hook": "how does a servo know where it is?",
    "lines": [
-    "Why is your button so slow?",
-    "Delay puts your code to sleep.",
-    "Millis keeps it awake."
+    "What's inside a servo?",
+    "A motor, and some gears.",
+    "And a knob that tells it where it is."
    ],
    "cut": [
     [
-     79.4,
-     80.95,
-     "Why is your button so slow?"
+     74.06,
+     75.27,
+     "What's inside a servo?"
     ],
     [
-     81.51,
-     83.2,
-     "Delay puts your code to sleep."
+     75.58,
+     77.37,
+     "A motor, and some gears."
     ],
     [
-     83.36,
-     84.77,
-     "Millis keeps it awake."
+     77.77,
+     79.7,
+     "And a knob that tells it where it is."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "12": {
    "type": "3D ROBOT STORY",
-   "idea": "A toy air boat in a bathtub or a pool: it only floats, a fan motor with a driver pushes it, it runs into the wall, then a servo with a rudder in the air stream steers it around a rubber duck.",
-   "hook": "this is a boat. but it just floats.",
+   "idea": "A small crane at a toy harbour: it stands still, a servo (pin 9) turns it, but the hook hangs high, then a motor with a driver and a winch lowers the hook and lifts a container onto a ship.",
+   "hook": "this is a crane. but it can't turn.",
    "lines": [
-    "This is a boat.",
-    "But it just floats.",
-    "So add a fan.",
+    "This is a crane.",
     "But it can't turn.",
-    "So add a rudder."
+    "So add a servo.",
+    "But it can't lift.",
+    "So add a winch."
    ],
    "cut": [
     [
-     85.55,
-     86.36,
-     "This is a boat."
+     80.46,
+     81.53,
+     "This is a crane."
     ],
     [
-     86.62,
-     87.81,
-     "But it just floats."
-    ],
-    [
-     88.1,
-     89.37,
-     "So add a fan."
-    ],
-    [
-     89.63,
-     90.79,
+     81.81,
+     82.95,
      "But it can't turn."
     ],
     [
-     91.16,
-     92.16,
-     "So add a rudder."
+     83.34,
+     84.61,
+     "So add a servo."
     ],
     [
-     107.31,
-     109.53,
+     85.21,
+     86.3,
+     "But it can't lift."
+    ],
+    [
+     86.4,
+     87.58,
+     "So add a winch."
+    ],
+    [
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "14": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A cat bowl and an impatient cat (drawn). A food box with a servo flap (pin 9) fills the bowl, but it won't stop and food piles up, then a clock module (SDA A4, SCL A5) opens it only at meal time.",
-   "hook": "this is a cat bowl. but it can't fill itself.",
+   "idea": "A bird house with a cat sneaking up: an HC-SR04 (trig 7, echo 6) sees the cat, but the door stays open, then a servo (pin 9) closes the door in time and the bird is safe inside.",
+   "hook": "this is a bird house. but here comes the cat.",
    "lines": [
-    "This is a cat bowl.",
-    "But it can't fill itself.",
+    "This is a bird house.",
+    "But here comes the cat.",
+    "So add a sensor.",
+    "But the door is open!",
     "So add a servo.",
-    "But it never stops!",
-    "So add a clock.",
-    "Now dinner is on time."
+    "Sorry, cat."
    ],
    "cut": [
     [
-     92.91,
-     94.05,
-     "This is a cat bowl."
+     88.35,
+     89.55,
+     "This is a bird house."
     ],
     [
-     94.23,
-     95.55,
-     "But it can't fill itself."
+     89.74,
+     91.15,
+     "But here comes the cat."
     ],
     [
-     95.93,
-     96.9,
+     91.4,
+     92.5,
+     "So add a sensor."
+    ],
+    [
+     92.66,
+     93.92,
+     "But the door is open!"
+    ],
+    [
+     94.19,
+     95.29,
      "So add a servo."
     ],
     [
-     97.06,
-     98.35,
-     "But it never stops!"
+     95.74,
+     96.65,
+     "Sorry, cat."
     ],
     [
-     98.59,
-     99.63,
-     "So add a clock."
-    ],
-    [
-     99.98,
-     101.34,
-     "Now dinner is on time."
-    ],
-    [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "15": {
    "type": "EDUCATIONAL",
-   "idea": "This or that: push button on pin 2 (digitalRead, only HIGH or LOW) against a knob on A0 (analogRead, 0 to 1023, so 1024 values). An LED switches with one and fades with the other.",
-   "hook": "button or knob?",
+   "idea": "Series or parallel: two LEDs in one loop share the 5 volts and are dim, two LEDs side by side, each with its own 220 ohm resistor, are both bright. Red LEDs, about 2 V each.",
+   "hook": "one row or two?",
    "lines": [
-    "Button, or knob?",
-    "One knows only on and off.",
-    "One has a thousand steps."
+    "Two lights, one loop. Dim.",
+    "Two lights, two loops. Bright!",
+    "Each one gets its own resistor."
    ],
    "cut": [
     [
-     102.09,
-     103.37,
-     "Button, or knob?"
+     97.32,
+     99.52,
+     "Two lights, one loop. Dim."
     ],
     [
-     103.76,
-     105.19,
-     "One knows only on and off."
+     100.15,
+     102.42,
+     "Two lights, two loops. Bright!"
     ],
     [
-     105.51,
-     107.04,
-     "One has a thousand steps."
+     103.02,
+     104.77,
+     "Each one gets its own resistor."
     ],
     [
-     107.31,
-     109.53,
+     104.99,
+     107.21,
      "comment test it, I'll send you the guide."
     ]
    ]
