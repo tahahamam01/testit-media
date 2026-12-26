@@ -1,0 +1,105 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.4107,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+const mark=o=>g(at(540,1612,.5),wm(()=>1,INK,AC),o),full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle',MONO='style="font-family:M;font-weight:500;letter-spacing:-.02em"';
+
+const W1=(d,c,w=13)=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round />`;
+const flow=(d,t,s=170)=>`<path d="${d}" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-dasharray="1 30" stroke-dashoffset=${-t*s} />`;
+const say=(t,a,z,txt,s,y,col=INK,hl={})=>{if(t<a||t>=z)return'';const k=out(u(t,a,a+.22));return g(at(540,y+(1-k)*50,.85+.15*k),T(0,0,s,col,txt.split(' ').map(w=>`<tspan fill="${hl[w]||col}">${w}</tspan>`).join('&#160;'),MID),cl(k*2))};
+// reel-two-loops: t in seconds. Voice: .2, 5.05, 7.6, 12.3. Music drop on "Bright!" at DR.
+const S2=2.5,S3=5.02,DR=6.93,S4=7.34,S5=9.39,END=12.27,PL='#2a1740',YE='#ffd53d',hx=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),cl(k))).toString(16).padStart(2,'0')).join('');
+const DEF=`<defs><radialGradient id=gl><stop offset=0 stop-color="#ff4a5e" stop-opacity=.95 /><stop offset=.45 stop-color="#ff4a5e" stop-opacity=.4 /><stop offset=1 stop-color="#ff4a5e" stop-opacity=0 /></radialGradient></defs>`;
+// LED with a face. (x,y) = where its legs meet the wire, br = brightness, o: lid, look, mouth (-1 sad .. 1 happy), open (mouth 0..1), rays
+const led=(x,y,s,br,o={})=>{const l=o.lid??1,[lx,ly]=o.look||[0,0],m=o.mouth??0,c=hx('#7d2436','#ff2f48',br*1.1),e=ex=>g(at(ex,-232),`<ellipse rx=33 ry=${33*l+2} fill="#fff" stroke="${INK}" stroke-width=5 />`+(l>.3?`<circle cx=${lx*13} cy=${ly*13} r=${15} fill="${INK}"/><circle cx=${lx*13+5} cy=${ly*13-6} r=5 fill="#fff"/>`:''));
+ let r='';if(o.rays)for(let k=0;k<11;k++){const a=(-198+k*21.6)*Math.PI/180,d=175+o.rays*22,q=d+(k%2?44:66);r+=`<path d="M${Math.cos(a)*d} ${-225+Math.sin(a)*d}L${Math.cos(a)*q} ${-225+Math.sin(a)*q}" stroke="${o.rc||'#fff'}" stroke-width=17 stroke-linecap=round />`}
+ return g(at(x,y,s,o.r||0),`<circle cy=-215 r=${190+150*br} fill="url(#gl)" opacity=${cl(br*1.15)} />`+r+W1('M-34 -80V0','#9aa5b0',13)+W1('M34 -80V0','#9aa5b0',13)
+ +`<path d="M-96 -118V-262A96 96 0 0 1 96 -262V-118Z" fill="${c}" stroke="${INK}" stroke-width=8 /><path d="M-68 -262A68 68 0 0 1 -18 -326" fill=none stroke="#fff" stroke-width=13 stroke-linecap=round opacity=${.25+.6*br} /><path d="M-116 -122H100V-78H-116Z" fill="${hx('#5c1a29','#d11f38',br)}" stroke="${INK}" stroke-width=8 stroke-linejoin=round />`+e(-38)+e(38)
+ +(o.open?`<ellipse cy=-165 rx=${20+8*o.open} ry=${4+22*o.open} fill="${INK}"/>`:`<path d="M-26 ${-164-m*6}Q0 ${-164+m*26} 26 ${-164-m*6}" fill=none stroke="${INK}" stroke-width=9 stroke-linecap=round />`))};
+// 220 ohm resistor: red red brown (gold)
+const res=(x,y,s=1,hi=0)=>g(at(x,y,s),(hi?R(-104,-60,208,120,50,'none',`stroke="#fff" stroke-width=${14*hi}`):'')+W1('M-95 0H95','#9aa5b0',12)+R(-72,-34,144,68,28,'#e9cfa0',`stroke="${INK}" stroke-width=7`)+R(-46,-31,17,62,0,'#e5303f')+R(-16,-31,17,62,0,'#e5303f')+R(14,-31,17,62,0,'#7a4a22')+R(42,-31,12,62,0,'#c9962c'));
+const board=(lid=1)=>R(220,1370,640,140,28,'#0b8f9c',`stroke="${INK}" stroke-width=8`)+[[330,'5V'],[750,'GND']].map(([x,l])=>R(x-26,1352,52,40,6,INK)+T(x,1470,54,'#fff',l,MID)).join('')+[505,575].map(x=>`<ellipse cx=${x} cy=1440 rx=27 ry=${27*lid} fill="#fff" stroke="${INK}" stroke-width=5 /><circle cx=${x} cy=1432 r=12 fill="${INK}"/>`).join('');
+const YS=1000,YA=790,YB=1170,XS=[490,780],XP=640;
+const SER=[`M330 1352V1290H110V${YS}H456`,`M524 ${YS}H746`,`M814 ${YS}H970V1290H750V1352`];
+const PAR=y=>[`M330 1352V1290H110V${y}H${XP-34}`,`M${XP+34} ${y}H970V1290H750V1352`];
+const wr=(d,c,w=15,k=1)=>`<path d="${d}" fill=none stroke="${INK}" stroke-width=${w+9} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${k} 2"/><path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${k} 2"/>`;
+const RW='#ff4d4d',MW='#ff9d3c',BW='#4a90ff';
+const dot=(d,t,s,c='#fff')=>`<path d="${d}" fill=none stroke="${c}" stroke-width=10 stroke-linecap=round stroke-dasharray="1 40" stroke-dashoffset=${-t*s} />`;
+// one loop. a,b = LED options {br,...}; gone = LED 2 leaves (0..1)
+const serC=(t,a,b,gone=0)=>{const on=!gone&&a.br>.05;return wr(SER[0],RW)+wr(SER[1],MW)+wr(SER[2],BW)+(on?SER.map(d=>dot(d,t,70)).join(''):'')+res(265,YS)+board()+led(XS[0],YS,1.12,a.br,a)+(gone<1?led(XS[1]+gone*60,YS-hop(gone),1.12,b.br,{...b,r:gone*50}):'')};
+const hop=k=>k<=0?0:k*1500-Math.sin(k*Math.PI)*0;
+// two loops
+const parC=(t,a,b,gone=0,k=1,r2=1,hi=0)=>[...PAR(YA).map((d,i)=>wr(d,i?BW:RW,15,k)),...PAR(YB).map((d,i)=>wr(d,i?BW:RW,15,k))].join('')+(a.br>.3?PAR(YB).map(d=>dot(d,t,210)).join(''):'')+(b.br>.3&&!gone?PAR(YA).map(d=>dot(d,t,210)).join(''):'')+(k>=1||r2>0?res(290,YB,1+.12*hi,hi)+(r2>0?res(290,YA-(1-r2)*700,1+.12*hi,hi):''):'')+board()+led(XP,YB,.98,a.br,a)+(gone<1?led(XP+gone*60,YA-hop(gone),.98,b.br,{...b,r:gone*50}):'');
+const coin=(x,y,s=1)=>g(at(x,y,s),`<circle r=74 fill="#ffc21f" stroke="${INK}" stroke-width=8 /><circle r=55 fill=none stroke="#fff" stroke-width=6 opacity=.7 />`+T(0,20,58,INK,'1V',MID));
+const m_=(m,a,o)=>g(at(540,1590,.46),wm(()=>1,m,a),o);
+const pill=(x,y,w,txt,k,f=INK,c='#fff',s=60)=>k<=0?'':g(at(x,y,k),R(-w/2,-58,w,116,34,f,`stroke="${INK}" stroke-width=7`)+T(0,s*.36,s,c,txt,MID));
+function draw(t){const beat=t<DR?.0:Math.exp(-(((t-DR)/P)%1)*3.4),bl=Math.abs(((t+.6)%2.3)-.1)<.07?.1:1;let h=DEF;
+ if(t<S2){ // hook: one loop, dim
+  const d=out(u(t,1.9,2.1)),br=mix(.5,.16,d)+(t<1.9?.05*Math.sin(t*38):0),sh=t<1.9?Math.sin(t*60)*2.5:0;
+  h+=full(PL)+dots('#7a4fb0',.35,540,900,t*900,t*20);
+  const f={br,lid:mix(.85,.42,d)*bl,mouth:mix(-.5,-1,d)};
+  h+=g(`translate(540 1100) scale(${1+.03*u(t,0,2)}) translate(-540 -1100)`,g(at(sh,0),serC(t,{...f,look:[.7,0]},{...f,look:[-.7,0]})));
+  h+=T(540,275,150,'#fff','two lights,',MID)+(t<1.92?T(540,445,170,YE,'one loop.',MID):g(at(540,475,.7+.3*spr(u(t,1.92,2.2))),T(0,0,200,'#ff7f92','dim.',MID)));
+  h+=m_('#fff',CY,.3);
+ }else if(t<S3){ // why: the LEDs eat the volts
+  h+=full('#fff1d0')+dots('#f0c46a',.45,540,900,(t-S2)*1500,t*30);
+  const E=[[0,2.95],[1,3.25],[4,3.55],[3,3.85]],near=(a)=>Math.max(...a.map(v=>bump(t,v+.16,.12))),oa=near([2.95,3.25]),ob=near([3.55,3.85]),pl=u(t,4.1,4.4);
+  h+=say(t,2.5,4.1,'5 volts to share',122,330)+say(t,4.1,S3,'only 1 left',180,350,INK,{1:'#e0243c'});
+  h+=led(285,1240,1.75+.1*oa,.3,{lid:t>3.5?.6:1,look:t<3.5?[.3,-.9]:[.9,.1],mouth:1,open:oa>.05?oa:0});
+  h+=led(795,1240,1.75+.1*ob,.3,{lid:t>4.1?.6:1,look:t<4.1?[-.3,-.9]:[-.9,.1],mouth:1,open:ob>.05?ob:0});
+  for(let i=0;i<5;i++){const e=E.find(q=>q[0]==i),x0=540+(i-2)*180,s=spr(u(t,2.5+i*.03,2.75+i*.03));if(!e){const k=io(pl);h+=coin(540,mix(510,1130,k),Math.max(.01,s)*(1+.25*k));continue}
+   const k=u(t,e[1],e[1]+.2),L=i<2;if(k<1)h+=coin(mix(x0,L?285:795,inn(k)),mix(510,950,k)-Math.sin(k*3.14)*50,Math.max(.01,s)*(1-.45*k))}
+  h+=T(285,1330,56,INK,'eats 2 V',MID+` opacity=${u(t,3.4,3.5)}`)+T(795,1330,56,INK,'eats 2 V',MID+` opacity=${u(t,4,4.1)}`);
+  const k=spr(u(t,4.4,4.75));h+=k>0?res(170,1465,1.25*k)+pill(640,1465,700,'1 V &#247; 220 &#937; = 4.5 mA',k,'#d2566a'):'';
+  h+=m_(INK,AC,.3);
+ }else if(t<S4){ // LED 2 moves to its own loop, then the lights go on
+  const m=u(t,5.75,6.2),k=out(u(t,6.05,6.6)),r2=t<6.35?0:1-Math.abs(1-spr(u(t,6.35,6.75))),on=t>=DR,b=on?1:.16;
+  h+=full(PL)+dots('#7a4fb0',.35,540,900,(t-S3)*1300,t*20);
+  if(on)h+=`<circle cx=540 cy=850 r=${out(u(t,DR,DR+.3))*1500+60} fill="${YE}"/>`;
+  const f=on?{br:1,lid:1,mouth:1,rays:beat+.01}:{br:b,lid:.75*bl,mouth:-.3};
+  if(m<=0)h+=serC(t,{...f,look:[.7,0]},{...f,look:[0,-.9]});
+  else if(m<1){const e=io(m);h+=SER.map((d,i)=>g('',wr(d,[RW,MW,BW][i]),1-m*3)).join('')+PAR(YB).map((d,i)=>wr(d,i?BW:RW,15,k)).join('')+PAR(YA).map((d,i)=>wr(d,i?BW:RW,15,k)).join('')+res(mix(265,290,e),mix(YS,YB,e))+board()+led(mix(XS[0],XP,e),mix(YS,YB,e),mix(1.12,.98,e),b,{lid:1,look:[.3,-.9]})+led(mix(XS[1],XP,e),mix(YS,YA,e)-Math.sin(m*Math.PI)*130,mix(1.12,.98,e),b,{lid:1,look:[0,.6],open:.6})}
+  else h+=parC(t,{...f,look:on?[0,0]:[-.8,-.5]},{...f,look:on?[0,0]:[-.8,0]},0,k,r2);
+  h+=on?g(at(540,315,.6+.4*spr(u(t,DR,DR+.3))),T(0,0,210,INK,'bright!',MID)):t<5.85?T(540,300,150,'#fff','two lights,',MID):T(540,300,170,YE,'two loops.',MID);
+  h+=m_(on?INK:'#fff',on?INK:CY,.3);
+ }else if(t<S5){ // each its own resistor
+  const q=cl(bump(t,8.95,.35)+bump(t,7.75,.2)),f={br:1,mouth:1,look:[-.9,.3],lid:bl};
+  h+=full('#a9f0d6')+dots('#3fc79c',.4,540,900,(t-S4)*1500,t*30);
+  h+=g(at(0,20),parC(t,f,f,0,1,1,.35+.65*q));
+  h+=(t<8.35?say(t,7.36,8.35,'each one gets',150,300):say(t,8.35,S5,'its own resistor.',128,300,INK,{'resistor.':'#d02a42'}));
+  const a=spr(u(t,8.35,8.7)),b=spr(u(t,8.5,8.85));h+=pill(290,YA+115,310,'13.6 mA',a)+pill(290,YB-95,310,'13.6 mA',b);
+  h+=m_(INK,AC,.3);
+ }else if(t<END){ // one LED leaves
+  const go=u(t,10.35,10.95)**1.6,off=t>=10.4,z=on=>({br:on?1:0,lid:on?1:.05,mouth:on?1:-1,rays:on?beat+.01:0});
+  const j=t<10.35&&t>10?Math.abs(Math.sin((t-10)*18))*22:0;
+  h+=full(PL)+R(0,960,1080,960,0,YE)+R(0,952,1080,16,0,INK);
+  h+=`<clipPath id=ca><rect width=1080 height=952 /></clipPath><clipPath id=cb><rect y=968 width=1080 height=952 /></clipPath>`;
+  const w={look:[0,-.8]};
+  h+=g('',g('translate(-20 -60) scale(.6)',serC(t,{...(off?{...z(0)}:{br:.22,lid:.6,mouth:-.5}),look:[.8,0]},{br:off?0:.22,lid:.9,mouth:.6,look:[.9,-.4],...(j?{r:Math.sin(t*40)*4}:{})},go)),1,'clip-path="url(#ca)"');
+  h+=g('',g('translate(0 852) scale(.48)',parC(t,{...z(1),look:off?[.6,-.8]:[0,0]},{...(off?{br:0,lid:.9,mouth:.6}:z(1)),look:[.9,-.4],...(j?{r:Math.sin(t*40)*4}:{})},go)),1,'clip-path="url(#cb)"');
+  const X=790;
+  h+=T(X,330,92,'#fff','one loop',MID)+T(X,1200,92,INK,'two loops',MID);
+  h+=t<10.6?'':g(at(X,560,spr(u(t,10.6,10.95))+.001),T(0,0,160,'#ff7f92','both',MID)+T(0,140,160,'#ff7f92','off.',MID));
+  h+=t<11?'':g(at(X,1400,spr(u(t,11,11.35))+.001),T(0,0,160,'#d01f38','still',MID)+T(0,140,160,'#d01f38','on.',MID));
+  h+=pill(540,960,760,t<10.35?'what if one leaves?':'one leaves...',spr(u(t,9.4,9.7)),'#fff',INK,72);
+  h+=g(at(X,1600,.4),wm(()=>1,INK,INK),.3);
+ }else{const e0=(t-END)*2;
+  h+=full('#fff')+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#ffeef0"/>`+dots('#ffb3bf',.6,540,560,e0*420,t*30)+g(at(540,500,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(770,730,k)})`,T(0,0,76,INK,'build both, free.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1110,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+ }
+ s_.innerHTML=h}
+</script>
