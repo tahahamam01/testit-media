@@ -1,0 +1,95 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.3333,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+const mark=o=>g(at(540,1612,.5),wm(()=>1,INK,AC),o),full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle',MONO='style="font-family:M;font-weight:500;letter-spacing:-.02em"';
+
+const W1=(d,c,w=13)=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round />`;
+const flow=(d,t,s=170)=>`<path d="${d}" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-dasharray="1 30" stroke-dashoffset=${-t*s} />`;
+const say=(t,a,z,txt,s,y,col=INK,hl={})=>{if(t<a||t>=z)return'';const k=out(u(t,a,a+.22));return g(at(540,y+(1-k)*50,.85+.15*k),T(0,0,s,col,txt.split(' ').map(w=>`<tspan fill="${hl[w]||col}">${w}</tspan>`).join('&#160;'),MID),cl(k*2))};
+// reel-servo-inside: t in seconds. Voice: 0.25, 2.8, 5.55, 12.1. Cuts on the bars.
+const S2=2.667,S3=5.333,S4=8,END=12,BL='#2f6bff',BD='#1c47bd',WH='#f4f7fa',BR='#e0a93a',RAD=Math.PI/180;
+// output angle in degrees
+const A4=[[8.45,30],[9.35,120],[10.2,120],[10.5,70],[10.75,70],[11.25,120],[99,120]];
+const TH=t=>{if(t<S2)return 90-70*Math.cos(t*4.2);if(t<S3)return 25+130*(.5-.5*Math.cos((t-S2)*2.2));if(t<S4)return 20+135*(.5-.5*Math.cos(cl((t-S3-.15)/2.3)*Math.PI*1.6));
+ for(let i=0;i<A4.length;i++)if(t<A4[i][0]){const q=A4[i-1];return q?mix(q[1],A4[i][1],io(u(t,q[0],A4[i][0]))):A4[i][1]}return 120};
+// toothed wheel from the side
+const wheel=(cx,y,h,r,a,N,col,dk)=>{let c=R(cx-r,y,2*r,h,5,col);for(let k=0;k<N;k++){const q=a+k*2*Math.PI/N,z=Math.cos(q);if(z>.08)c+=R(cx+r*Math.sin(q)-9*z/2*(r>60?1:1.2),y,9*z*(r>60?1:1.2),h,1,dk)}return c+R(cx-r,y,2*r,h,5,'none',`stroke="${INK}" stroke-width=5`)};
+const eye=(x,y,r,lx,ly,l=1)=>g(at(x,y),`<ellipse rx=${r} ry=${r*l} fill="#fff" stroke="${INK}" stroke-width=${r*.13} />`+(l>.3?`<circle cx=${lx*r*.4} cy=${ly*r*.4} r=${r*.45} fill="${INK}"/><circle cx=${lx*r*.4+r*.15} cy=${ly*r*.4-r*.16} r=${r*.14} fill="#fff"/>`:''));
+const horn=th=>{const x=Math.cos(th*RAD)*300;return R(126,-478,88,62,12,WH,`stroke="${INK}" stroke-width=6`)+R(Math.min(170,170+x)-20,-500,Math.abs(x)+40,34,17,WH,`stroke="${INK}" stroke-width=6`)};
+const cable=()=>['#7a4a22','#e5303f','#ff8a1e'].map((c,i)=>W1(`M-330 ${348+i*24}H-420Q-500 ${348+i*24} ${-500-i*0} ${430+i*24}T-700 ${640+i*24}`,c,20)).join('');
+const PW=['M130 200V356','M170 200V356','M210 200V356'],MW=['M-200 330V356','M-100 330V356'];
+// the servo cut open. o: hi = part to light up (m,g,p), look = eyes of the board
+const guts=(t,th,o)=>{const a=th*RAD,d=k=>o.hi&&!o.hi.includes(k)?.28:1,w2=a,w1=-a*3,w0=a*3*135/25;let c=cable();
+ c+=R(-460,-70,920,54,12,BD,`stroke="${INK}" stroke-width=7`)+R(-330,-330,660,760,34,'#dfe8ff',`stroke="${BL}" stroke-width=30`)+R(70,-398,200,70,16,'#dfe8ff',`stroke="${BL}" stroke-width=26`);
+ c+=g('',W1(MW[0],'#e5303f',12)+W1(MW[1],INK,12)+R(-159,-170,18,190,4,'#9aa5b0')+R(-290,0,280,330,34,'#b9c4ce',`stroke="${INK}" stroke-width=7`)+R(-262,28,34,274,16,'#e6ecf1')+R(-290,250,280,30,0,'#8c98a4')+R(-190,-24,80,26,6,'#8c98a4',`stroke="${INK}" stroke-width=5`)+g(at(-138,140),`<text y=26 font-size=70 fill="${INK}" ${MID}>M</text>`)+(o.run?[0,1,2].map(i=>`<path d="M${-330-i*0} 0" />`).join(''):''),d('m'));
+ c+=g('',R(1,-262,18,150,4,'#9aa5b0')+wheel(-150,-176,46,25,w0,6,BR,'#8a5f10')+wheel(10,-176,46,135,w1,26,WH,'#aeb9c4')+wheel(10,-232,54,40,w1,9,WH,'#aeb9c4'),d('g'));
+ c+=g('',R(152,-440,36,480,4,'#9aa5b0',`stroke="${INK}" stroke-width=4`),Math.max(d('p'),d('g')))+g('',wheel(170,-232,48,120,w2,24,'#ffd23c','#c08a00'),d('g'));
+ const mk=Math.sin(a-Math.PI/2),kz=1;
+ c+=g('',PW.map((p,i)=>W1(p,[INK,MG,'#e5303f'][i],12)).join('')+R(60,70,220,130,20,'#2c3540',`stroke="${INK}" stroke-width=6`)+R(84,18,172,60,14,MG,`stroke="${INK}" stroke-width=6`)+R(170+mk*70-8,22,16,52,6,'#fff')+(o.sig?flow(PW[1],t,220):''),d('p'));
+ c+=R(-296,354,592,58,10,'#12805c',`stroke="${INK}" stroke-width=5`)+eye(-34,376,34,o.look[0],o.look[1],o.lid??1)+eye(44,376,34,o.look[0],o.look[1],o.lid??1);
+ return c+horn(th)};
+// the closed front with a face
+const shell=(t,th,wow)=>R(-460,-70,920,54,12,BD,`stroke="${INK}" stroke-width=7`)+`<circle cx=-408 cy=-43 r=16 fill="${INK}"/><circle cx=408 cy=-43 r=16 fill="${INK}"/>`+R(70,-398,200,90,16,BL,`stroke="${INK}" stroke-width=7`)+R(-345,-345,690,790,40,BL,`stroke="${INK}" stroke-width=8`)+R(-345,-112,690,8,0,BD)+R(-318,-318,30,180,14,'#7fa4ff')+eye(-120,110,92,Math.cos(th*RAD)*.9,wow?0:-.95)+eye(120,110,92,Math.cos(th*RAD)*.9,wow?0:-.95)+(wow?`<ellipse cy=300 rx=44 ry=56 fill="${INK}"/>`:`<path d="M-60 290Q0 ${320} 60 290" fill=none stroke="${INK}" stroke-width=16 stroke-linecap=round />`);
+const mk2=(m,a,o)=>g(at(540,1612,.5),wm(()=>1,m,a),o);
+const tag=(x,y,w,txt,k,c=INK,f='#fff')=>k<=0?'':g(at(x,y,k),R(-w/2,-52,w,104,26,c)+T(0,20,58,f,txt,MID));
+const hand=(x,y)=>g(at(x,y,1,0),`<path d="M700 -62H62A62 62 0 0 0 62 62H700Z" fill="#ffd9b8" stroke="${INK}" stroke-width=9 /><path d="M36 -32A40 40 0 0 0 36 34" fill=none stroke="${INK}" stroke-width=6 opacity=.35 />`);
+function draw(t){const beat=Math.exp(-(((t/P/2)%1))*3.2),th=TH(t);let h='';
+ if(t<S2){ // hook: the closed servo, then its front comes off
+  const o=inn(u(t,1.55,2.15)),sh=t>1.3&&t<1.6?Math.sin(t*90)*9:0;
+  h+=full('#ff9a3d')+dots('#fff',.4,540,1020,t<1.55?-200:(t-1.55)*1500,t*30);
+  const k=1+.12*inn(u(t,2.3,S2));
+  h+=g(at(560+sh,1090,1.02*k),guts(t,th,{look:[.2,-.9]}));
+  if(o<1)h+=g(at(560+sh-o*200,1090+o*1500,1.02*(1+.2*o),-o*38),shell(t,th,t>1.3)+(''));
+  h+=T(540,310,150,INK,"what's inside",MID)+T(540,460,170,'#fff','a servo?',MID+` stroke="${INK}" stroke-width=18 paint-order=stroke stroke-linejoin=round`);
+  h+=mk2(INK,INK,.28);
+ }else if(t<S3){ // motor, then gears
+  const m=t<3.62,k=io(u(t,3.5,3.95)),z0=mix(1.12,1.55,out(u(t,S2,S2+.5)));
+  const z=mix(z0,1.55,k),fx=mix(-150,10,k),fy=mix(110,-190,k);
+  h+=full(m?'#c9f5e4':'#fff0b8')+dots(m?'#5fcda4':'#e8bf3a',.45,540,1000,(t-(m?S2:3.62))*1500,t*30);
+  h+=g(`translate(540 ${mix(1000,1030,k)}) scale(${z}) translate(${-fx} ${-fy})`,guts(t,th,{hi:m?'m':'g',look:[m?-.6:0,-.9]}));
+  h+=R(0,0,1080,m?500:500,0,m?'#c9f5e4':'#fff0b8')+say(t,2.72,3.62,'a motor',210,370,INK,{motor:'#0b8a5f'})+say(t,3.62,S3,'and some gears.',124,360,INK,{'gears.':'#c27d00'});
+  h+=tag(540,1500,560,'spins fast',m?spr(u(t,2.95,3.4)):0)+tag(540,1500,780,'slower, but stronger',m?0:spr(u(t,4.1,4.5)));
+  h+=mk2(INK,AC,.3);
+ }else if(t<S4){ // the knob
+  const z=mix(1.2,1.5,out(u(t,S3,S3+.6))),fx=mix(60,110,out(u(t,S3,S3+.6)));
+  h+=full('#ffd3ec')+dots('#ff7fce',.45,540,1100,(t-S3)*1300,t*30);
+  h+=g(`translate(540 960) scale(${z}) translate(${-fx} ${-120})`,guts(t,th,{hi:'p',sig:1,look:[.5,-.8]}));
+  h+=R(0,0,1080,500,0,'#ffd3ec')+say(t,5.45,6.4,'and a knob',180,370,INK,{knob:'#d6009f'})+say(t,6.4,S4,'that tells it',130,290)+say(t,6.92,S4,'where it is.',160,440,'#d6009f');
+  const k=spr(u(t,6.2,6.7));h+=k>0?g(at(540,1475,k),R(-330,-80,660,160,40,INK)+T(-280,22,60,'#fff','I am at')+T(290,34,100,'#ff8ade',Math.round(th)+'&#176;','text-anchor=end')):'';
+  h+=mk2(INK,AC,.3);
+ }else if(t<END){ // the loop: compare and correct
+  const d=Math.round(th),ok=Math.abs(120-th)<1.2,ph=t>=10.15&&t<10.8,on=!ok,c=ok?'#3df08a':'#ff8ade';
+  h+=full('#141a3c')+dots(ok?'#3df08a':'#5b6bd6',.3,540,900,ok?(t-(t<10.3?9.3:11.2))*1500:-300,t*20);
+  h+=ph||t>=10.15&&t<11.2?T(540,310,150,'#fff',t<10.78?'push it...':'it goes back.',MID):ok?T(540,310,150,'#3df08a','match. stop.',MID):T(540,310,150,'#fff','you say 120&#176;.',MID);
+  // top view: dial and arm
+  const X=540,Y=960,pa=(a,r)=>[X-Math.cos(a*RAD)*r,Y-Math.sin(a*RAD)*r];
+  let tk='';for(let a=0;a<=180;a+=10){const[x,y]=pa(a,400),[p,q]=pa(a,a%30?425:445);tk+=`<path d="M${x} ${y}L${p} ${q}" stroke="#fff" opacity=${a<=th+.5?1:.35} stroke-width=8 stroke-linecap=round />`}
+  h+=tk+[[0,'0&#176;'],[90,'90&#176;'],[180,'180&#176;']].map(([a,l])=>{const[x,y]=pa(a,a==90?478:400);return T(x,a==90?y:y+72,46,'#aab4e8',l,MID)}).join('');
+  const[gx,gy]=pa(120,340);h+=`<path d="M${X} ${Y}L${gx} ${gy}" stroke="#3df08a" stroke-width=84 stroke-linecap=round opacity=${.22+.14*beat} /><path d="M${X} ${Y}L${gx} ${gy}" stroke="#3df08a" stroke-width=6 stroke-dasharray="4 20" stroke-linecap=round />`;
+  h+=R(X-300,Y-130,600,260,40,BD)+R(X-240,Y-130,480,260,40,BL)+`<circle cx=${X-268} cy=${Y} r=14 fill="#141a3c"/><circle cx=${X+268} cy=${Y} r=14 fill="#141a3c"/>`;
+  h+=g(`translate(${X} ${Y}) rotate(${th-180})`,`<path d="M0 -58L330 -34A34 34 0 0 1 330 34L0 58A58 58 0 0 1 0 -58Z" fill="${WH}" stroke="${INK}" stroke-width=7 />`+[150,215,280].map(x=>`<circle cx=${x} r=11 fill="${INK}"/>`).join('')+`<circle r=30 fill="#9aa5b0" stroke="${INK}" stroke-width=6 />`);
+  if(t>=9.95&&t<11){const[x,y]=pa(th,300),q=out(u(t,9.95,10.2)),e=inn(u(t,10.72,10.95));h+=g(`translate(${x+34+(1-q+e)*600} ${y-40-(1-q+e)*200}) rotate(-20)`,`<path d="M900 -62H62A62 62 0 0 0 62 62H900Z" fill="#fff" stroke="${INK}" stroke-width=9 /><path d="M36 -32A40 40 0 0 0 36 34" fill=none stroke="${INK}" stroke-width=6 opacity=.35 />`)}
+  const row=(y,l,v,cc)=>R(90,y,900,122,32,'#232b5c')+T(136,y+80,58,'#fff',l)+T(944,y+88,86,cc,v,'text-anchor=end');
+  h+=row(1160,'you said','120&#176;','#3df08a')+row(1298,'the knob says',d+'&#176;',c)+R(90,1436,900,104,32,on&&!ph&&t>8.4?'#ffd23c':'#0c1029')+T(540,1508,58,on&&!ph&&t>8.4?INK:'#aab4e8',ok?'same? motor off':t<8.4?'not the same...':ph?'hey!':'not the same: motor on',MID);
+  h+=mk2('#fff',CY,.35);
+ }else{const e0=(t-END)*2;
+  h+=full('#fff')+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#e6efff"/>`+dots('#9dbcff',.6,540,560,e0*420,t*30)+g(at(540,500,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(770,730,k)})`,T(0,0,76,INK,'turn one yourself, free.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1110,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+ }
+ s_.innerHTML=h}
+</script>
