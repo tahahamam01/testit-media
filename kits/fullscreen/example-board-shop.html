@@ -1,0 +1,115 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.5659,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+const mark=o=>g(at(540,1612,.5),wm(()=>1,INK,AC),o),full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle',MONO='style="font-family:M;font-weight:500;letter-spacing:-.02em"';
+
+const W1=(d,c,w=13)=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round />`;
+const flow=(d,t,s=170)=>`<path d="${d}" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-dasharray="1 30" stroke-dashoffset=${-t*s} />`;
+const say=(t,a,z,txt,s,y,col=INK,hl={})=>{if(t<a||t>=z)return'';const k=out(u(t,a,a+.22));return g(at(540,y+(1-k)*50,.85+.15*k),T(0,0,s,col,txt.split(' ').map(w=>`<tspan fill="${hl[w]||col}">${w}</tspan>`).join('&#160;'),MID),cl(k*2))};
+
+// reel-board-shop: t in seconds. Voice: .12, 2.02, 3.62, 10.35. Music drop at DR.
+const hx=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),cl(k))).toString(16).padStart(2,'0')).join('');
+const S1=1.92,DR=3.4,SW=[0,2,4,6,8,10].map(i=>DR+i*P),SH=SW[5],END=10.3,YE='#ffd257',CO='#ff6f5e',GN='#22c47a';
+const DEF=`<defs><filter id=sh x=-30% y=-30% width=160% height=170%><feDropShadow dx=0 dy=10 stdDeviation=10 flood-color="#0b3040" flood-opacity=.25 /></filter><radialGradient id=gl><stop offset=0 stop-color="#ff4a5e" stop-opacity=.85 /><stop offset=.45 stop-color="#ff4a5e" stop-opacity=.35 /><stop offset=1 stop-color="#ff4a5e" stop-opacity=0 /></radialGradient></defs>`;
+// the five boards, sizes and pin places as in TESTIT. d = pin 5, n = GND
+const B={uno:{w:290,h:200,c:'#0a7487',l:'UNO',N:'Arduino Uno',f:'the classic one',d:[211,14],n:[120,186],rows:[[112,12.4,14,14],[92,14,3,186],[168,17,6,186]]},
+ nano:{w:240,h:104,c:'#0a7487',l:'NANO',N:'Arduino Nano',f:'sits on a breadboard',d:[120,10],n:[204,94],rows:[[22,14,15,10],[22,14,15,94]]},
+ mega:{w:440,h:216,c:'#0a7487',l:'MEGA',N:'Arduino Mega',f:'54 digital pins',d:[212,14],n:[128,202],rows:[[100,14,14,14],[100,14,3,202],[156,13.4,16,202]]},
+ esp:{w:264,h:132,c:'#17191d',l:'ESP32',N:'ESP32',f:'fast, 3.3 volts',d:[132,122],n:[36,122],rows:[[28,16,14,10],[20,16,15,122]]},
+ pico:{w:296,h:116,c:'#0f7a45',l:'PICO',N:'Raspberry Pi Pico',f:'small, 26 pins to use',d:[99,106],n:[43,106],rows:[[15,14,20,10],[15,14,20,106]]}},ID=['uno','nano','mega','esp','pico'];
+const eye=(x,y,r,lx,ly,l=1)=>g(at(x,y),`<ellipse rx=${r} ry=${Math.max(2,r*l)} fill="#fff" stroke="${INK}" stroke-width=${r*.14} />`+(l>.3?`<circle cx=${lx*r*.42} cy=${ly*r*.42} r=${r*.48} fill="${INK}"/><circle cx=${lx*r*.42+r*.15} cy=${ly*r*.42-r*.18} r=${r*.15} fill="#fff"/>`:''));
+// centred on 0,0. o: eyes [lx,ly,lid], no eyes = chip
+const brd=(id,o={})=>{const b=B[id],big=b.h>150;let h=R(0,0,b.w,b.h,8,b.c,`stroke="${INK}" stroke-width=3`);
+ for(const[x,s,n,y]of b.rows){if(big)h+=R(x-8,y-8,(n-1)*s+16,16,3,'#15171a');for(let i=0;i<n;i++)h+=big?R(x+i*s-3,y-3,6,6,1,'#6c7681'):`<circle cx=${x+i*s} cy=${y} r=4.6 fill="#d9b44a"/><circle cx=${x+i*s} cy=${y} r=2 fill="${INK}"/>`}
+ if(id=='mega')for(let i=0;i<16;i++)h+=(i?'':R(397,14,34,188,3,'#15171a'))+R(403,19+i*11.4,6,6,1,'#6c7681')+R(419,19+i*11.4,6,6,1,'#6c7681');
+ const m=b.h/2;
+ h+=big?R(-14,34,54,48,4,'#b9c3cc',`stroke="${INK}" stroke-width=2`)+R(-6,b.h-66,44,36,4,'#15171a'):R(-8,m-16,34,32,4,'#b9c3cc',`stroke="${INK}" stroke-width=2`);
+ const X=id=='esp'?b.w-104:b.w*.58;
+ if(id=='esp')h+=R(X,28,96,76,4,'#c3ccd5')+`<path d="M${X+100} 34h-0" />`;
+ if(o.eyes){const[lx,ly,l]=o.eyes,q=id=='esp'?86:id=='uno'?130:id=='mega'?200:b.w*.36;h+=eye(q-20,m-6,17,lx,ly,l)+eye(q+20,m-6,17,lx,ly,l)+W1(`M${q-9} ${m+18}Q${q} ${m+28} ${q+9} ${m+18}`,'#fff',5)}
+ else h+=big?R(b.w*.42,b.h*.56,b.w*.34,30,4,'#15171a'):id=='esp'?'':g(at(b.w*.36,m,1,id=='nano'?45:0),R(-17,-17,34,34,3,'#15171a'));
+ const tx=id=='esp'?X+48:id=='uno'?215:id=='mega'?300:b.w*.7;
+ h+=T(tx,m+(o.eyes?8:big?-6:9),id=='esp'?25:big?34:26,id=='esp'?INK:'#fff',b.l,MID);
+ return `<g transform="translate(${-b.w/2} ${-b.h/2})">${h}</g>`};
+// LED customer. origin between its feet, legs L long. Right leg = the long one (+)
+const led=(x,y,s,o={})=>{const br=o.br||0,[lx,ly]=o.look||[0,0],l=o.lid??1,m=o.mouth??0,L=o.L||90,[a,b]=o.feet||[[-34,0],[34,0]],c=hx('#c43a4e','#ff2f48',br);
+ let r='';if(br>.5)for(let k=0;k<9;k++){const q=(-180+k*22.5)*Math.PI/180,d=172+(o.p||0)*16,e=d+(k%2?38:58);r+=W1(`M${Math.cos(q)*d} ${-L-140+Math.sin(q)*d}L${Math.cos(q)*e} ${-L-140+Math.sin(q)*e}`,'#ffb020',15)}
+ return g(at(x,y,s,o.r||0),`<circle cy=${-L-130} r=300 fill="url(#gl)" opacity=${br} />`+r+W1(`M-34 ${-L-20}V${a[1]*.4-L*.5}L${a[0]} ${a[1]}`,'#8a94a0',14)+W1(`M34 ${-L-20}V${b[1]*.4-L*.5}L${b[0]} ${b[1]}`,'#8a94a0',14)
+ +`<path d="M-96 ${-L-30}v-140a96 96 0 0 1 192 0v140Z" fill="${c}" stroke="${INK}" stroke-width=8 /><path d="M-70 ${-L-170}a70 70 0 0 1 46 -62" fill=none stroke="#fff" stroke-width=12 stroke-linecap=round opacity=.55 /><path d="M-104 ${-L-34}h220v34h-220Z" fill="${c}" stroke="${INK}" stroke-width=8 stroke-linejoin=round />`
+ +eye(-36,-L-140,31,lx,ly,l)+eye(36,-L-140,31,lx,ly,l)+(o.open?`<ellipse cy=${-L-72} rx=17 ry=${19*o.open} fill="${INK}"/>`:W1(`M-24 ${-L-76}Q0 ${-L-76+m*28} 24 ${-L-76}`,INK,9)))};
+const res=(x,y)=>g(at(x,y),W1('M-86 0H86','#8a94a0',12)+R(-52,-24,104,48,20,'#e8c890',`stroke="${INK}" stroke-width=5`)+['#d5202c','#d5202c','#7a4420'].map((c,i)=>R(-34+i*20,-22,10,44,0,c)).join('')+R(30,-22,8,44,0,'#d9a520'));
+const cursor=(x,y,s)=>g(at(x,y,s),`<path d="M0 0L0 26L6.4 20.2L10.6 30L15 28.2L10.8 18.6L19.4 18.2Z" fill="#fff" stroke="${INK}" stroke-width=2 stroke-linejoin=round />`,1,'filter="url(#sh)"');
+const BS=1.95,CYB=1165,pin=(id,p)=>[540+(B[id][p][0]-B[id].w/2)*BS,CYB+(B[id][p][1]-B[id].h/2)*BS];
+const path=(id)=>{const d=pin(id,'d'),n=pin(id,'n'),yb=CYB+B[id].h/2*BS+30,top=B[id].d[1]<50;
+ return{n:[[326,850],[52,850],[52,yb],[n[0],yb],n],d:top?[[650,850],[650,905],[d[0],905],[d[0],905],d]:[[650,850],[1030,850],[1030,yb],[d[0],yb],d]}};
+const poly=(A,Bq,k)=>'M'+A.map((p,i)=>p.map((v,j)=>mix(v,Bq[i][j],k).toFixed(1)).join(' ')).join('L');
+const wr=(d,c)=>W1(d,INK,20)+W1(d,c,13);
+const tag=(x,y,s,r=0)=>g(at(x,y,s,r),W1('M0 -44V-20',INK,4)+R(-46,-22,92,62,12,'#fff',`stroke="${INK}" stroke-width=5`)+T(0,26,50,CO,'?',MID));
+const SHELF=[['uno',215,690,1.12],['mega',700,690,1.12],['nano',190,985,1.12],['esp',530,985,1.12],['pico',868,985,1.12]];
+const wall=(t)=>{let h=full(YE);for(let i=0;i<9;i++)h+=R(i*128,0,64,1330,0,'#ffc93d');h+=R(0,1330,1080,590,0,'#d9503f')+R(0,1322,1080,20,0,INK);return h};
+const shelves=y=>R(30,y,1020,30,8,'#a8683a',`stroke="${INK}" stroke-width=6`);
+function draw(t){const beat=Math.exp(-((((t-DR)/P)%1+1)%1)*3.5),bl=t%2.3>2.18?.08:1;let h=DEF;
+ if(t<S1){ // the board shop
+  h+=wall(t)+shelves(810)+shelves(1062);
+  const sel=Math.floor(t/.32)%5;
+  SHELF.forEach(([id,x,y,s],i)=>{const j=i==sel?Math.abs(Math.sin((t%.32)/.32*Math.PI))*26:0,b=B[id],yy=(y<800?807:1059)-b.h*s/2-3-j;h+=g(at(x,yy,s,j?Math.sin(t*30)*2:0),brd(id,{eyes:[cl((540-x)/300,-1,1),.8,1]}));h+=tag(x+b.w*s*.3,(y<800?878:1130),.85,Math.sin(t*5+i)*6)});
+  const[q,qy]=[(SHELF[sel][1]-540)/330,-.9];
+  h+=led(540,1545,1.02,{look:[cl(q,-1,1),qy],lid:1,open:.7,L:80,r:Math.sin(t*7)*4});
+  h+=say(t,-1,S1,'which board',152,330)+say(t,-1,S1,'should you buy?',130,465,INK,{'buy?':'#d02a42'});
+  h+=mark(.3);
+ }else if(t<DR){ // two wrong shoes
+  const k=out(u(t,S1,S1+.25)),w=Math.sin((t-S1)*9)*9*(1-.3*u(t,3,DR)),lz=u(t,2.95,3.3);
+  h+=full(YE)+`<circle cx=540 cy=1300 r=${k*1700} fill="${CO}"/>`+dots('#ff9c8c',.5,540,1000,(t-S1)*1200,t*20);
+  h+=R(0,1500,1080,420,0,'#a93327')+R(0,1494,1080,14,0,INK);
+  const sl=out(u(t,S1+.05,S1+.35));
+  h+=g(at(350-(1-sl)*600,1392,1.0,-3-w*.4),brd('mega',{eyes:[.5,-.8,1]}))+g(at(820+(1-sl)*600,1440,1.0,4+w*.5),brd('pico',{eyes:[-.6,-.8,1]}));
+  h+=led(560+w*4,1290,1.55,{look:[Math.sin(t*9),.8],open:1,L:120,r:w,feet:[[-150,18],[165,92]]});
+  h+=say(t,S1+.08,DR,"don't",210,330,'#fff')+say(t,S1+.28,DR,'guess.',230,530,INK);
+  h+=mark(.3);
+  h+=lz>0?`<circle cx=540 cy=1165 r=${inn(lz)*1500} fill="#fff"/>`:'';
+ }else if(t<SH){ // TESTIT: one click, next board
+  let i=0;while(t>=SW[i+1])i++;const a=SW[i],id=ID[i],pr=ID[Math.max(0,i-1)],e=t-a,k=i?io(u(e,.02,.34)):1,on=e>.52||(i==0&&e<0)?1:0,b=B[id];
+  h+=full('#fff')+dots('#b5e6f0',.55,540,1165,e*1500,t*24);
+  h+=g(at(540,272+(1-out(u(e,0,.2)))*40),T(0,0,id=='pico'?112:140,INK,i?b.N.replace('Arduino ',''):'try all five',MID)+T(0,84,i?66:84,AC,i?b.f:'on TESTIT.',MID),cl(e*9+.2));
+  if(i&&e<.22)h+=g(at(540-out(e/.22)*900,CYB,BS),brd(pr));
+  h+=g(at(540+(i?(1-spr(u(e,0,.45)))*900:0),CYB,BS*(i?1:.7+.3*spr(u(e,0,.4)))),brd(id),1,'filter="url(#sh)"');
+  const p0=path(pr),p1=path(id),dn=poly(p0.n,p1.n,k),dd=poly(p0.d,p1.d,k);
+  h+=wr(dn,'#3a434c')+wr(dd,'#ff9d1e');
+  if(on)h+=flow('M394 850H650'+dd.replace('M','L'),t)+flow(dn.replace('M','').split('L').reverse().map((q,j)=>(j?'L':'M')+q).join(''),-t*-1);
+  h+=res(560,850)+W1('M394 850H480','#8a94a0',12);
+  h+=led(360,856,1,{br:on,p:beat,L:70,look:on?[0,0]:[.5,1],lid:bl,mouth:on?1:0,open:on?0:.6,r:0});
+  // code + run
+  h+=g(at(800,720),R(-190,-46,380,92,22,INK)+`<text text-anchor=middle y=16 font-size=46 fill="#fff" ${MONO}>int led = <tspan fill="${CY}">5</tspan>;</text>`);
+  const pd=bump(e,.5,.06);
+  h+=g(at(800,585,1-.1*pd),R(-150,-56,300,112,56,on?GN:AC)+`<path d="M-92 -26L-50 0L-92 26Z" fill="#fff" stroke="#fff" stroke-width=8 stroke-linejoin=round />`+T(38,20,56,'#fff',on?'runs':'run',MID));
+  // tiles
+  ID.forEach((q,j)=>{const x=132+j*204,ac=j==i;h+=g(at(x,1498,ac?1.05-.1*bump(e,0,.07):1),R(-94,-62,188,124,20,ac?'#dff8fd':'#fff',`stroke="${ac?AC:'#c8d4da'}" stroke-width=${ac?8:4}`)+g(at(0,-12,.36),brd(q))+T(0,50,27,INK,['Uno','Nano','Mega','ESP32','Pico'][j],MID))});
+  const tx=j=>[132+j*204+10,1500],rn=[850,600],nx=tx(Math.min(4,i+1)),c=e<.5?[mix(tx(i)[0],rn[0],io(u(e,.12,.46))),mix(1500,600,io(u(e,.12,.46)))]:i<4?[mix(rn[0],nx[0],io(u(e,.62,1.08))),mix(600,1500,io(u(e,.62,1.08)))]:rn;
+  h+=cursor(c[0],c[1],3.3*(1-.12*(pd+bump(e,0,.06))));
+  h+=mark(.3);
+ }else if(t<END){ // all five fit
+  const e=t-SH;h+=wall(t)+shelves(890)+shelves(1290);
+  [['uno',250,890],['mega',735,890],['nano',190,1290],['esp',530,1290],['pico',868,1290]].forEach(([id,x,y],i)=>{const j=Math.abs(Math.sin((t-SH)/P*Math.PI+i))*12,k=spr(u(e,i*.05,i*.05+.4)),hh=B[id].h;h+=g(at(x,y-hh/2-3-j,1),led(id=='mega'?-10:0,-hh/2+10,(y<1000?.62:.54)*k+.001,{br:1,L:46,mouth:1,p:beat,lid:bl})+brd(id))});
+  h+=say(t,SH-.1,END,'which one',150,300)+say(t,SH+.1,END,'fits you?',150,440,INK,{'you?':'#d02a42'});
+  h+=mark(.3);
+ }else{const e0=(t-END)*2;
+  h+=full(YE)+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#fff"/>`+dots('#ffe08a',.8,540,560,e0*420,t*30)+g(at(540,500,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(770,730,k)})`,T(0,0,76,INK,'try before you buy.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1110,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+ }
+ s_.innerHTML=h}
+</script>
