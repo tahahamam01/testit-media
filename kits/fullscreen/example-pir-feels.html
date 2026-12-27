@@ -1,0 +1,134 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+.m text{font-family:M;font-weight:500;letter-spacing:0}</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+// reel-pir-feels: a PIR sensor has no camera, it feels moving body heat; that's why the light goes out when you sit still
+const P=.4955,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',RD='#ff3b52',YE='#ffd23a',OR='#ff7a1a',NV='#141a3c',SK='#c98a5e';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+
+
+const s_=document.getElementById('s_');
+const D0=7.2,S2=2.3,S3=4.2,S4=5.8,S5=D0+2*P,S6=D0+6*P,END=D0+12*P;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,z,f,c,e='text-anchor=middle')=>`<text x=${x} y=${y} font-size=${z} fill="${f}" ${e}>${c}</text>`;
+const full=c=>R(0,0,1080,1920,0,c);
+const say=(t,a,z,lines,y,size,col,hl={},ac=AC)=>{if(t<a||t>=z)return'';let n=0;return lines.map((l,i)=>`<text x=540 y=${y+i*size*1.02} text-anchor=middle font-size=${size}>`+l.split(' ').map((w,j,A)=>{const k=a<=0?1:out(u(t,a+n*.13,a+n*.13+.25));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${j<A.length-1?'&#160;':''}</tspan>`}).join('')+'</text>').join('')};
+const pill=(x,y,c,k,bg=INK,f='#fff',z=64)=>{const w=c.length*z*.55+80;return k<=0?'':g(at(x,y,Math.max(.001,k)),R(-w/2,-z*.85,w,z*1.7,z*.85,bg)+T(0,z*.35,z,f,c))};
+const m_=(a,b,o=.3)=>g(at(540,1575,.62),wm(()=>1,a,b),o);
+
+const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width=${w} fill=none stroke-linejoin=round stroke-linecap=round />`;
+// PIR module: white faceted dome with a sleepy face on a green board. op 0 asleep .. 1 awake
+const pir=(t,o)=>{let f='';const cid='dm'+(o.id||0);
+ for(let r=0;r<5;r++){const y=-150+r*76;f+=L(`M-230 ${y}Q0 ${y+34} 230 ${y}`,'#c3d3da',5);for(let i=-3;i<=3;i++){const x=i*72+(r%2?36:0);f+=L(`M${x} ${y+30-Math.abs(i)*5}L${x*1.02} ${y+104-Math.abs(i)*5}`,'#c3d3da',5)}}
+ const op=o.op||0,e=[-82,82].map(x=>op>.05?g(at(x,-20,1),`<ellipse rx=50 ry=${50*op} fill="${INK}"/><circle cx=${16+(o.lx||0)*14} cy=${-16*op+(o.ly||0)*14} r=${15*op} fill="#fff"/>`):L(`M${x-46} -18Q${x} 22 ${x+46} -18`,INK,15)).join('');
+ const legs=o.legs?[-66,0,66].map(x=>R(x-8,225,16,o.legs,3,'#d8b24a')).join(''):'';
+ return legs+R(-265,-265,530,530,44,'#1f9d6b','filter="url(#sh)"')+[[-1,-1],[1,-1],[-1,1],[1,1]].map(a=>`<circle cx=${a[0]*225} cy=${a[1]*225} r=20 fill="#e9d9a0"/><circle cx=${a[0]*225} cy=${a[1]*225} r=10 fill="#0d4e36"/>`).join('')+
+ `<clipPath id=${cid}><circle r=222 /></clipPath><circle r=234 fill="#dfe9ee"/><circle r=222 fill="${o.hot?'#fff0d8':'#fbfdfe'}"/><g clip-path="url(#${cid})">${f}</g>`+
+ (op>.05?[-150,150].map(x=>`<circle cx=${x} cy=50 r=32 fill="#ff8f7a" opacity=${.7*op} />`).join(''):'')+e+
+ (op>.5?`<ellipse cy=78 rx=26 ry=${34*op} fill="${INK}"/>`:L('M-22 76Q0 90 22 76',INK,13))};
+const zz=(t,x,y,c)=>[0,1,2].map(i=>{const q=((t*.7+i/3)%1);return g(at(x+q*110+Math.sin(q*7)*14,y-q*190,.5+q*.8,-10),T(0,0,90,c,'z'),Math.sin(q*3.14))}).join('');
+// a cartoon hoodie person, side view, feet at y=0. pose: legs [[knee],[foot]]x2, arms the same; th = seen as heat
+const person=(p,th)=>{const {hip,sh,hd,l1,l2,a1,a2}=p,j=q=>q.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join('');
+ const parts=[[j([sh,...a2]),46],[j([hip,...l2]),58],[j([hip,...l1]),58],[j([hip,sh]),138],[j([sh,...a1]),46]];
+ if(th){const cs=['#7a1fd0','#ff2f6d','#ff8a1f','#ffe14a','#fffbe0'],ws=[1.5,1.16,.86,.56,.3];
+  return cs.map((c,i)=>parts.map(q=>L(q[0],c,q[1]*ws[i])).join('')+`<circle cx=${hd[0]} cy=${hd[1]} r=${[118,96,80,60,32][i]} fill="${c}"/>`).join('')}
+ const ft=q=>{const f=q[q.length-1];return g(`translate(${f[0]} ${f[1]}) rotate(${p.fr||0})`,R(-32,-24,96,50,24,'#fff')+R(-32,12,96,16,8,'#d5432f'))},hn=q=>{const f=q[q.length-1];return `<circle cx=${f[0]} cy=${f[1]} r=28 fill="${SK}"/>`};
+ return L(parts[0][0],'#d99a00',46)+hn(a2)+L(parts[1][0],'#26356e',58)+ft(l2)+L(parts[2][0],'#3a4f9e',58)+ft(l1)+L(parts[3][0],'#ffb81c',138)+
+ `<circle cx=${hd[0]} cy=${hd[1]} r=88 fill="${SK}"/><path d="M${hd[0]-92} ${hd[1]-12}A92 92 0 0 1 ${hd[0]+92} ${hd[1]-12}Z" fill="#e2483d"/>`+R(hd[0]-98,hd[1]-30,196,34,17,'#b9332b')+`<circle cx=${hd[0]} cy=${hd[1]-108} r=24 fill="#fff"/>`+
+ [20,62].map(x=>p.bl?L(`M${hd[0]+x-10} ${hd[1]+22}h20`,INK,7):`<circle cx=${hd[0]+x} cy=${hd[1]+22} r=${p.wide?17:12} fill="${p.wide?'#fff':INK}"/>`+(p.wide?`<circle cx=${hd[0]+x+(p.ex||0)} cy=${hd[1]+22+(p.ey||0)} r=9 fill="${INK}"/>`:'')).join('')+
+ (p.o?`<ellipse cx=${hd[0]+44} cy=${hd[1]+58} rx=11 ry=13 fill="${INK}"/>`:L(`M${hd[0]+28} ${hd[1]+54}q16 ${p.mo??10} 32 0`,INK,7))+L(parts[4][0],'#ffd04f',46)+hn(a1)};
+const leg=(hip,a,k)=>{const n=[hip[0]+Math.sin(a)*112,hip[1]+Math.cos(a)*112];return [n,[n[0]+Math.sin(a-k)*104,n[1]+Math.cos(a-k)*104]]};
+const walk=(ph,o={})=>{const hip=[0,-222],s=Math.sin(ph),c=Math.cos(ph);return {hip,sh:[14,-392],hd:[34,-540],l1:leg(hip,s*.55+.12,.12+.75*Math.max(0,c)),l2:leg(hip,-s*.55+.12,.12+.75*Math.max(0,-c)),a1:[[50-s*50,-290],[110-s*70,-300-30*s]],a2:[[50+s*50,-290],[110+s*70,-300+30*s]],...o}};
+const lamp=(x,on)=>L(`M${x} 0V120`,INK,10)+(on?`<path d="M${x-90} 210L${x-420} 1520H${x+420}L${x+90} 210Z" fill="#fff6b8" opacity=.6 />`:'')+`<path d="M${x-100} 215Q${x-90} 110 ${x} 110Q${x+90} 110 ${x+100} 215Z" fill="${on?RD:'#39406a'}"/><ellipse cx=${x} cy=215 rx=62 ry=${on?34:24} fill="${on?'#fff':'#5a628f'}"/>`;
+const floor=(c,c2)=>R(0,1440,1080,480,0,c)+R(0,1440,1080,22,0,c2);
+const waves=(t,x,y,x2,y2,c)=>{let r='';for(let i=0;i<5;i++){const q=(t*1.1+i/5)%1,a=Math.atan2(y2-y,x2-x)*57.3;r+=g(`translate(${mix(x,x2,q)} ${mix(y,y2,q)}) rotate(${a})`,L('M0 -56Q30 -28 0 0T0 56',c,16),Math.sin(q*3.14))}return r};
+const camera=(k,x)=>g(at(0,0,Math.max(.001,k),-6),R(-60,-112,120,60,18,INK)+R(-150,-80,300,200,36,INK)+`<circle cy=20 r=72 fill="#fff"/><circle cy=20 r=54 fill="#3a78ff"/><circle cx=-18 cy=2 r=16 fill="#fff"/>`+R(90,-56,36,22,8,YE)+(x>0?L(`M-170 -130L${mix(-170,170,x)} ${mix(-130,150,x)}`,RD,34):''));
+function draw(t){const b=(t-D0)/P,beat=Math.exp(-(((b%1)+1)%1)*3);
+ let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=14 stdDeviation=18 flood-color="#08122e" flood-opacity=.28 /></filter></defs>`;
+ if(t<S2){ // asleep, somebody peeks in
+  const s=1.5+.03*t,br=Math.sin(t*3)*.012;
+  h+=full('#ffb59b')+dots('#ff8a6b',.5,540,940,t*650,t*30);
+  h+=g(at(540,1010,s+br),pir(t,{}));
+  h+=zz(t,760,760,INK);
+  const pk=io(u(t,.5,1))*(1-io(u(t,1.9,S2)));
+  h+=g(at(mix(1150,1010,pk),1990,1.15,-10),person(walk(0,{wide:1,ex:-6,ey:0,o:1}))); 
+  const ck=spr(u(t,.7,1.1));h+=g(at(250,690),camera(ck,out(u(t,1.2,1.45))));
+  h+=say(t,0,S2,['this sensor has','no camera.'],320,132,INK,{'no':'#d6203a','camera.':'#d6203a'});
+  h+=m_(INK,INK,.28);
+ }else if(t<S3){ // heat vision sweeps over a person
+  const sw=mix(-60,1140,io(u(t,S2+.25,S2+.95))),ph=t*7,p=walk(ph,{wide:0});const w=p;w.a1=[[95,-420],[140+Math.sin(t*15)*34,-545]];
+  const sc=1.48,px=mix(330,560,u(t,S2,S3)),fig=th=>g(at(px,1500,sc),person(w,th));
+  h+=full('#c9efe2')+dots('#8fd9c2',.5,px,1000,-400,t*30)+R(0,1500,1080,420,0,'#7ccbb1')+fig(0);
+  h+=`<clipPath id=sw><rect x=0 y=0 width=${Math.max(0,sw)} height=1920 /></clipPath><g clip-path="url(#sw)">${full('#1a0f4d')+dots('#4b35b8',.5,px,1000,((t-S2)*900)%1300,t*30)+R(0,1500,1080,420,0,'#120a38')+`<ellipse cx=${px} cy=1000 rx=${400+18*beat} ry=${640+18*beat} fill="#5a1fb0" opacity=.45 />`+fig(1)}</g>`;
+  if(sw>0&&sw<1080)h+=R(sw-10,0,20,1920,0,'#fff');
+  h+=say(t,S2+.05,S3,['it feels your','body heat.'],300,148,t>S2+.6?'#fff':INK,{'body':OR,'heat.':OR});
+  h+=m_(t>S2+.6?'#fff':INK,t>S2+.6?CY:AC,.3);
+ }else if(t<S4){ // a cold box rolls by, nothing
+  const q=u(t,S3,S4),bx=mix(-60,1010,q),k=spr(u(t,S3+.55,S3+.85));
+  h+=full('#1a0f4d')+dots('#4b35b8',.5,540,760,-400,t*30)+floor('#120a38','#3a2a90');
+  h+=g(at(540,850,1.08+.012*Math.sin(t*4)),pir(t,{}))+zz(t,740,740,'#fff');
+  h+=g(at(bx,1440),R(-160,-300,320,240,14,'#3f6fe0')+R(-160,-300,320,70,14,'#5c8bf5')+R(-30,-300,60,240,0,'#2f57bd')+L('M-210 -46H210',CY,24)+[-130,130].map(x=>`<circle cx=${x} cy=-22 r=26 fill="#8fb2ff"/>`+L(`M${x+Math.cos(t*14)*18} ${-22+Math.sin(t*14)*18}L${x-Math.cos(t*14)*18} ${-22-Math.sin(t*14)*18}`,'#1a0f4d',6)).join(''));
+  for(let i=0;i<3;i++)h+=L(`M${bx-250-i*20} ${1210+i*60}h-90`,'#6d8fff',10);
+  h+=say(t,S3,S4,['a cold box?'],330,170,'#fff',{'cold':'#7fb0ff'});
+  h+=pill(540,455,'no body heat, no alarm',k,'#fff',INK,60);
+  h+=m_('#fff',CY,.3);
+ }else if(t<S5){ // freeze, then move: drop
+  const on=t>=D0,q=u(t,D0-.45,S5),ph=.9+(t>D0-.45?(t-D0+.45)*8:0),kz=on?0:u(t,S4,D0);
+  const px=mix(700,850,q),jit=on?0:Math.sin(t*46)*2.5;
+  const inn_=(on?full('#fff0a8')+dots('#ffd23a',.6,540,760,(t-D0)*1600,t*30):full(NV)+dots('#2b3570',.5,540,760,-400,t*30))+floor(on?'#ff9d5c':'#0e1330',on?'#e97c36':'#27306a')+g('',lamp(850,on));
+  const op=on?spr(u(t,D0,D0+.25)):0;
+  h+=inn_+g(at(330,790+(on?-30*Math.sin(3.14*u(t,D0,D0+.3)):0),(on?.98+.05*beat:.98)),pir(t,{op,lx:1,ly:.6,hot:on}))+(on?'':g(at(0,0),zz(t,610,740,'#fff')));
+  if(t>D0-.4)h+=waves(t,px-40,1000,590,860,OR);
+  h+=g(at(px+jit,1450,.98),person(walk(ph,on?{wide:1,ey:-6,o:1}:{wide:1,ex:Math.sin(t*5)*6,ey:-5,mo:-8})));
+  if(!on){const sy=(t*1.6)%1;h+=g(at(px+130,880+sy*90),`<path d="M0 -26Q20 6 0 16Q-20 6 0 -26Z" fill="#7fd6ff"/>`,1-sy)}
+  h+=on?say(t,D0-.2,S5,['it wakes up.'],400,176,INK,{'wakes':'#e0461a','up.':'#e0461a'}):say(t,S4,D0,t<6.43?['stand still...']:['move, and...'],400,160,'#fff',{'move,':YE});
+  if(on)h+=`<rect width=1080 height=1920 fill="#fff" opacity=${.8*(1-u(t,D0,D0+.16))} />`;
+  h+=m_(on?INK:'#fff',on?AC:CY,.3);
+ }else if(t<S6){ // HC-SR501 on an Uno: GND to GND, OUT to 2, VCC to 5V; the on-board L light follows
+  const bx=130,by=1080,px=i=>bx+180+i*36,qx=i=>bx+330+i*50,rx=540,hi=t>=S5+1.5*P;
+  h+=full('#dcd4ff')+dots('#b3a4fb',.5,540,700,(t-S5)*900,t*30);
+  h+=R(bx,by,760,400,30,AC,'filter="url(#sh)"')+R(bx-46,by+60,130,110,10,'#b9c3cc')+R(bx-20,by+270,110,86,10,INK);
+  for(let i=0;i<15;i++)h+=R(px(i)-13,by+14,26,26,4,'#0b0d10');
+  const lab=(x,y,c)=>T(x,y,30,'#fff',c);
+  h+=lab(px(0),by+76,'GND')+lab(px(12),by+76,'2')+lab(qx(0),by+342,'5V');
+  for(let i=0;i<7;i++)h+=R(qx(i)-13,by+360,26,26,4,'#0b0d10');
+  h+=T(bx+390,by+240,110,'#fff','UNO','text-anchor=middle opacity=.95');
+  h+=g(at(bx+190,by+180),(hi?`<circle r=${70+16*beat} fill="${YE}" opacity=.55 />`:'')+R(-26,-15,52,30,6,hi?'#fff7b0':'#5b6b3a')+T(56,12,36,'#fff','L'));
+  h+=L(`M${rx-57} 975V1010H${px(0)}V${by+27}`,INK,14)+L(`M${rx} 975V1040H${px(12)}V${by+27}`,MG,14)+L(`M${rx+57} 975V1000H985V1545H${qx(0)}V${by+373}`,RD,14);
+  const path=[[rx,975],[rx,1040],[px(12),1040],[px(12),by+27]],ln=[65,px(12)-rx,67],tot=ln[0]+ln[1]+ln[2];
+  for(let i=0;i<3;i++){let d=(((t-S5)*1.5+i/3)%1)*tot,j=0;while(j<2&&d>ln[j]){d-=ln[j];j++}const k=d/ln[j];h+=`<circle cx=${mix(path[j][0],path[j+1][0],k)} cy=${mix(path[j][1],path[j+1][1],k)} r=15 fill="#fff" stroke="${MG}" stroke-width=6 />`}
+  h+=g(at(rx,690,.87),pir(t,{op:1,lx:0,ly:1,legs:105,hot:1,id:1}));
+  h+=T(rx-90,962,30,INK,'GND','text-anchor=end')+g(at(rx+190,962),T(0,0,30,INK,'VCC'))+T(rx+30,985,0,INK,'');
+  h+=say(t,S5,S6,['out goes HIGH.'],290,138,INK,{'HIGH.':'#c4119a'});
+  h+=pill(540,400,'pin 2 = HIGH, light on',spr(u(t,S5+1.5*P,S5+1.5*P+.35)),INK,'#fff',52);
+  h+=m_(INK,AC,.28);
+ }else if(t<END){ // sit still: light out. wave: light on
+  const t0=S6+2*P,t1=S6+4.2*P,on=t<t0||t>=t1,wv=t>S6+3.2*P,wa=Math.sin(t*20);
+  h+=(on?full('#a9ecdf')+R(0,0,1080,1920,0,'none'):full('#0b0f26'));
+  let tl='';for(let y=0;y<1440;y+=160)tl+=L(`M0 ${y}H1080`,on?'#8bdccb':'#131a3a',6);for(let x=60;x<1080;x+=160)tl+=L(`M${x} 0V1440`,on?'#8bdccb':'#131a3a',6);
+  h+=tl+floor(on?'#3f8f9e':'#070a1c',on?'#2f7482':'#131a3a')+lamp(760,on);
+  h+=g(at(250,790,.62),pir(t,{op:on?1:0,lx:1,ly:.6,id:2}));if(!on)h+=g(at(390,740,.6),zz(t,0,0,'#fff'));
+  const hip=[0,-215],pose={hip,sh:[24,-385],hd:[44,-535],l1:[[150,-205],[150,-22]],l2:[[130,-200],[125,-22]],a1:[[80,-300],[150,-330]],a2:[[86,-290],[165,-325]],wide:1,ex:wv?-5:4,ey:wv?-5:6,o:wv,mo:4};
+  if(wv){pose.a1=[[90,-470],[120+wa*50,-600]];pose.a2=[[-50,-470],[-70+wa*50,-600]];pose.mo=16}
+  const wc=on?'#fff':'#1a2147',wd=on?'#d3e3e8':'#141a3a';
+  const seat=R(-215,-420,110,250,26,wd)+R(-190,-446,60,30,10,wd)+`<path d="M-120 -190H110Q100 -70 30 -60V0H-90V-60Q-130 -90 -120 -190Z" fill="${wc}"/>`+R(-130,-205,250,34,17,wd);
+  const sil=`<g>${person(pose)}</g>`;
+  h+=g(at(640,1460,1.2),seat+(on?sil:`<g opacity=.16>${sil}</g>`+[64,106].map(x=>`<ellipse cx=${x} cy=-513 rx=19 ry=${Math.abs(t-t0-.55)<.07?2:19} fill="#fff"/><circle cx=${x+(wv?-5:Math.sin(t*6)*7)} cy=-516 r=9 fill="${INK}"/>`).join(''))+(wv||!on?'':g(at(180,-345,1,-12),R(-14,-46,28,92,8,INK)+R(-18,-40,8,80,3,CY))));
+  if(wv)h+=waves(t,600,900,390,830,OR);
+  h+=t<t0?say(t,S6,t0,['sit too still?'],440,150,INK,{'still?':'#d6203a'}):t<t1?say(t,t0,t1,['it can\'t','feel you.'],420,146,'#fff',{'can\'t':YE}):say(t,t1-.2,END,['wave!'],490,220,INK,{'wave!':'#d6203a'});
+  h+=m_(on?INK:'#fff',on?AC:CY,.3);
+ }else{const e0=(t-END)*2;
+  h+=full('#fff')+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#e6f9fd"/>`+dots('#9fe0ee',.6,540,560,e0*420,t*30)+g(at(540,520,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(790,750,k)})`,T(0,0,72,INK,'free arduino simulator')+T(0,106,84,AC,'testitlab.xyz'),k);
+  h+=g(at(540,1130,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide"));
+ }
+ s_.innerHTML=h}
+</script>
