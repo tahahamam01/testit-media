@@ -1,0 +1,107 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+.m text{font-family:M;font-weight:500;letter-spacing:0}</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+// reel-led-graveyard: an LED plugged straight into 5V burns; in TESTIT the same mistake is only an E102 card
+const P=.75,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',RD='#ff3b52',YE='#ffd23a',OR='#ff7a1a',NV='#141a3c',SK='#c98a5e';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+
+
+const s_=document.getElementById('s_');
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,z,f,c,e='text-anchor=middle')=>`<text x=${x} y=${y} font-size=${z} fill="${f}" ${e}>${c}</text>`;
+const full=c=>R(0,0,1080,1920,0,c);
+const say=(t,a,z,lines,y,size,col,hl={},ac=AC)=>{if(t<a||t>=z)return'';let n=0;return lines.map((l,i)=>`<text x=540 y=${y+i*size*1.02} text-anchor=middle font-size=${size}>`+l.split(' ').map((w,j,A)=>{const k=a<=0?1:out(u(t,a+n*.13,a+n*.13+.25));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${j<A.length-1?'&#160;':''}</tspan>`}).join('')+'</text>').join('')};
+const pill=(x,y,c,k,bg=INK,f='#fff',z=64)=>{const w=c.length*z*.55+80;return k<=0?'':g(at(x,y,Math.max(.001,k)),R(-w/2,-z*.85,w,z*1.7,z*.85,bg)+T(0,z*.35,z,f,c))};
+const m_=(a,b,o=.3)=>g(at(540,1575,.62),wm(()=>1,a,b),o);
+
+const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width=${w} fill=none stroke-linejoin=round stroke-linecap=round />`;
+
+const D0=4.2,S2=2.2,S4=D0+4.55*P,ON=D0+7*P,END=D0+10*P,LR='#ff3140',GR='#1c8f55';
+// LED character, dome centre 0,0, legs at x -+50 to y=o.leg. k glow, dead 0..1, fear, shut, lx ly look, o mouth open
+const led=(t,o)=>{const d=o.dead||0,k=o.k||0,c=d?`rgb(${mix(255,66,d)},${mix(49,60,d)},${mix(64,62,d)})`:LR,lg=o.leg||330;let r='';
+ if(k>0)r+=`<circle r=${430*(.8+.2*k)} fill="url(#gl)" opacity=${cl(k)} />`;
+ if(o.rays)for(let i=0;i<12;i++){const a=i*30+t*25;r+=g(`rotate(${a})`,R(-11,-(330+26*o.rays),22,70*o.rays,11,YE),o.rays)}
+ r+=L(`M-50 160V${lg}`,'#9aa5af',18)+L(`M50 160V${lg}`,'#9aa5af',18);
+ r+=`<path d="M-150 150V-20A150 150 0 0 1 150 -20V150Z" fill="${c}" opacity=${d?1:.72+.28*cl(k)} />`+R(-178,138,o.flat===0?356:340,52,12,c)+R(-178,138,340,52,12,'#000','opacity=.16')+L('M-104 10V-24A104 104 0 0 1 -44 -118','#fff',20).replace('/>',` opacity=${.7*(1-d*.8)} />`);
+ if(d>.6)r+=[-56,56].map(x=>L(`M${x-24} -34L${x+24} 14M${x+24} -34L${x-24} 14`,'#fff',13)).join('')+L('M-26 76Q0 54 26 76','#fff',12)+L('M40 -160L14 -118L52 -96L30 -62','#1d1a1b',9);
+ else{const f=o.fear||0;r+=[-56,56].map((x,i)=>(o.shut&&!(o.peek&&i))?L(x<0?`M${x-26} -36L${x+22} -10L${x-26} 16`:`M${x+26} -36L${x-22} -10L${x+26} 16`,INK,14):`<ellipse cx=${x} cy=-10 rx=${36+6*f} ry=${42+10*f} fill="#fff"/><circle cx=${x+(o.lx||0)*16} cy=${-10+(o.ly||0)*18} r=${22-7*f} fill="${INK}"/><circle cx=${x+(o.lx||0)*16-6} cy=${-18+(o.ly||0)*18} r=6 fill="#fff"/>`).join('');
+  r+=f?L('M-44 84L-22 68L0 84L22 68L44 84',INK,12):o.joy?`<path d="M-48 58H48Q40 116 0 116Q-40 116 -48 58Z" fill="${INK}"/><path d="M-22 104Q0 84 22 104Q0 120 -22 104Z" fill="#ff9aa2"/>`:L('M-24 78Q0 92 24 78',INK,12)}
+ return r};
+// 220 ohm resistor character: red red brown gold. cap = hero cape, sad, hand
+const res=(t,o)=>{const by=-150;return (o.lead!==0?L(`M0 -${o.up||250}V${o.dn||250}`,'#9aa5af',16):'')+(o.cape?`<path d="M-40 -96Q-190 ${40+20*Math.sin(t*13)} ${-230+18*Math.sin(t*11)} 170Q-120 150 -20 170Z" fill="${CY}" opacity=${o.cape} />`:'')+
+ `<path d="M-74 -150Q-74 -186 -36 -186H36Q74 -186 74 -150V-104Q58 -92 58 -70V70Q58 92 74 104V150Q74 186 36 186H-36Q-74 186 -74 150V104Q-58 92 -58 70V-70Q-58 -92 -74 -104Z" fill="#ecc88f"/>`+R(-74,-164,148,28,0,'#d5202c')+R(-58,36,116,24,0,'#d5202c')+R(-58,76,116,24,0,'#7a4420')+R(-74,128,148,24,0,'#cf9b1d')+
+ [-26,26].map(x=>`<circle cx=${x} cy=-58 r=21 fill="#fff"/><circle cx=${x+(o.lx||0)*8} cy=${-58+(o.ly||0)*8} r=11 fill="${INK}"/>`).join('')+(o.sad?L('M-18 4Q0 -14 18 4',INK,8):L('M-22 -12Q0 12 22 -12',INK,8))+
+ (o.sad?[0,.5].map((z,i)=>{const q=(t*1.3+z)%1;return `<circle cx=${i?30:-30} cy=${-34+q*90} r=${9*(1-q)+3} fill="#5cc8ff"/>`}).join(''):'')+
+ (o.hand!=null?L(`M54 40Q130 30 ${140+Math.sin(t*15)*12} ${-90*o.hand}`,'#9aa5af',16)+`<circle cx=${140+Math.sin(t*15)*12} cy=${-90*o.hand} r=20 fill="#ecc88f"/>`:'')};
+const smoke=(t,x,y,n,o,s=1,c='#59606a')=>{let r='';for(let i=0;i<n;i++){const q=(t*.55+i/n)%1;r+=`<circle cx=${x+Math.sin(i*2.1+q*5)*70*s} cy=${y-q*520*s} r=${(34+q*105)*s} fill="${c}" opacity=${.5*Math.sin(3.14*Math.min(1,q*1.15))*o} />`}return r};
+const stone=(x,y,s,a,b1,b2,k)=>g(`translate(${x} ${y+(1-k)*560*s})`,g(at(0,0,s),`<path d="M-150 0V-300A150 150 0 0 1 150 -300V0Z" fill="#6f7c94"/><path d="M-150 0V-300A150 150 0 0 1 126 -380A150 150 0 0 0 -112 -290V0Z" fill="#94a2ba"/>`+T(0,-272,88,'#202a40',a)+T(0,-182,43,'#202a40',b1)+T(0,-134,43,'#202a40',b2)));
+const cur=(x,y)=>g(at(x,y,2.6),`<path d="M0 0V34L8.5 26L14 39L20 36.5L14.5 24H26Z" fill="${INK}" stroke="#fff" stroke-width=2.6 stroke-linejoin=round />`);
+function draw(t){const b=(t-D0)/P,beat=Math.exp(-(((b%1)+1)%1)*3.4);
+ let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=14 stdDeviation=18 flood-color="#08122e" flood-opacity=.26 /></filter><radialGradient id=gl><stop offset=0 stop-color="${LR}" stop-opacity=.75 /><stop offset=.5 stop-color="${LR}" stop-opacity=.28 /><stop offset=1 stop-color="${LR}" stop-opacity=0 /></radialGradient></defs>`;
+ if(t<S2){ // straight into 5V and GND: too bright, then gone
+  const pop=1.55,d=u(t,pop,pop+.2),heat=u(t,0,pop),sx=t<pop?Math.sin(t*75)*(4+15*heat):0,z=1.5+.13*heat-(d?.1*d:0),fl=t<pop?.75+.5*heat+.2*Math.sin(t*50):0;
+  h+=full(d>=1?'#c3d6c4':'#bff0c9')+dots(d>=1?'#a3bda5':'#86dc9b',.6,540,900,t<pop?t*900:1500,t*30);
+  h+=g(at(540+sx,890,z),led(t,{k:fl,dead:d,fear:1,lx:Math.sin(t*22)*.4,ly:.9,leg:365}));
+  // power header, true order: RESET 3.3V 5V GND GND VIN
+  const sp=100*1.55,x5=540-sp/2;
+  h+=R(-20,1400,1120,520,0,AC)+R(-20,1400,1120,100,0,'#111418');
+  ['RESET','3.3V','5V','GND','GND','VIN'].forEach((n,i)=>{const x=x5+(i-2)*sp;h+=R(x-26,1424,52,52,8,(i==2||i==3)?'#8b96a0':'#2c333b')+T(x,1552,i==2||i==3?56:38,'#fff',n)});
+  h+=smoke(t+1,540+sx,690,8,.35+.65*heat,1.15,d?'#4b5058':'#7b858f');
+  if(d>0&&d<1)h+=R(0,0,1080,1920,0,'#fff',`opacity=${.9*(1-d)}`);
+  h+=say(t,0,S2,['in real life,','this burns.'],300,152,INK,{'this':'#d6203a','burns.':'#d6203a'});
+  h+=g(at(540,1700,.62),wm(()=>1,'#fff',CY),.32);
+ }else if(t<D0){ // the LED graveyard
+  const q=t-S2;
+  h+=full('#20264d')+`<circle cx=850 cy=640 r=120 fill="#ffeeb0"/><circle cx=805 cy=610 r=112 fill="#20264d"/>`;
+  for(let i=0;i<34;i++)h+=`<circle cx=${(i*197)%1080} cy=${(i*331)%1100} r=${3+(i%3)*2} fill="#fff" opacity=${.35+.3*Math.sin(t*4+i)} />`;
+  h+=`<path d="M0 970Q300 880 620 960T1080 930V1920H0Z" fill="#2f5a57"/>`;
+  h+=stone(190,1010,.86,'LED 1','no','resistor',1)+stone(530,1000,.86,'LED 2','no resistor','again',1);
+  h+=`<path d="M0 1010Q340 960 700 1010T1080 990V1920H0Z" fill="#3f7d69"/>`;
+  const k=spr(u(q,.12,.75));h+=`<clipPath id=gr><rect x=0 y=0 width=1080 height=1500 /></clipPath><g clip-path="url(#gr)">`+stone(330,1500,1.2,'LED 3','same','mistake',k)+'</g>';
+  h+=smoke(t,330,980,4,.5*k,.6,'#9fb0c8');
+  h+=`<path d="M0 1500Q100 1470 200 1496T430 1490T700 1500T1080 1480V1920H0Z" fill="#58a07f"/>`;
+  for(let i=0;i<9;i++)h+=L(`M${40+i*128} 1512l-14 -44M${40+i*128} 1512l12 -50`,'#58a07f',12);
+  h+=g(at(790,1300+Math.abs(Math.sin(t*9))*-14,1.08),res(t,{sad:1,lx:-.8,ly:-.2,hand:spr(u(q,.55,.9)),lead:0})+L('M0 186V240','#9aa5af',16));
+  h+=say(t,S2,D0,['one tiny part','could save it.'],310,142,'#fff',{'tiny':'#ffd23a','save':'#ffd23a','it.':'#ffd23a','could':'#ffd23a'});
+  h+=m_('#fff',CY,.3);
+ }else if(t<END){ // TESTIT: same mistake, only a card
+  const lit=t>=ON,fx=t>=S4,ins=io(u(t,S4+.35,ON-.45)),cg=inn(u(t,ON-.35,ON)),k5=lit?spr(u(t,ON,ON+.5)):0,ly=905;
+  h+=full(lit?'#e9fff2':'#fff')+dots(lit?'#9be8bb':'#b5e6f1',.6,540,lit?ly:560,(t-(lit?ON:D0))*1300%2200,t*30);
+  // Uno with its power header on the lower edge
+  const sp=74,x5=503,hx=i=>x5+(i-3)*sp,hy=655;
+  h+=R(150,475,780,210,30,AC,'filter="url(#sh)"')+T(300,572,84,'#fff','UNO','text-anchor=middle opacity=.95')+R(560,500,290,56,10,INK)+R(hx(0)-40,hy-28,sp*6+80,56,8,'#111418');
+  ['','RESET','3.3V','5V','GND','GND','VIN'].forEach((n,i)=>{h+=R(hx(i)-13,hy-13,26,26,4,'#38414b')+T(hx(i),hy-46,i==3||i==4?33:22,'#fff',n)});
+  const xl=215,xr=865,yb=1250,xg=hx(4);
+  h+=L(`M${x5} ${hy}V735H${xl}V${yb}H490V${ly+300}`,'#e5303f',15)+L(`M${xg} ${hy}V735H${xr}V${yb}H590V${ly+300}`,'#333a43',15);
+  const shut=t<D0+1.5?1:0,peek=t>D0+.95;
+  h+=g(at(540,ly+(lit?-16*beat:0),lit?1+.03*beat:1+.02*Math.sin(t*5)),led(t,lit?{k:.85+.15*beat,joy:1,rays:Math.max(.01,k5),leg:315}:{shut,peek,lx:fx?-1:t>D0+1.5?Math.sin((t-D0)*4)*.8:0,ly:fx?.1:.7,leg:315}));
+  if(lit){const pts=[[x5,hy],[x5,735],[xl,735],[xl,yb],[490,yb],[490,ly+190]],p2=[[590,ly+190],[590,yb],[xr,yb],[xr,735],[xg,735],[xg,hy]];
+   for(const [p,c] of [[pts,'#e5303f'],[p2,'#333a43']]){const l=p.slice(1).map((v,i)=>Math.hypot(v[0]-p[i][0],v[1]-p[i][1])),tt=l.reduce((a,c)=>a+c);for(let i=0;i<9;i++){let d=((t*.32+i/9)%1)*tt,j=0;while(j<l.length-1&&d>l[j])d-=l[j++];const q=d/l[j],yy=mix(p[j][1],p[j+1][1],q),xx=mix(p[j][0],p[j+1][0],q);if(xx<240&&yy>800&&yy<1170)continue;h+=`<circle cx=${xx} cy=${yy} r=12 fill="#fff" stroke="${c}" stroke-width=5 />`}}}
+  // hero resistor flies into the 5V wire
+  if(t>S4+.2){const rx=mix(-190,xl,ins),ry=985-Math.sin(3.14*ins)*170;h+=g(at(rx,ry,.92,mix(28,0,ins)),res(t,{lead:0,cape:1-u(t,ON-.4,ON-.1),lx:1,ly:-.1}));
+   h+=g(at(xl+130,1130,1),'')+(lit?'':cur(rx+44,ry+90))}
+  h+=t<S4?say(t,D0-.15,S4,['on TESTIT, you','get a warning.'],290,126,INK,{'TESTIT,':AC,'warning.':RD}):!lit?say(t,S4,ON,['fix it, and','try again.'],286,128,INK,{'fix':GR,'it,':GR}):say(t,ON-.15,END,['LEDs burnt: 0'],350,150,INK,{'0':GR});
+  const e=spr(u(t,D0+.45,D0+.95));
+  if(e>0&&cg<1)h+=g(at(540-cg*1100,1415,Math.max(.001,e),-cg*14),R(-450,-105,900,210,36,'#fff',`stroke="${RD}" stroke-width=8 filter="url(#sh)"`)+R(-416,-66,212,132,26,RD)+T(-310,22,64,'#fff','E102')+T(-176,-16,56,INK,'LED CURRENT LIMIT','')+T(-176,50,42,'#5a6570','wired without any resistor','').replace('<text','<text style="font-weight:600"'));
+  if(lit){h+=pill(540,1400,'220 ohm did that',spr(u(t,ON+.3,ON+.7)),INK,'#fff',66);
+   for(let i=0;i<40;i++){const a=i*2.4,v=700+(i*137%600),q=t-ON;h+=`<rect x=-12 y=-9 width=24 height=18 rx=4 fill="${[AC,YE,CY,LR,'#3ee07f'][i%5]}" opacity=${1-u(q,.5,1)} transform="translate(${540+Math.cos(a)*v*q*1.2} ${ly+Math.sin(a)*v*q+800*q*q}) rotate(${i*50+q*500})"/>`}}
+  const w=u(t,D0,D0+.2);if(w<1)h+=R(0,0,1080,1920,0,'#fff',`opacity=${1-w}`);
+  h+=m_(INK,AC,.28);
+  const wz=inn(u(t,END-.3,END));if(wz>0)h+=`<circle cx=540 cy=${ly} r=${wz*1500} fill="${LR}"/>`;
+ }else{const e0=(t-END)*2;
+  h+=full(LR)+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#fff"/>`+dots('#9fe0ee',.6*u(e0,.4,1),540,560,e0*420,t*30)+g(at(540,480,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(740,700,k)})`,T(0,0,72,INK,'burn nothing. for free.')+T(0,106,84,AC,'testitlab.xyz'),k);
+  h+=g(at(540,1060,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide"));
+  h+=g(at(540,1450,.62*Math.max(.001,e)),led(t,{k:.6+.2*beat,joy:1,leg:260}));
+ }
+ s_.innerHTML=h}
+</script>
