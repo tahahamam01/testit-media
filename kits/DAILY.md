@@ -32,6 +32,7 @@ What the types mean:
 VOICE (the owner's rule: NO REEL AND NO STORY WITHOUT THE VOICE)
 - The voices for all 15 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
 - FIRST: check that "date" in day.json is today in Africa/Casablanca and that your slot is in it. If not: make nothing, post nothing, and tell the owner today's recording is missing.
+- FALLBACK when today's recording is missing (the owner, 2026-12-27: no "wasn't posted" notification, always find a way): build a NEW story from Chris's lines in older recordings. `git log -- kits/voice/today` lists them, `git show COMMIT:kits/voice/today/vo.mp3` and day.json give the audio and the times. Mix lines from several days, and cut a word off only where there is silence (check the level). Never repeat an old Reel's line order or machine, never generate a voice, never buy credits. Example: reel-cardboard-cat.
 - `python3 kits/voice/day.py plan kits/voice/today/day.json SLOT` prints your lines with start and end times. Your Reel tells exactly that idea and says exactly those lines, in that order, ending line included. Don't generate any voice yourself.
 - Put [start, end, at] of each line in a plan.json and mix with kits/voice/mix.py, using today/vo.mp3. Time the scenes to the voice. Captions show the same words.
 - If a line turns out to be false or can't be shown, leave that line out rather than post something wrong.
