@@ -1,0 +1,119 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+.m text{font-family:M;font-weight:500;letter-spacing:0}</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+// reel-ir-remote: a remote's LED flashes light we can't see; the flashes spell 24 (button 2 of the small Arduino kit remote, NEC command 0x18)
+const P=.4725,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52',YE='#ffd23a',BL='#2f62f0',PU='#1d0c3f',SK='#c98a5e';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+
+const s_=document.getElementById('s_');
+const S1=1.9,D0=4.0,S3=D0+4*P,S4=D0+11*P,S5=D0+15*P,END=D0+19*P; // scene cuts, music drop at D0
+const BITS=[0,0,0,1,1,0,0,0],B0=6.45,BD=.21;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,z,f,c,e='text-anchor=middle')=>`<text x=${x} y=${y} font-size=${z} fill="${f}" ${e}>${c}</text>`;
+const full=c=>R(0,0,1080,1920,0,c);
+const say=(t,a,z,lines,y,size,col,hl={},ac=AC)=>{if(t<a||t>=z)return'';let n=0;return lines.map((l,i)=>`<text x=540 y=${y+i*size*1.02} text-anchor=middle font-size=${size}>`+l.split(' ').map((w,j,A)=>{const k=a<=0?1:out(u(t,a+n*.13,a+n*.13+.25));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${j<A.length-1?'&#160;':''}</tspan>`}).join('')+'</text>').join('')};
+const pill=(x,y,c,k,bg=INK,f='#fff',z=64)=>{const w=c.length*z*.55+80;return k<=0?'':g(at(x,y,Math.max(.001,k)),R(-w/2,-z*.85,w,z*1.7,z*.85,bg)+T(0,z*.35,z,f,c))};
+const m_=(a,b,o=.3)=>g(at(540,1575,.62),wm(()=>1,a,b),o);
+const eyes=(d,r,lx,ly,lid,w='#fff')=>[-d,d].map(x=>`<circle cx=${x} r=${r} fill="${w}"/><circle cx=${x+lx*r*.42} cy=${ly*r*.42} r=${r*.52} fill="${INK}"/><circle cx=${x+lx*r*.42+r*.18} cy=${ly*r*.42-r*.2} r=${r*.15} fill="#fff"/>`+(lid<1?`<path d="M${x-r-3} 3A${r+3} ${r+3} 0 0 1 ${x+r+3} 3Z" fill="#dcd6c8" transform="translate(0 ${-lid*r})" opacity=${lid<.95?1:0} />`:'')).join('');
+// remote: origin = tip of its LED. on: 0..1 glow, o: look, lid, mouth (-1..1), wow, press
+const remote=(on,o)=>{const K=['1','2','3','4','5','6','7','8','9','*','0','#'];
+ return (on>0?`<circle cy=-6 r=${120+70*on} fill="${MG}" opacity=${.3*on} /><circle cy=-6 r=${80+20*on} fill="${MG}" opacity=${.45*on} />`:'')+
+ R(-24,10,48,50,6,'#6b7480')+`<path d="M-44 34V0A44 44 0 0 1 44 0V34Z" fill="${on>0?'#ff8cec':'#3a4150'}"/><path d="M-22 2A24 24 0 0 1 -2 -22" stroke="#fff" stroke-width=8 fill=none stroke-linecap=round opacity=.7 />`+(on>0?`<circle cy=2 r=26 fill="#fff" opacity=${on} />`:'')+
+ R(-250,46,500,1120,76,'#fff8ea','filter="url(#sh)"')+R(-250,46,500,300,76,'#ff6a4d')+R(-250,250,500,96,0,'#ff6a4d')+
+ g(at(0,164),eyes(82,58,o.look[0],o.look[1],o.lid??1))+
+ (o.wow?`<ellipse cx=0 cy=280 rx=30 ry=36 fill="${INK}"/>`:`<path d="M-46 272Q0 ${272+46*(o.mouth??1)} 46 272" stroke="${INK}" stroke-width=14 fill=none stroke-linecap=round />`)+
+ K.map((c,i)=>{const x=(i%3-1)*148,y=440+Math.floor(i/3)*160,p=i==1?o.press||0:0;return g(at(x,y,1-.1*p),`<circle cy=${8*(1-p)} r=60 fill="#c9bfa8"/><circle r=60 fill="${p>.5?MG:INK}"/>`+T(0,24,66,'#fff',c))}).join('')};
+const thumb=(p)=>g(at(mix(120,40,p),mix(590,512,p),1,-38),R(-66,-60,132,760,66,SK,'filter="url(#sh)"')+R(-40,-44,80,92,38,'#f0c6a6'));
+const glass=(x,y,c)=>g(at(x,y),`<path d="M125 125L300 300" stroke="${INK}" stroke-width=54 stroke-linecap=round /><circle r=178 fill="#fff" opacity=.22 /><circle r=178 fill=none stroke="${INK}" stroke-width=34 />`+c);
+// VS1838B style receiver, seen from the front, legs OUT GND VCC at x -60 0 60, y 260
+const recv=(o)=>[-60,0,60].map(x=>R(x-9,120,18,o.leg||140,4,'#a9b3bd')).join('')+R(-130,-140,260,280,34,'#2b313a','filter="url(#sh)"')+`<circle r=104 fill="#3d4552"/>`+g(at(0,-26),eyes(44,34,o.look[0],o.look[1],1))+(o.eat>0?`<ellipse cy=52 rx=${20+12*o.eat} ry=${8+24*o.eat} fill="${MG}"/>`:`<path d="M-28 46Q0 74 28 46" stroke="#fff" stroke-width=10 fill=none stroke-linecap=round />`);
+const flash=t=>{const q=((t-D0)*2.1)%1;return q<.12||(q>.24&&q<.36)||(q>.6&&q<.72)?1:.12};
+const phone=(sc)=>R(-250,-430,500,860,66,INK,'filter="url(#sh)"')+R(-222,-400,444,800,44,'#dfe9ee')+`<clipPath id=ph><rect x=-222 y=-400 width=444 height=800 rx=44 /></clipPath><g clip-path="url(#ph)">${sc}</g>`+R(-60,-384,120,26,13,INK)+`<circle cy=320 r=46 fill="#fff"/><circle cy=320 r=36 fill="none" stroke="${INK}" stroke-width=7 />`;
+function draw(t){const b=(t-D0)/P,beat=Math.exp(-(((b%1)+1)%1)*3),bl=Math.abs(t-1.3)<.07||Math.abs(t-10.4)<.07?.1:1;
+ let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=14 stdDeviation=18 flood-color="#08122e" flood-opacity=.28 /></filter></defs>`;
+ if(t<S3){
+  const dark=t>=D0,z=t<S1?0:io(u(t,S1-.05,S1+.55)),z2=dark?out(u(t,D0,D0+.5)):0;
+  const sc=mix(mix(1.02,2.0,z),1.12,z2),y=mix(mix(690,960,z),900,z2),p=out(u(t,.4,.6))*(1-u(t,1.2,1.4))+(dark?1:0);
+  h+=full(dark?PU:BL)+dots(dark?'#7a35d8':'#6f97ff',.5,540,y,dark?(t-D0)*1500:t*620,t*30);
+  const f=dark?flash(t):0,sk=dark?0:u(t,3.3,D0)*Math.sin(t*70)*5;
+  if(dark){for(let i=0;i<7;i++){const a=-90+(i-3)*21,L=mix(180,900,f*z2);h+=g(`translate(540 ${y-10}) rotate(${a})`,`<path d="M110 -9L${L+110} ${-52}V52L110 9Z" fill="${MG}" />`,.16+.5*f)}
+   for(let i=0;i<4;i++){const r=((t-D0)*1.5+i/4)%1;h+=`<circle cx=540 cy=${y} r=${80+r*900} fill=none stroke="#ff9df0" stroke-width=${16*(1-r)+2} opacity=${(1-r)*.8} />`}}
+  const lk=t<S1?[Math.sin(t*2)*.3,t>.55?-1:.2]:dark?[0,-1]:[Math.sin(t*5)*.9,-1];
+  h+=g(at(540+sk,y,sc,t<S1?mix(-7,-4,u(t,0,S1)):mix(-4,0,z)),remote(f,{look:lk,lid:bl,mouth:t<S1?1:dark?1:-.7,wow:dark,press:p})+thumb(p));
+  if(!dark&&t>.55&&t<S1){const k=spr(u(t,.55,.85));h+=pill(800,640,'nothing?',k,'#fff',INK,54)}
+  if(t>=S1&&!dark){const k=spr(u(t,2.35,2.85));h+=glass(mix(1400,555+Math.sin(t*3)*26,k),940+Math.cos(t*3)*12,'')}
+  h+=say(t,0,S1,['your remote','sends light.'],330,168,'#fff',{'light.':YE});
+  h+=say(t,2.0,D0,['you just','can\'t see it.'],330,168,'#fff',{'can\'t':YE});
+  h+=say(t,D0,S3,['until now.'],360,196,'#fff',{'now.':'#ff7be6'});
+  if(dark)h+=pill(540,520,'infrared light',spr(u(t,D0+.7,D0+1.1)),'#fff',INK,76);
+  if(dark)h+=`<rect width=1080 height=1920 fill="#fff" opacity=${.85*(1-u(t,D0,D0+.18))} />`;
+  h+=m_('#fff',dark?'#ff9df0':CY,.32);
+ }else if(t<S4){
+  const e=out(u(t,S3,S3+.3)),n=(t-B0)/BD;
+  h+=full('#fff1cf')+dots('#ffcf7a',.45,900,720,((t-S3)*700)%1900,t*30);
+  let eat=0,near=0;
+  // flashes fly from the remote's LED into the receiver
+  for(let i=0;i<8;i++){const q=(t-(B0-.3+i*BD))/.4;if(q>0&&q<1)h+=`<circle cx=${mix(290,770,q)} cy=${720-Math.sin(q*3.14)*50} r=${BITS[i]?38:24} fill="${MG}"/><circle cx=${mix(290,770,q)} cy=${720-Math.sin(q*3.14)*50} r=${BITS[i]?18:11} fill="#fff"/>`;if(q>.8&&q<1.35)eat=1;if(q>-.05&&q<.2)near=1}
+  h+=g(at(mix(-300,230,e),720,.62,90),remote(near,{look:[0,-1],lid:1,mouth:1,press:near}));
+  h+=g(at(mix(1400,860,e),720,1.12),recv({look:[t>8.25?0:-1,t>8.25?1:0],eat:eat*(.6+.4*Math.sin(t*40))}));
+  h+=say(t,5.95,S4,['the flashes','spell a number.'],310,140,INK,{'number.':'#d4119f'});
+  // the signal: equal flashes, short gap = 0, long gap = 1
+  const U=43,X0=88;let x=X0;
+  h+=R(50,1010,980,480,50,'#fff','filter="url(#sh)"');
+  for(let i=0;i<8;i++){const w=BITS[i]?3:1,k=spr(u(n,i+.6,i+2)),c=BITS[i]?'#d4119f':AC;
+   if(k>0){const m=x+U*(1+w)/2;h+=R(x,1120-64*k,U-2,64*k,6,INK)+R(x+U,1114,U*w,6,0,c)+(BITS[i]?T(x+U*2.5,1100,30,c,'long'):'');
+    h+=g(at(m,1240,Math.max(.001,k)),T(0,0,96,c,BITS[i]))}
+   x+=U*(1+w)}
+  if(n>8.6)h+=R(x,1056,U-2,64,6,INK);
+  const k=spr(u(t,8.3,8.65));
+  if(t<8.3)h+=g('',T(290,1410,52,AC,'short gap = 0')+T(780,1410,52,'#d4119f','long gap = 1'),u(t,6.3,6.5));
+  else h+=g(at(540,1420,Math.max(.001,k)),`<text text-anchor=middle font-size=130 fill="${INK}">16 + 8 = <tspan fill="#d4119f">24</tspan></text>`);
+  h+=m_(INK,AC,.3);
+ }else if(t<S5){ // receiver on an Uno: OUT to 2, GND to GND, VCC to 5V; LED on 13 with 220 ohm
+  const lit=t>=D0+13*P,e=spr(u(t,S4,S4+.5)),W=(d,c)=>`<path d="${d}" stroke="${c}" stroke-width=14 fill=none stroke-linejoin=round stroke-linecap=round />`;
+  const bx=170,by=1010,px=i=>bx+150+i*36; // top header, i=0 is GND, then 13 .. 0
+  h+=full('#d5f6fb')+dots('#8fdcea',.5,px(0),760,lit?(t-D0-13*P)*1500:-400,t*30);
+  h+=R(bx,by,720,400,30,AC,'filter="url(#sh)"')+R(bx-46,by+50,130,110,10,'#b9c3cc')+R(bx-20,by+270,110,86,10,INK);
+  for(let i=0;i<15;i++)h+=R(px(i)-13,by+14,26,26,4,'#0b0d10');
+  const lab=(x,y,c)=>T(x,y,26,'#fff',c);
+  h+=lab(px(0)-10,by+72,'GND')+lab(px(1)+14,by+72,'13')+lab(px(12),by+72,'2');
+  const qx=i=>bx+330+i*50;for(let i=0;i<7;i++)h+=R(qx(i)-13,by+360,26,26,4,'#0b0d10');
+  h+=lab(qx(0)-6,by+344,'5V')+lab(qx(1)+18,by+344,'GND');
+  h+=g(at(bx+400,by+190),eyes(90,58,lit?-.6:.5,-1,bl,'#fff')+`<path d="M-44 ${84}Q0 ${lit?142:104} 44 84" stroke="#fff" stroke-width=14 fill=none stroke-linecap=round />`);
+  // wires
+  const Lx=px(0),rx=800;
+  h+=W(`M${Lx-0} 880V${by+27}`,INK)+W(`M${Lx+56} 850V950H${px(1)}V${by+27}`,'#ff8a1f');
+  h+=R(Lx+36,858,40,82,14,'#e8c98f')+[['#d22',868],['#d22',884],['#7a4a1c',900],['#c9a227',922]].map(a=>R(Lx+36,a[1],40,8,0,a[0])).join('');
+  h+=W(`M${rx-66} 880V950H${px(12)}V${by+27}`,MG)+W(`M${rx} 880V950H940V1460H${qx(1)}V${by+373}`,INK)+W(`M${rx+66} 880V905H985V1505H${qx(0)}V${by+373}`,RD);
+  const lx=Lx+28;
+  h+=(lit?`<circle cx=${lx} cy=700 r=${230+24*beat} fill="${YE}" opacity=.4 />`:'')+R(Lx-6,770,12,115,4,'#8a94a0')+R(Lx+50,770,12,90,4,'#8a94a0')+`<path d="M${lx-92} 770V690A92 92 0 0 1 ${lx+92} 690V770Z" fill="${lit?'#ffc400':'#e3cf8a'}"/>`+R(lx-106,760,212,34,10,lit?'#f0ae00':'#cdb870')+(lit?`<circle cx=${lx} cy=690 r=44 fill="#fff" opacity=.85 />`:'');
+  h+=g(at(rx,700,1.1),recv({look:[-.8,lit?0:1],eat:0,leg:50}));
+  h+=T(rx-116,912,30,INK,'OUT');
+  h+=say(t,S4,S5,lit?['light on.']:['24? that\'s','button 2.'],lit?390:320,lit?190:160,INK,{'on.':'#d4119f','24?':'#d4119f'});
+  h+=T(540,1660,0,INK,'')+m_(INK,AC,.32);
+  if(e<1&&t<S4+.12)h+=`<rect width=1080 height=1920 fill="#fff" opacity=${1-u(t,S4,S4+.12)} />`;
+ }else if(t<END){ // phone camera trick
+  const k=spr(u(t,S5+.1,S5+.7)),f=(((t-S5)*2.1)%1)<.5?1:.15,py=mix(2500,1080,k);
+  h+=full(YE)+dots('#ffb020',.45,540,1000,(t-S5)*800,t*30);
+  const rem=(q)=>remote(q,{look:[0,-1],lid:1,mouth:1,press:1});
+  h+=g(at(540,1130,.95),rem(0));
+  h+=g(at(540,py),phone(R(-222,-400,444,800,0,'#ffe27a')+g(at(0,60,.95),rem(f))));
+  h+=say(t,S5,END,['see it with your','phone camera.'],300,132,INK,{'camera.':'#d4119f'});
+  h+=pill(540,1480,'no glow? try the front camera',spr(u(t,S5+.75,S5+1.1)),INK,'#fff',50);
+  h+=m_(INK,INK,.25);
+ }else{const e0=(t-END)*2;
+  h+=full('#fff')+`<circle cx=540 cy=560 r=${out(u(e0,0,1))*1700} fill="#e6f9fd"/>`+dots('#9fe0ee',.6,540,560,e0*420,t*30)+g(at(540,520,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  const k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=g(`translate(540 ${mix(790,750,k)})`,T(0,0,72,INK,'free arduino simulator')+T(0,106,84,AC,'testitlab.xyz'),k);
+  h+=g(at(540,1130,Math.max(.001,e)*(1+beat*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide"));
+ }
+ s_.innerHTML=h}
+</script>
