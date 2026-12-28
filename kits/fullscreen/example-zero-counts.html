@@ -1,0 +1,136 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.492,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+
+const full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle';
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e} />`;
+const pa=(d,c,w,e='')=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round ${e} />`;
+const sm=x=>x*x*(3-2*x);
+const key=(K,t)=>{let i=0;while(i<K.length-2&&K[i+1][0]<=t)i++;const k=sm(u(t,K[i][0],K[i+1][0]));return K[i].slice(1).map((a,j)=>mix(a,K[i+1][j+1],k))};
+const say=(t,a,z,lines,s,hl,y)=>{if(t<a||t>=z)return'';const k=a<=0?1:out(u(t,a,a+.28));return g(at(540,y+(1-k)*45,.9+.1*k),lines.map((l,i)=>T(0,i*s,s,INK,l.split(' ').map(w=>`<tspan fill="${hl[w]||INK}">${w}</tspan>`).join('&#160;'),MID)).join(''),k)};
+const ln2=(d,c,p=1,w=10)=>p<=0?'':`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${p} 2"/>`;
+const hex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),k)).toString(16).padStart(2,'0')).join('');
+const tag=(x,y,s,c,l,w=156)=>s<=0?'':g(at(x,y,Math.max(.001,s)),R(-w/2,-32,w,64,32,c)+T(0,15,42,'#fff',l,MID));
+const lerpP=(P,k)=>{let L=[],s=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);s+=d}let r=k*s;for(let i=0;i<L.length;i++){if(r<=L[i]){const q=r/L[i];return[mix(P[i][0],P[i+1][0],q),mix(P[i][1],P[i+1][1],q)]}r-=L[i]}return P[P.length-1]};
+const dd=P=>'M'+P.map(p=>p.join(' ')).join('L');
+// reel-zero-counts: t in seconds, timed to the voice
+const PK='#ff3d8b',PD='#c21560',B1='#2f54eb',B2='#4a6dff',YE='#ffd92e',OR='#ff8a3c',MT='#8ff0c4',GR='#1fae62';
+const DR=4.0,ZO=DR+4*P,BITS=DR+10*P,QZ=DR+14*P,END=DR+18*P,FLY=1.55,W_=330,H_=230;
+const hue=(q)=>q<.5?hex(MT,OR,q*2):hex(OR,YE,q*2-1);
+// knob character: r = 100, v = where it points (0..1), feet at y = 178
+function knob(t,o={}){const lx=(o.lx||0)*9,ly=(o.ly||0)*9,a=(-135+270*(o.v??.5))*Math.PI/180;let c='';
+ [-46,0,46].forEach((x,i)=>{const s=o.run?Math.sin(t*o.run+i*2.1)*22:0;c+=pa(`M${x} 80L${x+s} ${o.leg||172}`,'#8b96a3',13)});
+ c+=R(-104,-70,208,174,30,'#26306e',`stroke="${INK}" stroke-width=6`);
+ for(let i=0;i<=10;i++){const q=(-135+27*i)*Math.PI/180;c+=pa(`M${Math.sin(q)*112} ${-Math.cos(q)*112}L${Math.sin(q)*(i%5?123:130)} ${-Math.cos(q)*(i%5?123:130)}`,(o.v??.5)>=i/10-.01?(o.tick||INK):'#ffffff99',8)}
+ c+=C(0,0,102,PD,`stroke="${INK}" stroke-width=6`)+C(0,-4,88,PK)+pa(`M${Math.sin(a)*70} ${-4-Math.cos(a)*70}L${Math.sin(a)*92} ${-4-Math.cos(a)*92}`,'#fff',15);
+ const bl=Math.exp(-(((t%1.9-1.2)/.06)**2));
+ for(const s of[-1,1]){const x=s*27;c+=`<ellipse cx=${x} cy=-18 rx=20 ry=${(o.wide?26:22)*(1-bl*.9)} fill="#fff"/>`+(bl>.5?'':C(x+lx,-18+ly,o.wide?7:10,INK)+C(x+lx+3,-22+ly,3,'#fff'));if(o.sad)c+=pa(`M${x-14} ${-46+s*6}L${x+14} ${-46-s*6}`,INK,6)}
+ c+=o.wow?`<ellipse cx=0 cy=26 rx=${12+o.wow*5} ry=${10+o.wow*12} fill="${INK}"/>`:o.sad?pa('M-16 32Q0 16 16 32',INK,7):`<path d="M-22 16Q0 46 22 16Z" fill="${INK}"/>`;
+ return c}
+const cloud=(x,y,s,o=1)=>g(at(x,y,s),C(-110,10,70,'#fff')+C(-20,-40,100,'#fff')+C(90,0,78,'#fff')+R(-180,10,350,72,36,'#fff'),o);
+// step 0 has a face, its mouth is the 0
+function zero(t){const x=W_/2,bl=(t%1.6)>1.5?.1:1;return [-1,1].map(s=>`<ellipse cx=${x+s*52} cy=62 rx=24 ry=${26*bl} fill="#fff"/>`+(bl<1?'':C(x+s*52+5,56,12,INK))).join('')+T(x,190,130,'#fff','0',MID)}
+function steps(cx,cy,k,t){ // cx,cy = screen place of world 0,0
+ let h='';const a=Math.max(1,Math.floor(-cx/k/W_)-1),z=Math.min(1023,Math.ceil((1080-cx)/k/W_));
+ if(k<.25){let d=`M${cx+W_*k} ${cy+H_*k}`;const st=Math.max(1,Math.floor(2/(W_*k)));for(let i=a;i<=z;i+=st){const e=Math.min(1024,i+st);d+=`V${cy-i*H_*k}H${cx+e*W_*k}`}return `<path d="${d}V${cy+H_*k}Z" fill="${B1}"/>`}
+ for(let i=a;i<=z;i++){const X=cx+i*W_*k,Y=cy-i*H_*k,b=Math.min(1960,cy+H_*k);if(Y>1960)continue;h+=R(X,Y,W_*k+1,Math.max(0,b-Y),0,i%2?B1:B2)+R(X,Y,W_*k+1,24*k,0,'#fff')+T(X+W_*k/2,Y+150*k,104*k,'#fff',i,MID)}
+ return h}
+const sAt=t=>{const q=u(t,FLY,DR-.12);return 1+1022*(1-(q<.35?.28*(q/.35)**2.2:1-.72*((1-q)/.65)**3.6))};
+function world(t){const s=t<FLY?1023:sAt(t),q=s/1023;let h=full(hue(q));
+ // camera: keep the step the knob is on at (560,1250); at the end slide so that 0 shows
+ const e=io(u(t,DR-.45,DR+.1)),sx=mix(395,440,e),sy=mix(1230,1120,e);let cx=sx-s*W_,cy=sy+s*H_;
+ for(let i=0;i<6;i++){const v=((i*417+s*83)%1700+1700)%1700,w=((i*733-s*61)%2300+2300)%2300;h+=cloud(v-300,w-200,.6+i%3*.25,.8)}
+ // ground
+ h+=R(0,cy+H_-4,1080,1000,0,GR)+R(0,cy+H_-4,1080,26,0,'#6fe08f');
+ h+=steps(cx,cy,1,t);
+ const v=Math.abs(sAt(t+.02)-sAt(t-.02))/.04;
+ if(v>25)for(let i=0;i<16;i++){const r=(i*.618%1),y=(i*271+t*(-5200))%2300;h+=pa(`M${r*1300-60} ${((y+2300)%2300)-200}l230 -160`,'#fff',7+i%3*4,`opacity=${cl(v/400)*.7}`)}
+ // step 0
+ const z=spr(u(t,DR-.05,DR+.55));
+ if(t>=DR-.05){h+=g(at(cx+W_/2,cy+H_)+` scale(${1+.12*(1-z)} ${Math.max(.01,z)}) translate(${-W_/2} ${-H_})`,R(0,0,W_,H_+3,0,PK)+R(0,0,W_,24,0,'#fff')+zero(t))}
+ // bush that hid it
+ if(s<12){const f=u(t,DR-.05,DR+.6);h+=[[-40,0,95],[75,-45,115],[190,-20,110],[290,20,80],[130,30,100]].map(([x,y,r],i)=>C(cx+x+f*(i-2)*330,cy+H_-60+y-Math.sin(f*3.1)*420+f*f*900,r*(1-f*.3),['#178a4c','#1b9a55'][i%2])).join('');
+  for(let i=0;i<14;i++)if(f>0&&f<1)h+=g(at(cx+165+Math.cos(i*2.4)*f*620,cy+Math.sin(i*2.4)*f*420+f*f*500,1,f*500+i*40),'<ellipse rx=26 ry=12 fill="#6fe08f"/>')}
+ // 1024 that isn't there
+ if(t<2){const hit=t>.95?Math.exp(-(t-.95)*7)*Math.sin((t-.95)*50)*14:0,o=1-u(t,1.5,1.8);h+=g(`translate(${cx+1024*W_} ${cy-1024*H_+hit})`,R(6,4,W_-12,900,10,'#fff',`fill-opacity=.28 stroke="#d8203f" stroke-width=9 stroke-dasharray="26 20" stroke-dashoffset=${-t*60}`)+T(W_/2,155,104,'#d8203f','1024',MID),o)}
+ // knob
+ const F=1.3,ft=172*F;let x=cx+(s+.5)*W_,y=cy-Math.round(s)*H_-ft,r=0,o={v:1,lx:.9,ly:-.6};
+ if(t<FLY){x=cx+1023.5*W_;y=cy-1023*H_-ft;
+  if(t<.5){r=Math.sin(t*14)*4;y-=Math.abs(Math.sin(t*12))*22}
+  else if(t<.95){const k=u(t,.5,.95);x+=k*W_*.86;y+=-k*H_-Math.sin(k*3.14)*150;r=k*10;o.wow=.4}
+  else{const k=u(t,.95,FLY);x+=W_*.86*(1-k);y+=-H_*(1-k)-Math.sin(k*3.14)*230;r=10-k*370;o.wow=1;o.wide=1}}
+ else if(t<DR-.12){x=sx+W_/2+Math.sin(t*9)*30;y=sy-ft-70-Math.abs(Math.sin(t*11))*70;r=-(t-FLY)*900;o={v:1,wow:1,wide:1};const k=u(t,DR-.4,DR-.12);r=mix(r,Math.round(r/360)*360,k);y=mix(y,sy-ft,k)}
+ else{x=cx+1.5*W_;y=cy-H_-ft;o={v:1/1023,lx:-1,ly:.9,wide:t<DR+.5,wow:t<DR+.5?.7:0};const j=u(t,DR+1.05,DR+1.45);if(j>0){x-=j*W_;y+=j*H_-Math.sin(j*3.14)*170;o.v=0;if(j>=1){o.lx=.2;o.ly=.5}}}
+ h+=g(at(x,y,F,r),knob(t,o));return h}
+const kf=.00262;
+function zoom(t){const p=io(u(t,ZO+.05,ZO+1.75))*.5+sm(u(t,ZO+.05,ZO+1.75))*.5,k=Math.exp(mix(0,Math.log(kf),p)),ox=mix(440,60,sm(p)),oy=mix(1120,1330,sm(p)),s=p*1023*kf/k;
+ let h=full(hex(MT,'#ffe27a',p));for(let i=0;i<5;i++)h+=cloud((i*263+t*40)%1500-200,560+i*150,.4+i%3*.15,.75);
+ h+=R(0,oy+H_*k-4*k-1,1080,1200,0,GR)+R(0,oy+H_*k-1,1080,Math.max(10,26*k),0,'#6fe08f')+steps(ox,oy,k,t);
+ if(k>.02)h+=g(at(ox,oy,k),R(0,0,W_,H_,0,PK)+R(0,0,W_,24,0,'#fff')+zero(t));
+ const F=mix(1.3,.62,p),d=u(t,ZO+1.75,ZO+2),J=d>0?Math.abs(Math.sin((t-ZO-1.75)*Math.PI/P))*50:0;
+ h+=g(at(ox+(s+.5)*W_*k,oy-s*H_*k-172*F-J,F,p>0&&p<1?-8:0),knob(t,{v:s/1023,run:p<1?34:0,lx:.6,ly:p<1?-.6:.3}));
+ const e=spr(u(t,ZO+1.8,ZO+2.3));if(e>0){h+=g(at(150,1470,e),R(-105,-62,210,124,30,PK)+T(0,30,84,'#fff','0',MID)+`<path d="M-70 -58L-88 -116L-30 -58Z" fill="${PK}"/>`)+g(at(800,1170,e),R(-150,-68,300,136,34,'#fff')+T(0,34,96,B1,'1023',MID))}
+ const n=Math.min(1024,Math.floor(s+1e-6)+1);
+ h+=g(at(540,1690,1+(n==1024?.12*Math.exp(-(t-ZO-1.7)*5):0)),R(-300,-62,600,124,62,INK)+T(0,26,76,n==1024?YE:'#fff',n+(n==1?' step':' steps'),MID));
+ return h}
+const wir=(Q,c,k=1)=>ln2(dd(Q),'#fff',k,20)+ln2(dd(Q),c,k,12);
+const lamp=(x,y,r,on,l)=>C(x,y,r+7,INK)+C(x,y,r,on?YE:'#5b3aa8')+(on?C(x,y,r+22,YE,'opacity=.28')+C(x-r*.3,y-r*.35,r*.22,'#fff','opacity=.8'):'')+T(x,y+r*.42,r*1.2,on?INK:'#b9a2f0',l,MID);
+function bits(t){const w=u(t,BITS+.1,BITS+.5),v=sm(u(t,BITS+.45,BITS+1.45)),val=Math.round(v*1023);let h=full('#7a45e6')+dots('#9468f2',.8,540,640,((t-BITS)*600)%1500);
+ // wires: left leg GND round the board, middle A0, right 5V
+ const kx=540,ky=690,ly=930;
+ h+=wir([[kx-69,ly-20],[kx-69,ly+20],[52,ly+20],[52,1405],[538,1405],[538,1345]],'#20242c',w)+wir([[kx,ly-20],[kx,ly+62],[267,ly+62],[267,1130]],'#22c7f0',w)+wir([[kx+69,ly-20],[kx+69,ly+105],[408,ly+105],[408,1130]],RD,w);
+ h+=g(at(kx,ky,1.5),knob(t,{v,tick:YE,leg:152,lx:mix(-.8,.8,v),ly:.3,wow:v>0&&v<1?.3:0}));
+ h+=R(100,1145,740,216,24,'#08798f')+R(100,1133,740,216,24,AC)+R(790,1175,88,92,8,'#c3ccd5')+R(112,1129,172,34,6,INK)+R(312,1129,224,34,6,INK)+R(112,1331,226,34,6,INK)+R(355,1331,282,34,6,INK);
+ [['A0',267],['5V',410]].forEach(([l,x])=>h+=T(x,1190,26,'#fff',l,MID));h+=T(538,1323,24,'#fff','GND',MID);
+ [[267,1125,'#22c7f0'],[408,1125,RD],[538,1339,'#20242c']].forEach(([x,y,c])=>h+=R(x-8,y,16,30,4,'#fff')+R(x-5,y+3,10,24,3,c));
+ h+=R(130,1204,480,88,20,INK)+T(370,1267,62,val==1023?YE:'#7dff8a','A0 = '+val,MID)+T(700,1265,46,'#fff','UNO',MID);
+ for(let i=0;i<10;i++){const e=spr(u(t,BITS+i*.03,BITS+.4+i*.03));h+=g(at(99+i*98,1530,e),lamp(0,0,36,(val>>(9-i))&1,(val>>(9-i))&1))}
+ return h}
+const esp=()=>{let h=R(-132,-66,264,132,10,'#17191d',`stroke="${INK}" stroke-width=3`);for(const y of[-56,56])for(let i=0;i<15;i++)h+=C(-112+i*16,y,4.6,'#d9b44a')+C(-112+i*16,y,2,INK);
+ return h+R(-140,-16,34,32,4,'#b9c3cc')+R(28,-38,96,76,4,'#c3ccd5')+T(76,8,24,INK,'ESP32',MID)+R(-70,-22,50,44,4,'#3a434c')};
+function quiz(t){const T0=t-QZ;let h=full('#12c2b0')+dots('#3fd8c8',.8,540,900,(T0*700)%1600);
+ h+=g(at(540,790+Math.sin(t*4)*8,2.7*Math.max(.01,spr(u(t,QZ,QZ+.5))),-4),esp());
+ for(let i=0;i<12;i++){const nw=i>9,e=nw?spr(u(t,QZ+.35+(i-10)*.15,QZ+.85+(i-10)*.15)):1;h+=g(at(140+(i%6)*160,1115+(i>5?150:0),Math.max(.01,e)),lamp(0,0,56,1,1))}
+ h+=g(at(540,1480,1+.05*Math.sin(t*12)),R(-330,-90,660,180,50,INK)+T(0,46,130,YE,'0 to ????',MID));
+ h+=R(140,1640,800,34,17,'#0b8f82')+R(140,1640,800*(1-u(t,QZ+.3,END-.2)),34,17,'#fff');return h}
+const L_=(t,a,b,l,s,hl,col,y=230)=>say(t,a,b,l,s,hl,y).replaceAll(`fill="${INK}"`,`fill="${col}"`);
+function draw(t){let h='<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=12 stdDeviation=14 flood-color="#0c2338" flood-opacity=.28 /></filter></defs>';
+ const beat=Math.exp(-(((t+P*40-DR)%P)/P)*3.2);
+ if(t<END){
+  h+=t<ZO?world(t):t<BITS?zoom(t):t<QZ?bits(t):quiz(t);
+  h+=L_(t,-1,1.95,['why 1023?'],196,{'1023?':'#d8203f'},INK,390);
+  if(t>1.95&&t<DR-.02)h+=g(at(540,440),R(-330,-170,660,240,60,INK)+T(0,30,210,YE,Math.round(sAt(t)),MID));
+  h+=L_(t,DR,ZO,['because','zero counts too.'],130,{'zero':PD},INK,330)
+   +L_(t,ZO,BITS,["that's",'1024 steps.'],154,{'1024':PD},INK,290)
+   +L_(t,BITS,QZ,['10 bits, all on:','1023 is the top.'],128,{'1023':YE},'#fff',270)
+   +L_(t,QZ,END,['an ESP32 has 12 bits.','where does it stop?'],99,{'12':'#fff','bits.':'#fff'},INK,330);
+  h+=g(at(540,1810,.36),wm(()=>1,'#fff','#fff'),.32);
+  for(const c of[DR,BITS,QZ])if(t>=c&&t<c+.2)h+=full('#fff').replace('/>',` opacity=${.6*(1-u(t,c,c+.2))} />`);
+ }else{const e0=(t-END)/P*1.2;
+  h+=full('#fff')+dots('#ffc2dc',.9,540,1500,((t-END)*700)%1700);
+  h+=g(at(540,500,1.72),wm(i=>spr(u(e0,.1+i*.08,1+i*.08)),INK,AC));
+  const k=out(u(e0,.4,1.3)),e=spr(u(e0,.3,1.5));
+  h+=g(`translate(540 ${mix(790,750,k)})`,T(0,0,55,INK,'learn arduino free, in your browser.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1070,Math.max(.001,e)*(1+beat*.02)),R(-440,-150,880,300,60,INK,'filter="url(#sh)"')+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+  const b=(1-e)*500;h+=g(`translate(210 ${1690+b})`,R(0,0,W_,H_+3,0,PK)+zero(t))+R(540,1460+b,W_,600,0,B1)+T(705,1610+b,104,'#fff','1',MID);
+  h+=g(at(705,1460+b-172-beat*14,1,Math.sin(t*3)*4),knob(t,{v:.5+.5*Math.sin(t*2),lx:-.7,ly:-.8}));
+ }
+ // stair wipe
+ for(const c of[BITS,END]){const a=u(t,c-.3,c+.3);if(a>0&&a<1)for(let i=0;i<6;i++){const k=a<.5?out(cl(a*2.6-i*.05)):1-inn(cl((a-.5)*2.6-i*.05));h+=a<.5?R(i*180-1,1920-k*1920,182,1920,0,i%2?B1:B2):R(i*180-1,0,182,1920*k,0,i%2?B1:B2)}}
+ s_.innerHTML=h}
+</script>
