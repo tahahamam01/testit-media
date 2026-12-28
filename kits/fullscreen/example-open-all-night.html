@@ -1,0 +1,145 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const P=.6,INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+const mark=o=>g(at(540,1612,.5),wm(()=>1,INK,AC),o),full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle',MONO='style="font-family:M;font-weight:500;letter-spacing:-.02em"';
+
+const W1=(d,c,w=13)=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round />`;
+const flow=(d,t,s=170)=>`<path d="${d}" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-dasharray="1 30" stroke-dashoffset=${-t*s} />`;
+const say=(t,a,z,txt,s,y,col=INK,hl={})=>{if(t<a||t>=z)return'';const k=out(u(t,a,a+.22));return g(at(540,y+(1-k)*50,.85+.15*k),T(0,0,s,col,txt.split(' ').map(w=>`<tspan fill="${hl[w]||col}">${w}</tspan>`).join('&#160;'),MID),cl(k*2))};
+
+const cursor=(x,y,s)=>g(at(x,y,s),`<path d="M0 0L0 26L6.4 20.2L10.6 30L15 28.2L10.8 18.6L19.4 18.2Z" fill="#fff" stroke="${INK}" stroke-width=2 stroke-linejoin=round />`);
+const wr=(d,c,k)=>k<=0?'':['#15181c',c].map((q,i)=>`<path d="${d}" pathLength=100 fill=none stroke="${q}" stroke-width=${i?13:20} stroke-linejoin=round stroke-dasharray="${k*100} 200" />`).join('');
+
+// reel-open-all-night: t in seconds. Voice: .15, 2.1, DR+.1, END+.1. Music drop at DR (shutter opens).
+const DR=4.95,b_=n=>DR+n*P,S2=1.95,BD=b_(3),RUN=b_(6),END=b_(10),GN='#22c47a',YL='#ffd257',NT='#1b1f4b',NT2='#262b63';
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e} />`,SK=(w=7,c=INK)=>`stroke="${c}" stroke-width=${w} stroke-linejoin=round`;
+const DEF=`<defs><radialGradient id=lt><stop offset=0 stop-color="#fff3c4" stop-opacity=.9 /><stop offset=1 stop-color="#ffd257" stop-opacity=0 /></radialGradient><clipPath id=shut><rect x=150 y=700 width=780 height=700 /></clipPath></defs>`;
+const beat=t=>t<DR?0:Math.exp(-(((t-DR)/P)%1)*3.5);
+const eyes=(x,y,r,d,lx,ly,l,ink=INK)=>[-1,1].map(s=>l<.2?W1(`M${x+s*d-r*.8} ${y}Q${x+s*d} ${y+r*.6} ${x+s*d+r*.8} ${y}`,ink,r*.3):g(at(x+s*d,y),`<ellipse rx=${r} ry=${r*l} fill="#fff" ${SK(r*.16)} />`+C(lx*r*.4,ly*r*.4*l,r*.5,INK)+C(lx*r*.4+r*.17,ly*r*.4*l-r*.2,r*.16,'#fff'))).join('');
+// the phone. feet at 0,0. o: look, lid, mouth(-1..1), open, walk phase, arms up k, clock text, on
+const phone=(o={})=>{const[lx,ly]=o.look||[0,0],w=o.walk,l1=w==null?0:Math.sin(w)*34,l2=-l1,up=o.arms||0,c=o.scr||CY,wv=o.wv||0;
+ const leg=(x,d)=>W1(`M${x} -70Q${x+d*.4} -36 ${x+d} ${-Math.max(0,w==null?0:Math.cos(w+(x>0?Math.PI:0)))*18-8}h22`,INK,18);
+ const arm=s=>W1(`M${s*118} -240Q${s*170} ${-230+(-70)*up} ${s*(175+15*up)} ${mix(-150,-370,up)+wv*s*22}`,INK,18);
+ return leg(-50,l1)+leg(50,l2)+arm(-1)+arm(1)+R(-122,-470,244,410,44,INK)+R(-104,-450,208,370,30,c)+R(-34,-440,68,16,8,INK)
+ +T(0,-372,52,INK,o.clock||'00:00',MID+' style="font-variant-numeric:tabular-nums"')+eyes(0,-275,36,46,lx,ly,o.lid??1)
+ +(o.open?`<ellipse cy=-185 rx=20 ry=${24*o.open} fill="${INK}"/>`:W1(`M-28 -190Q0 ${-190+(o.mouth??.6)*34} 28 -190`,INK,10))+C(-78,-222,13,MG,'opacity=.45')+C(78,-222,13,MG,'opacity=.45')};
+// the robot. k=0 only an idea (dashed), k=1 real. arms: right one comes from the servo
+const robot=(k,o={})=>{const f=c=>k<.5?`"none"`:`"${c}"`,ds=k<.5?'stroke-dasharray="20 15"':'',ink=o.ink||INK,s=`stroke="${ink}" stroke-width=10 stroke-linejoin=round stroke-linecap=round ${ds}`;
+ const Q=(x,y,w,h,r,c)=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill=${f(c)} ${s} />`,[lx,ly]=o.look||[0,0];
+ return `<path d="M0 -190V-240" fill=none ${s} />`+`<circle cy=-258 r=20 fill=${f(o.bulb||MG)} ${s} />`+Q(-150,-190,300,210,46,'#fff')+Q(-118,-150,236,130,34,'#dff8fd')+eyes(0,-98,32,54,lx,ly,o.lid??1,ink)+(o.open?`<ellipse cy=-44 rx=16 ry=13 fill="${ink}"/>`:W1('M-24 -50Q0 -30 24 -50',ink,8))
+ +Q(-125,44,250,200,36,CY)+(k>=.5?C(-60,100,14,YL,SK(5))+C(-12,100,14,RD,SK(5))+R(-75,150,150,56,14,'#fff',SK(5))+W1('M-55 178h24l12 -16l20 32l14 -16h36',AC,7):'')
+ +`<path d="M-125 90Q-200 120 -190 200" fill=none ${s} stroke-width=26 />`+(o.noarm?'':`<path d="M125 90Q200 60 ${200+(o.w||0)*30} -40" fill=none ${s} />`)};
+const star=(t,n,H)=>{let r='';for(let i=0;i<n;i++){const x=(i*397)%1080,y=(i*251)%H;r+=C(x,y,2.5+(i%3)*1.5,'#fff',`opacity=${.35+.35*Math.sin(t*2+i)}`)}return r};
+const moon=(x,y,r)=>C(x,y,r*1.5,'#fff','opacity=.08')+C(x,y,r,'#fff3c4')+C(x-r*.3,y-r*.2,r*.18,'#ecd999')+C(x+r*.35,y+r*.3,r*.13,'#ecd999');
+const two=(t,a,z,l,s,y,col,hl)=>say(t,a,z,l[0],s,y,col,hl)+(l[1]?say(t,a+.06,z,l[1],s,y+s*1.02,col,hl):'');
+// parts for the shelves
+const servo=(a,hand)=>R(-88,-30,176,30,8,'#1c4aa8',SK(6))+R(-64,-62,128,170,16,'#2f6fe0',SK(6))+T(0,72,34,'#fff','servo',MID)+g(at(0,-10,1,a),R(-20,-190,40,210,20,'#fff',SK(6))+C(0,-165,6,'#8ea1b3')+C(0,-130,6,'#8ea1b3')+(hand?g('translate(0 -215)',C(0,0,46,CY,SK(8))+W1('M-40 14Q-72 8 -66 -22',INK,30)+W1('M-40 14Q-70 8 -65 -20',CY,16)):''))+C(0,-10,17,'#dfe7ee',SK(5));
+const uno=()=>{let c=R(-290,-122,580,260,24,'#08798f')+R(-290,-130,580,260,24,AC)+R(-318,-60,86,76,8,'#c3ccd5')+R(-306,54,96,58,10,INK);
+ c+=R(-278,-122,284,32,6,INK)+R(14,-122,228,32,6,INK)+R(-152,90,228,32,6,INK)+R(84,90,172,32,6,INK);
+ for(let i=0;i<10;i++)c+=C(-262+i*28,-106,6,'#6a747f');for(let i=0;i<8;i++)c+=C(30+i*28,-106,6,'#6a747f')+C(-136+i*28,106,6,'#6a747f');for(let i=0;i<6;i++)c+=C(100+i*28,106,6,'#6a747f');
+ return c+T(-38,-58,32,'#fff','9',MID)+T(-28,78,24,'#fff','5V','text-anchor=end')+T(-4,78,24,'#fff','GND')+R(60,-30,180,54,8,INK)+T(-90,22,60,'#fff','UNO',MID)+C(264,20,9,'#7dff8a')};
+const PART=[
+ ()=>W1('M-16 30V72M16 30V60','#8a94a0',8)+`<path d="M-40 34v-50a40 40 0 0 1 80 0v50Z" fill="${RD}" ${SK(6)} />`+eyes(0,-8,14,17,0,.4,1),
+ ()=>g(at(0,20,.52),servo(25)),
+ ()=>R(-55,-45,110,105,14,'#eaf6fa',SK(6))+C(0,5,36,INK)+W1('M0 5L18 -18',CY,9),
+ ()=>g(at(0,10,.3),uno()),
+ ()=>C(0,8,50,INK)+C(0,8,32,'#333a43')+C(0,8,9,'#000')+W1('M58 -30Q76 -10 70 14',AM,8),
+ ()=>R(-76,-34,152,78,10,AC,SK(6))+[-36,36].map(x=>C(x,5,28,'#dfe7ee',SK(5))+C(x,5,16,INK)).join(''),
+ ()=>R(-50,-42,100,100,14,'#aeb9c4',SK(6))+C(0,8,30,GN,SK(5)),
+ ()=>W1('M-82 8H82','#8a94a0',9)+R(-52,-16,104,48,20,'#e8c890',SK(5))+[['#d5202c',-32],['#d5202c',-12],['#7a4420',8]].map(q=>R(q[1],-14,10,44,0,q[0])).join(''),
+ ()=>R(-70,-44,140,100,10,'#1c4aa8',SK(6))+R(-52,-28,104,60,6,'#0b1020')+T(0,14,32,CY,'hi!',MID)];
+const NAMES=['LED','servo','knob','Uno','buzzer','distance','button','resistor','screen'];
+// one closed shop. f = flip 0 open .. 1 closed
+const shop=(x,col,col2,name,f,i,t)=>{const lit=f<.5,glass=lit?'#ffe9a3':'#343a72',fy=Math.abs(Math.cos(f*Math.PI));
+ let h=R(x-390,600,780,830,18,col,SK(9))+R(x-330,640,660,120,22,'#fff',SK(7))+T(x,724,76,INK,name,MID);
+ h+=R(x-330,900,390,390,18,glass,SK(9))+R(x+110,900,220,530,18,glass,SK(9))+C(x+140,1190,13,INK);
+ h+=eyes(x-135,1050,50,80,.2,.4,lit?1:.1,lit?INK:'#fff')+(lit?W1(`M${x-175} 1160Q${x-135} 1200 ${x-95} 1160`,INK,11):C(x-135,1170,16,'#fff'));
+ for(let k=0;k<6;k++)h+=`<path d="M${x-420+k*140} 780h140v90a70 60 0 0 1 -140 0Z" fill="${k%2?'#fff':col2}" ${SK(8)} />`;
+ h+=W1(`M${x+175} 960L${x+220} 925L${x+265} 960`,INK,6)+g(`translate(${x+220} 1010) rotate(${Math.sin(t*9+i)*5*(f>0&&f<1.01?1:0)-4}) scale(1.25 ${1.25*Math.max(.04,fy)})`,R(-92,-42,184,84,14,lit?GN:RD,SK(6))+T(0,15,42,'#fff',lit?'OPEN':'CLOSED',MID));
+ if(!lit)for(let k=0;k<2;k++){const q=(t*.7+k*.5+i*.2)%1;h+=T(x-20+q*70,990-q*90,40+q*40,'#fff','z',`opacity=${(1-q)*.9}`)}
+ return h};
+const FL=[2.16,2.92,3.56],SX=i=>540+i*900;
+const camS=t=>io(u(t,2.62,2.98))+io(u(t,3.24,3.58))+io(u(t,3.95,4.32));
+const testit=t=>{const x=0,op=out(u(t,DR,DR+.55)),y=700,shake=t>4.35&&t<DR?Math.sin(t*70)*3:0;
+ let h=R(60,520,960,910,22,'#0f8fab',SK(9))+R(110,555,860,126,24,t<DR?'#232a55':'#fff',SK(8))+g(at(540,618,.62),wm(()=>1,t<DR?'#454d85':INK,t<DR?'#454d85':AC));
+ h+=R(150,y,780,730,0,'#fff6d8');
+ h+=[0,1,2].map(r=>R(150,y+212+r*222,780,20,0,'#c98a4b',SK(5))).join('');
+ PART.forEach((p,i)=>{const r=i/3|0,c=i%3,k=t<DR?0:spr(u(t,DR+.12+i*.045,DR+.65+i*.045));h+=g(at(280+c*260,y+116+r*222+(beat(t)*-8),1.18*Math.max(.001,k)),p())+(k>.3?R(280+c*260-72,y+206+r*222,144,36,10,'#fff',SK(4))+T(280+c*260,y+232+r*222,26,INK,NAMES[i],MID):'')});
+ // shutter
+ const H=715*(1-op);let s='';if(H>4){s=R(150,y,780,H,0,'#8d99b8');for(let k=0;k<13;k++){const yy=y+H-k*56;if(yy>y)s+=W1(`M150 ${yy}H930`,'#66718f',7)}s+=R(480,y+H-42,120,22,11,INK)}
+ h+=g(`translate(0 ${shake})`,s)+`<rect x=150 y=${y} width=780 height=730 fill=none ${SK(9)} />`;
+ if(t<DR){const k=u(t,4.3,DR);h+=R(150,1413,780,14,0,YL,`opacity=${k}`)+`<ellipse cx=540 cy=1440 rx=${480*k} ry=${70*k} fill="url(#lt)"/>`}
+ return h};
+const conf=(t,t0,n=46)=>{const e=t-t0;if(e<0||e>1.9)return'';let h='';for(let i=0;i<n;i++){const a=i*2.399,v=500+(i*97%420);h+=g(at(540+Math.cos(a)*v*e*1.2,820+Math.sin(a)*v*e-300*e+800*e*e,1,i*40+e*400),R(-13,-8,26,16,4,[CY,MG,YL,GN][i%4]),cl((1.9-e)*2))}return h};
+// build scene
+const UX=560,UY=1290,US=1.25,VX=690,VY=830;
+const WR=[[`M${VX-28} ${VY+96}V1010H90V1550H${UX+4*US}V${UY+106*US}`,'#7a4420'],[`M${VX} ${VY+96}V1054H140V1508H${UX-24*US}V${UY+106*US}`,'#ff3b52'],[`M${VX+28} ${VY+96}V1100H${UX-38*US}V${UY-106*US}`,'#ff9d1e']];
+function draw(t){let h=DEF;const bl=t%1.7>1.58?.1:1;
+ if(t<S2){
+  const bz=t%.8<.42?Math.sin(t*95)*7:0,p=spr(u(t+.45,0,.7));
+  h+=full('#2a2f6e');for(let i=0;i<8;i++)h+=R(i*150-10,0,75,1450,0,'#2f3579');
+  h+=R(70,610,330,400,30,'#fff',SK(9))+R(95,635,280,350,14,'#10143a')+g('translate(95 635)',star(t,9,300))+moon(280,745,48)+W1('M235 635V985M95 810H375','#fff',12);
+  h+=C(420,1180,460,CY,'opacity=.13')+C(420,1180,330,CY,'opacity=.16');
+  h+=R(-20,1440,1120,60,10,'#e08a4a',SK(9))+R(20,1500,1040,440,0,'#c26f35',SK(9))+R(330,1570,420,230,24,'#d47f41',SK(8))+C(540,1685,22,YL,SK(7));
+  h+=g(at(400+bz,1440,1.12,bz*.35),phone({look:[.7,-.8],lid:bl,open:.9,arms:.55+.1*Math.sin(t*12)}));
+  for(const s of[-1,1])for(let k=0;k<2;k++)h+=W1(`M${400+s*(235+k*42)} ${1130-50-k*22}q${s*24} ${50+k*22} 0 ${100+k*44}`,YL,12).replace('<path',`<path opacity=${bz?1:.15}`);
+  h+=C(625,1035,16,'#fff')+C(662,985,25,'#fff')+g(at(785,790+Math.sin(t*3)*8,.9+.1*p),[[0,0,190],[-125,45,115],[125,45,115],[-90,-105,120],[95,-100,125]].map(c=>C(c[0],c[1],c[2],'#fff')).join('')+g(at(-6,-4,.72),robot(0,{ink:AC,w:Math.sin(t*9),look:[-.3,.5],lid:bl})));
+  h+=two(t,-1,S2,['great idea','at midnight?'],150,330,'#fff',{'midnight?':YL});
+  h+=mark(0)+g(at(540,1612,.5),wm(()=>1,'#fff',CY),.3);
+  const w=u(t,S2-.2,S2);if(w>0)h+=C(540,1000,inn(w)*1500,NT);
+ }else if(t<BD){
+  const c=camS(t),cx=c*900,mv=(c%1)>.01&&(c%1)<.99,op=u(t,DR,DR+.4),z=t<DR?1:1+.5*inn(u(t,BD-.35,BD)),sh=t>DR?(1-u(t,DR,DR+.35))*Math.sin(t*90)*9:0;
+  let s=full(NT)+star(t,40,900)+moon(985,120,40);
+  s+=g(`translate(${-c*300} 0)`,[...Array(16)].map((_,i)=>R(i*130-40,780-(i*83%260),110,900,0,NT2)).join(''));
+  s+=R(0,1430,1080,500,0,'#3b4182')+R(0,1430,1080,22,0,'#525aa6');for(let i=-1;i<9;i++)s+=R(i*200-(cx%200),1530,100,14,7,'#525aa6');
+  let w='';[['#ff8a5c','#ff5e6e','parts shop'],['#9b7bff','#6a4de0','robot shop'],['#3fbf8f','#1c8f66','gadgets']].forEach((q,i)=>{const X=i*900;if(Math.abs(X-cx)<960)w+=g(`translate(${X-cx+0} 0)`,shop(540,q[0],q[1],q[2],io(u(t,FL[i],FL[i]+.24)),i,t))});
+  if(cx>1750)w+=g(`translate(${2700-cx} 0)`,testit(t));
+  s+=w;
+  if(t>=DR){s+=`<ellipse cx=540 cy=1440 rx=640 ry=130 fill="url(#lt)" opacity=${op} />`+conf(t,DR)}
+  // sad then happy phone
+  const jump=t>DR?Math.abs(Math.sin((t-DR)/P*Math.PI))*70:0;
+  const px_=t<4.3?540-0:mix(540,250,io(u(t,4.3,4.6)));
+  s+=g(at(px_-240*(t<4.3?1:u(t,4.6,4.3)),1530-jump,.68),phone({clock:'00:0'+Math.min(7,1+c*2|0),walk:mv?t*22:null,look:t<DR?(mv?[.9,0]:[.6,-.6]):[.6,-.8],lid:t<DR&&!mv?Math.min(bl,.75):bl,mouth:t<4.35?-.7:0,open:t>4.45?.9:0,arms:t>DR?1:0,wv:t>DR?Math.sin(t*20):0}));
+  h+=g(`translate(540 ${1000}) scale(${z}) translate(${-540+sh} -1000)`,s);
+  h+=two(t,2.05,4.3,['every shop','is closed.'],160,290,'#fff',{'closed.':'#ff7d8c'})+say(t,4.36,DR,'wait...',170,400,YL);
+  h+=two(t,DR,b_(1.6),['TESTIT','is open.'],190,275,'#fff',{'TESTIT':CY,'open.':YL})+two(t,b_(1.6),BD,['64 parts.','no closing time.'],132,300,'#fff',{'64':CY,'parts.':CY});
+  h+=g(at(540,1612,.5),wm(()=>1,'#fff',CY),.3);
+  const f=u(t,DR,DR+.25);if(t>=DR&&f<1)h+=`<g opacity=${.8*(1-f)}>${full('#fff')}</g>`;
+  const w2=u(t,BD-.16,BD);if(w2>0)h+=C(540,1000,inn(w2)*1500,'#fff');
+ }else if(t<END){const B=b_,e=t-BD,on=t>=RUN,wk=n=>io(u(t,B(4.8)+n*.1,B(4.8)+n*.1+.42)),wa=on?out(u(t,RUN,RUN+.25)):0;
+  const ang=on?mix(95,28+Math.cos((t-RUN)/P*Math.PI*2)*-27,wa):95;
+  h+=full('#fff')+dots('#b5e6f0',.6,540,800,(e%(4*P))*900,t*20);
+  if(on)h+=C(400,800,out(u(t,RUN,RUN+.5))*430,YL,'opacity=.55');
+  WR.forEach(([d,c],i)=>h+=wr(d,c,wk(i)));if(on)h+=flow(WR[2][0],-t,200)+flow(WR[1][0],-t,150);
+  const rk=spr(u(e,0,.5)),uk=spr(u(t,B(3.3),B(3.3)+.5)),sk=spr(u(t,B(4),B(4)+.5));
+  h+=g(at(400,760+(on?-Math.abs(Math.sin((t-RUN)/P*Math.PI))*0:0),.92*(.8+.2*rk),on?Math.sin((t-RUN)/P*Math.PI*2)*2.5:0),robot(on?1:0,{ink:on?INK:AC,noarm:t>=B(4),look:on?[Math.sin(t*4)*.5,0]:t>B(4)?[.8,.5]:[.3,1],lid:bl,open:on&&t<RUN+.5,bulb:beat(t)>.4?MG:'#ffb3ee'}));
+  if(uk>0)h+=g(at(UX,UY,US*uk),uno());
+  if(on)h+=W1(`M505 ${VY+10}H640`,INK,40)+W1(`M505 ${VY+10}H640`,'#c3ccd5',24);
+  if(sk>0)h+=g(at(VX,VY,sk),servo(ang,1));
+  if(t>B(4.8))h+=[[VX+88,VY+165,'pin 9']].map(q=>g(at(q[0]+15,q[1]+40),R(-62,-28,124,56,14,'#ff9d1e')+T(0,14,40,INK,q[2],MID),cl((t-B(5.2))*6))).join('');
+  h+=g(at(935,1108,.5),phone({clock:'00:08',look:[-.9,-.4],lid:bl,open:on?.9:0,arms:on?1:.1,wv:on?Math.sin(t*20):0}));
+  h+=say(t,BD-.05,B(4),'pick a board.',165,330)+say(t,B(4),B(4.8),'add a servo.',165,330,INK,{'servo.':'#2f6fe0'})+say(t,B(4.8),RUN,'wire it. run it.',140,330,INK,{'run':GN})+two(t,RUN,END,['your idea','says hi.'],165,265,INK,{'hi.':MG});
+  if(t>B(5.1)&&t<RUN+.5){const k=1-.1*bump(t,RUN,.06),X=mix(1040,840,io(u(t,B(5.1),RUN-.03))),Y=mix(1000,560,io(u(t,B(5.1),RUN-.03)));h+=g(at(850,550,spr(u(t,B(5),B(5)+.35))*k),R(-140,-52,280,104,52,GN)+`<path d="M-82 -24L-42 0L-82 24Z" fill="#fff" stroke="#fff" stroke-width=8 stroke-linejoin=round />`+T(40,19,54,'#fff','run',MID),cl((RUN+.45-t)*6))+g('',cursor(X+20,Y+10,3.6*k),cl((RUN+.45-t)*6))}
+  h+=conf(t,RUN)+mark(.3);
+ }else{const e0=(t-END)*2,k=out(u(e0,.3,1)),e=spr(u(e0,.3,1.3));
+  h+=full('#fff')+C(540,560,out(u(e0,0,1))*1700,'#e9ecff')+dots('#c4cbff',.8,540,560,e0*420,t*30)+g(at(540,440,1.72),wm(i=>spr(u(e0,.02+i*.07,.8+i*.07)),INK,AC));
+  h+=g(`translate(540 ${mix(720,680,k)})`,T(0,0,108,INK,'open all night.',MID)+T(0,112,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1040,Math.max(.001,e)*(1+beat(t)*.025)),R(-440,-150,880,300,60,INK)+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID));
+  h+=g(at(330,1610,.82*Math.max(.001,e)),phone({clock:'00:09',look:[.8,0],lid:t>END+1.7?.1:.55,mouth:.7}))+g(at(730,1435,.78*Math.max(.001,e)),robot(1,{w:Math.sin(t*9),look:[-.7,.2],lid:bl}));
+  if(t>END+1.7)for(let i=0;i<2;i++){const q=(t*.6+i*.5)%1;h+=T(430+q*50,1290-q*70,44+q*36,AC,'z',`opacity=${1-q}`)}
+ }
+ s_.innerHTML=h}
+</script>
