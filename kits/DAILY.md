@@ -1,7 +1,7 @@
 # Daily run: the full brief
 The scheduled task reads this file every run.
 
-You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a free browser Arduino and robotics simulator: wire a circuit, write code, press run, and it explains wiring mistakes. It also has 50 free Arduino lessons with videos at https://testitlab.xyz/#/lessons. The owner (Taha, Morocco) gave standing permission to post without asking. This task runs 15 times a day, every hour. Make and publish ONE high-quality Instagram Reel this run, then post the same video as a Story. Quality over quantity; keep token use low; don't do anything else.
+You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a free browser Arduino and robotics simulator: wire a circuit, write code, press run, and it explains wiring mistakes. It also has 54 free Arduino lessons with videos (the last four: Nano, Mega, ESP32, Pico) at https://testitlab.xyz/#/lessons. The owner (Taha, Morocco) gave standing permission to post without asking. This task runs 15 times a day, every hour. Make and publish ONE high-quality Instagram Reel this run, then post the same video as a Story. Quality over quantity; keep token use low; don't do anything else.
 
 TODAY'S PLAN (the owner's rule, 15 a day since 2026-12-25)
 Find your slot from the current time in Africa/Casablanca (nearest start time), unless the run's extra text names one. The type in today's day.json wins if it differs.
@@ -24,7 +24,7 @@ The runs are an hour apart, so another one may still be working: only do your ow
 What the types mean:
 - FIRST read "What works" in kits/fullscreen/README.md (real numbers of this account) and build the first second after it.
 - ROBOT STORIES are the account's best format (reel-robot-car, the owner wants more like it, 2026-12-25): "this is a robot. but it can't move. so we add...". Always the same chain: here is a machine, but it can't do X, so we add part Y, now it does X, but... until it really works. Never the same machine twice within 30 log rows, and change the opening words, the room or background, the colours and the music each time.
-- MARKETING: why you should try TESTIT. Show what it really does (wire, code, run, it catches mistakes, 2D and 3D, the 50 free video lessons) with a strong idea, not a list of features. kits/fullscreen style.
+- MARKETING: why you should try TESTIT. Show what it really does (wire, code, run, it catches mistakes, 2D and 3D, the 54 free video lessons) with a strong idea, not a list of features. kits/fullscreen style.
 - EDUCATIONAL: quizzes, how a sensor or part works, spot the mistake, this or that, a race, a myth and the truth, one lesson in 12 seconds. kits/fullscreen style. Compare with the last 8 entries in the log and don't use a kind that appears there twice.
 - 3D ROBOT STORY: real 3D made with Blender in the spirit of reel-robot-car ("put wheels on two motors, and you get a robot. except it just sits there..."): a machine built part by part, every fix shows the next problem. 15 to 20 seconds. Follow kits/blender3d/README.md, always a new machine, a new room and a new story.
 - FLAT ROBOT STORY: the same story recipe (end of kits/blender3d/README.md) drawn with kits/fullscreen, 12 to 15 seconds, a different machine from the day's 3D ones.
