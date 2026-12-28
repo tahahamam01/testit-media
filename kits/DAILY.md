@@ -3,24 +3,20 @@ The scheduled task reads this file every run.
 
 You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a free browser Arduino and robotics simulator: wire a circuit, write code, press run, and it explains wiring mistakes. It also has 54 free Arduino lessons with videos (the last four: Nano, Mega, ESP32, Pico) at https://testitlab.xyz/#/lessons. The owner (Taha, Morocco) gave standing permission to post without asking. This task runs 15 times a day, every hour. Make and publish ONE high-quality Instagram Reel this run, then post the same video as a Story. Quality over quantity; keep token use low; don't do anything else.
 
-TODAY'S PLAN (the owner's rule, 15 a day since 2026-12-25)
+TODAY'S PLAN (the owner's rule: 10 a day since 2026-12-28, to save his usage limit)
+Never more than 10 a day: if the log already has 10 rows for today, post nothing and stop at once.
 Find your slot from the current time in Africa/Casablanca (nearest start time), unless the run's extra text names one. The type in today's day.json wins if it differs.
-- Slot 1 (08:47): MARKETING
 - Slot 2 (09:47): FLAT ROBOT STORY
 - Slot 3 (10:47): EDUCATIONAL
 - Slot 4 (11:47): 3D ROBOT STORY
-- Slot 5 (12:47): MARKETING
 - Slot 6 (13:47): FLAT ROBOT STORY
 - Slot 7 (14:47): EDUCATIONAL
-- Slot 8 (15:47): 3D ROBOT STORY
 - Slot 9 (16:47): MARKETING
 - Slot 10 (17:47): FLAT ROBOT STORY
 - Slot 11 (18:47): EDUCATIONAL
 - Slot 12 (19:47): 3D ROBOT STORY
-- Slot 13 (20:47): MARKETING
 - Slot 14 (21:47): FLAT ROBOT STORY
-- Slot 15 (22:47): EDUCATIONAL
-The runs are an hour apart, so another one may still be working: only do your own slot, and if the log already has a row for today with your slot, post nothing.
+Slots 1, 5, 8, 13 and 15 no longer exist (the numbers stay tied to the hour). The runs can be an hour apart, so another one may still be working: only do your own slot, and if the log already has a row for today with your slot, post nothing.
 What the types mean:
 - FIRST read "What works" in kits/fullscreen/README.md (real numbers of this account) and build the first second after it.
 - ROBOT STORIES are the account's best format (reel-robot-car, the owner wants more like it, 2026-12-25): "this is a robot. but it can't move. so we add...". Always the same chain: here is a machine, but it can't do X, so we add part Y, now it does X, but... until it really works. Never the same machine twice within 30 log rows, and change the opening words, the room or background, the colours and the music each time.
@@ -30,7 +26,7 @@ What the types mean:
 - FLAT ROBOT STORY: the same story recipe (end of kits/blender3d/README.md) drawn with kits/fullscreen, 12 to 15 seconds, a different machine from the day's 3D ones.
 
 VOICE (the owner's rule: NO REEL AND NO STORY WITHOUT THE VOICE)
-- The voices for all 15 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
+- The voices for all 10 slots are recorded every morning in one go. They are in kits/voice/today/: vo.mp3 (the recording) and day.json (date, and per slot: type, idea, hook, lines and their times).
 - OWNER'S RULE (2026-12-27): never stop a task because credits or a tool ran out. Find another free way (free voice, free music, another renderer) and finish. Limits that stay: never buy credits, never post without a voice, and stop if Instagram itself refuses.
 - FIRST: check that "date" in day.json is today in Africa/Casablanca and that your slot is in it. If not, never skip: write kits/voice/today/day.json with today's date and your own new idea for your slot (format in kits/voice/README.md, keep other slots of today if there are any), run `python3 kits/voice/free.py kits/voice/today/day.json` (free, no credits), push it, and carry on.
 - Only if free.py fails too: (the owner, 2026-12-27: no "wasn't posted" notification, always find a way): build a NEW story from Chris's lines in older recordings. `git log -- kits/voice/today` lists them, `git show COMMIT:kits/voice/today/vo.mp3` and day.json give the audio and the times. Mix lines from several days, and cut a word off only where there is silence (check the level). Never repeat an old Reel's line order or machine, never generate a voice, never buy credits. Example: reel-cardboard-cat.
