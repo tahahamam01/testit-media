@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:I;font-weight:800;letter-spacing:-.035em}
+</style><svg id=s_ width=1080 height=1920 viewBox="0 0 1080 1920"></svg><script>
+const INK='#15181c',CY='#22e3ff',AC='#0aa7c6',MG='#ff2bd6',AM='#ffb020',RD='#ff3b52';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x)*(1-x),bump=(b,c,w)=>Math.exp(-(((b-c)/w)**2));
+const g=(tr,c,o=1,e='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${e}>${c}</g>`,at=(x,y,s=1,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s})`;
+const G={T:[92,'M0 0H92V21H56.5V100H35.5V21H0Z'],E:[76,'M0 0H76V21H21V39.5H70V60.5H21V79H76V100H0Z'],S:[80,'M10 0H80V21H21V39.5H70L80 49.5V90L70 100H0V79H59V60.5H10L0 50.5V10Z'],I:[21,'M0 0H21V100H0Z']};
+let X=0;const LT=[...'TESTIT'].map((c,i)=>{const r={x:X,w:G[c][0],d:G[c][1],i};X+=G[c][0]+17;return r}),WW=X-17;
+const wm=(f,m,a)=>LT.map(l=>{const k=f(l.i);return g(`translate(${l.x-WW/2+l.w/2} ${(1-k)*110}) scale(${Math.max(.001,k)}) translate(${-l.w/2} -50)`,`<path d="${l.d}" fill="${l.i>3?a:m}"/>`,cl(k*3))}).join('');
+const dots=(col,o,cx,cy,R,dr=0)=>{let r='';for(let x=-54;x<1134;x+=54)for(let y=-54;y<1974;y+=54){const X=x+dr%54,Y=y+dr%54,w=Math.exp(-(((Math.hypot(X-cx,Y-cy)-R)/130)**2));r+=`<circle cx=${X} cy=${Y} r=${3+10*w} opacity=${o*(.3+.7*w)} />`}return `<g fill="${col}">${r}</g>`};
+// lines slam in word by word
+const slam=(b,lines,y,size,a,z,col=INK,hl={})=>{const o=1-u(b,z-.25,z);if(b<a||o<=0)return'';let n=0;return lines.map((ln,li)=>{const ws=ln.split(' ');return `<text x=540 y=${y+li*size*1.02-70*(1-o)} text-anchor=middle font-size=${size} opacity=${o}>`+ws.map((w,i)=>{const k=a<0?1:out(u(b,a+n*.32,a+n*.32+.7));n++;return `<tspan fill="${hl[w]||col}" opacity=${k}>${w}${i<ws.length-1?'&#160;':''}</tspan>`}).join('')+'</text>'}).join('')};
+
+const full=c=>`<rect width=1080 height=1920 fill="${c}"/>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e} />`;
+const T=(x,y,s,f,c,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" ${e}>${c}</text>`,MID='text-anchor=middle';
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e} />`;
+const pa=(d,c,w,e='')=>`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round ${e} />`;
+const sm=x=>x*x*(3-2*x);
+const key=(K,t)=>{let i=0;while(i<K.length-2&&K[i+1][0]<=t)i++;const k=sm(u(t,K[i][0],K[i+1][0]));return K[i].slice(1).map((a,j)=>mix(a,K[i+1][j+1],k))};
+const say=(t,a,z,lines,s,hl,y)=>{if(t<a||t>=z)return'';const k=a<=0?1:out(u(t,a,a+.28));return g(at(540,y+(1-k)*45,.9+.1*k),lines.map((l,i)=>T(0,i*s,s,INK,l.split(' ').map(w=>`<tspan fill="${hl[w]||INK}">${w}</tspan>`).join('&#160;'),MID)).join(''),k)};
+const ln2=(d,c,p=1,w=10)=>p<=0?'':`<path d="${d}" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="${p} 2"/>`;
+const hex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),k)).toString(16).padStart(2,'0')).join('');
+const tag=(x,y,s,c,l,w=156)=>s<=0?'':g(at(x,y,Math.max(.001,s)),R(-w/2,-32,w,64,32,c)+T(0,15,42,'#fff',l,MID));
+const lerpP=(P,k)=>{let L=[],s=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);s+=d}let r=k*s;for(let i=0;i<L.length;i++){if(r<=L[i]){const q=r/L[i];return[mix(P[i][0],P[i+1][0],q),mix(P[i][1],P[i+1][1],q)]}r-=L[i]}return P[P.length-1]};
+const dd=P=>'M'+P.map(p=>p.join(' ')).join('L');
+const BLK='#333a43',C9='#ff9d1e',PL='#8c1f5c';
+// one face for every thing: eyes d apart, r big
+const fc=(x,y,m,t,o={})=>{const {lx=0,ly=0,d=60,r=36,lid='#888',k=1}=o;let h=[-1,1].map(s=>{const X=s*d;if(m=='joy')return pa(`M${X-r*.8} ${r*.3}Q${X} ${-r*1.1} ${X+r*.8} ${r*.3}`,INK,r*.3);if(m=='sleep')return pa(`M${X-r*.7} 0Q${X} ${r*.7} ${X+r*.7} 0`,INK,r*.26);if(m=='strain')return pa(s<0?`M${X-r*.7} ${-r*.6}L${X+r*.6} 0L${X-r*.7} ${r*.6}`:`M${X+r*.7} ${-r*.6}L${X-r*.6} 0L${X+r*.7} ${r*.6}`,INK,r*.3);
+ return C(X,0,m=='wow'?r*1.15:r,'#fff',`stroke="${INK}" stroke-width=5`)+C(X+lx*r*.38,ly*r*.38,m=='wow'?r*.4:r*.52,INK)+C(X+lx*r*.38+r*.18,ly*r*.38-r*.2,r*.16,'#fff')+(m=='sly'||m=='bored'?R(X-r*1.15,-r*1.2,r*2.3,r*(m=='bored'?1.15:.85),4,lid)+pa(`M${X-r} ${m=='bored'?-r*.05:-r*.35}H${X+r}`,INK,6):m=='sad'?pa(`M${X-r} ${s<0?-r*1.1:-r*1.6}L${X+r} ${s<0?-r*1.6:-r*1.1}`,INK,r*.22):'')}).join('');
+ const Y=r*2.1;h+=m=='joy'?`<path d="M${-r*1.1} ${Y-r*.5}H${r*1.1}Q${r} ${Y+r*.8} 0 ${Y+r*.8}T${-r*1.1} ${Y-r*.5}Z" fill="#5a1026"/><ellipse cx=0 cy=${Y+r*.5} rx=${r*.5} ry=${r*.24} fill="#ff7f93"/>`:m=='wow'?`<ellipse cx=0 cy=${Y} rx=${r*.42} ry=${r*.55} fill="#5a1026"/>`:m=='strain'?pa(`M${-r} ${Y}l${r*.5} ${-r*.3}l${r*.5} ${r*.4}l${r*.5} ${-r*.4}l${r*.5} ${r*.3}`,INK,r*.26):m=='sad'?pa(`M${-r*.7} ${Y+r*.2}Q0 ${Y-r*.5} ${r*.7} ${Y+r*.2}`,INK,r*.28):m=='sly'?pa(`M${-r*.8} ${Y-r*.1}Q${r*.2} ${Y+r*.6} ${r} ${Y-r*.3}`,INK,r*.28):pa(`M${-r*.5} ${Y}H${r*.5}`,INK,r*.26);
+ return g(at(x,y,k),h)};
+// Uno on a panel with a + / - rail under it
+const UX=540,UY=1440,US=.8,TY=UY-US*106,BY=UY+US*106,RP=1576,RN=1608,ux=v=>UX+US*v,pin=n=>ux(n>7?-262+(17-n)*28:30+(7-n)*28);
+const uno=(lab='')=>{let c=R(-290,-122,580,260,24,'#08798f')+R(-290,-130,580,260,24,AC)+R(-318,-60,86,76,8,'#c3ccd5')+R(-306,54,96,58,10,INK);
+ c+=R(-278,-122,284,32,6,INK)+R(14,-122,228,32,6,INK)+R(-152,90,228,32,6,INK)+R(84,90,172,32,6,INK);
+ for(let i=0;i<10;i++)c+=C(-262+i*28,-106,6,'#6a747f');for(let i=0;i<8;i++)c+=C(30+i*28,-106,6,'#6a747f')+C(-136+i*28,106,6,'#6a747f');for(let i=0;i<6;i++)c+=C(100+i*28,106,6,'#6a747f');
+ return c+lab+T(-50,20,60,'#fff','UNO',MID)+C(264,20,9,'#7dff8a')};
+const pl=(n,l=n)=>T(n>7?-262+(17-n)*28:30+(7-n)*28,-62,26,'#fff',l,MID),A0L=T(100,78,24,'#fff','A0',MID),PWL=T(-28,78,20,'#fff','5V',MID)+T(18,78,20,'#fff','GND',MID);
+const wr=(k,Q,c,w=8)=>{k=io(cl(k));if(k<=0)return'';const q=dd(Q);return `<path d="${q}" fill=none stroke="#fff" stroke-width=${w+4} stroke-linejoin=round pathLength=1 stroke-dasharray="${k} 2"/>`+ln2(q,c,k,w)+(k>.98?C(...Q[Q.length-1],w*.8,c):'')};
+const panel=(k,lab,own=0,bg='#f4f7fb')=>k<=0?'':g(`translate(0 ${(1-k)*760})`,R(24,1300,1032,350,28,'#0003')+R(24,1290,1032,350,28,bg)+g(at(UX,UY,US),uno(lab+(own?T(18,78,20,'#fff','GND',MID):PWL)))+R(60,RP-18,960,66,10,'#fff','stroke="#cfd8e2" stroke-width=3')+pa(`M76 ${RP-9}H1004`,'#ff8b98',3)+pa(`M76 ${RN+9}H1004`,'#8aa0b8',3)+[...Array(38)].map((_,i)=>C(82+i*25,RP,4,'#aab6c2')+C(82+i*25,RN,4,'#aab6c2')).join('')+(own?'':wr(1,[[ux(-24),BY],[ux(-24),RP]],RD))+wr(1,[[ux(4),BY],[ux(4),RN]],BLK));
+const servo=(x,y,a,L,s=1,flip=0)=>{const q=a/57.3,X=Math.cos(q)*L,Y=Math.sin(q)*L;return g(at(x,y,s),R(-44,-50,88,130,12,'#1c4aa8')+R(-44,-56,88,128,12,'#2f6fe0')+T(0,56,25,'#fff','servo',MID)+(L?pa(`M0 0L${X} ${Y}`,'#8ea1b3',34)+pa(`M0 0L${X} ${Y}`,'#fff',24):'')+C(0,0,22,'#fff','stroke="#8ea1b3" stroke-width=5'))};
+const star=(x,y,r,f)=>`<path transform="translate(${x} ${y}) scale(${r/34})" d="M0 -34L9 -9L34 0L9 9L0 34L-9 9L-34 0L-9 -9Z" fill="${f}"/>`;
+const burst=(t,a,x,y,f,R0=120,n=14,D=.7)=>{const q=u(t,a,a+D);return q<=0||q>=1?'':[...Array(n)].map((_,i)=>{const w=i/n*6.283,r=R0+out(q)*260;return g(at(x+Math.cos(w)*r,y+Math.sin(w)*r,1-q),star(0,0,40,i%2?'#fff':f))}).join('')};
+const cam=(c,z,x=540,y=1000,sx=0,sy=0)=>`<g transform="translate(${x+sx} ${y+sy}) scale(${z}) translate(${-x} ${-y})">${c}</g>`;
+const kick=(t,a,k=.05)=>t<a?0:k*Math.exp(-(t-a)*6);
+const cloud=(x,y,s,o=.9)=>g(at(x,y,s),C(-60,0,50,'#fff')+C(0,-24,66,'#fff')+C(66,0,48,'#fff')+R(-105,0,215,50,25,'#fff'),o);
+function draw(t){const beat=t<DROP?0:Math.exp(-(((t-DROP)%P)/P)*3.2);let h=`<defs><filter id=sh x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=12 stdDeviation=14 flood-color="#0c2338" flood-opacity=.28 /></filter>${typeof DEFS=='string'?DEFS:''}</defs>`;
+ if(t<END){h+=scene(t,beat);CAPS.forEach((c,i)=>h+=say(t,i?c[0]:-1,c[1],c[2],c[3],c[4],c[5]||290));h+=g(at(540,1722,.4),wm(()=>1,MK,MK),.3);
+  if(t>=DROP)h+=full('#fff').replace('/>',` opacity=${.65*(1-u(t,DROP,DROP+.2))} />`)}
+ else{const e0=(t-END)/P*2*(P/.55);h+=full('#fff')+dots(DC,.8,540,520,((t-END)*700)%1600)+g(at(540,520,1.72),wm(i=>spr(u(e0,.3+i*.1,1.35+i*.1)),INK,AC));
+  const k=out(u(e0,.6,1.5)),e=spr(u(e0,.5,1.8));h+=g(`translate(540 ${mix(810,770,k)})`,T(0,0,55,INK,'learn arduino free, in your browser.',MID)+T(0,108,84,AC,'testitlab.xyz',MID),k);
+  h+=g(at(540,1130,Math.max(.001,e)*(1+beat*.02)),R(-440,-150,880,300,60,INK,'filter="url(#sh)"')+`<text y=-24 text-anchor=middle font-size=84 fill="#fff">comment <tspan fill="${CY}">TESTIT</tspan></text>`+T(0,74,52,'#fff',"I'll send you the guide",MID))+g(`translate(0 ${(1-e)*500-beat*12})`,endc(t))}
+ const a=io(u(t,END-.26,END)),b=io(u(t,END+.02,END+.34));if(t>END-.26&&t<END+.34)h+=`<circle cx=540 cy=1000 r=${t<END?1250*a:625+625*b} fill=${t<END?`"${WC}"`:'none'} stroke="${WC}" stroke-width=${t<END?0:1250*(1-b)} />`;
+ s_.innerHTML=h}
+const P=.6286,DROP=8.6,END=10.4,MK='#fff',DC='#ffe0a8',WC='#ff8a1f',SV=2.8,BO=4.7,PI=6.6;
+const CAPS=[[0,1.32,['this is a','scarecrow.'],155,{'scarecrow.':PL},225],[1.32,2.75,['but nobody’s','scared.'],145,{'scared.':PL},225],[2.75,4.65,['so add','a servo.'],155,{'servo.':'#1746b8'},225],[4.65,6.55,['but the crows','got bored!'],140,{'got':PL,'bored!':PL},225],[6.55,DROP,['so add a','motion sensor.'],138,{'motion':'#1746b8','sensor.':'#1746b8'},225],[DROP,END,['BOO!'],270,{'BOO!':PL},385]];
+const crow=(m,t,o={})=>{const {f=1,fly=0,ph=0}=o,w=Math.sin(t*26+ph)*46;return `<g transform="scale(${f} 1)">`+`<path d="M-58 -44L-136 -30L-126 -62L-58 -78Z" fill="#1d2140"/><ellipse cx=0 cy=-62 rx=72 ry=58 fill="#2a2f59"/>`+(fly?`<path d="M-30 -80Q-60 ${-150-w} -110 ${-140-w*1.6}Q-60 -70 20 -60Z" fill="#1d2140"/><path d="M10 -80Q30 ${-160-w} -20 ${-180-w*1.6}Q-10 -90 20 -60Z" fill="#3b417a"/>`:`<path d="M-50 -74Q0 -90 30 -56Q-10 -20 -70 -40Z" fill="#1d2140"/>`+pa('M-10 -8V8M16 -8V8','#ff9d1e',8))+C(52,-112,46,'#2a2f59')+`<path d="M88 -126L150 ${m=='wow'?-122:-106}L88 -98Z" fill="#ffb020"/>`+(m=='wow'?`<path d="M90 -100L140 -84L84 -84Z" fill="#e08a00"/>`:'')+C(62,-122,m=='wow'?23:18,'#fff')+C(68,-122,m=='wow'?8:9,INK)+(m=='bored'?R(38,-146,46,24,2,'#2a2f59'):'')+'</g>'};
+const corn=(x,y,s,t)=>g(at(x,y,s,Math.sin(t*1.8+x)*2.5),pa('M0 0V-420','#3f8f3a',20)+`<path d="M0 -120Q-90 -190 -110 -300Q-20 -240 0 -120M0 -200Q90 -260 104 -370Q14 -310 0 -200" fill="#55ab45"/>`+R(-28,-450,56,150,28,'#ffd23d')+[0,1,2,3].map(i=>pa(`M-22 ${-420+i*30}H22`,'#eaa90e',5)).join(''));
+const X9=435;
+const scene=(t)=>{const k=spr(u(t,SV,SV+.5)),pk=spr(u(t,PI+.35,PI+.8)),boo=t>=DROP,wv=t<SV+.7?0:t<PI?Math.sin((t-SV)*8):boo?Math.sin((t-DROP)*30)*1.2-1.2:0,a=wv*17;
+ let c=R(-200,-200,1500,2400,0,'#7cc8f5')+C(880,640,110,'#fff3b0')+cloud(((t*30)%1500)-200,600,1)+R(-200,1130,1500,1000,0,'#e8b23a')+`<path d="M-200 1130Q200 1060 540 1120T1300 1100V1200H-200Z" fill="#7cb342"/>`;
+ [-20,80,200,890,1000,1100].forEach((x,i)=>c+=corn(x,1310,i%2?1.05:.9,t));
+ const jump=boo?-Math.abs(Math.sin((t-DROP)*9))*60*Math.exp(-(t-DROP)*1.2):0;
+ let s=R(518,900,44,460,8,'#8a5a30')+g(`translate(640 830)`,R(-20,-26,330,52,20,'#7b3fa0')+pa('M306 -20l44 -22M306 0h52M306 20l44 18','#e8c25a',10));
+ s+=g(`translate(440 830) rotate(${a})`,R(-310,-26,330,52,20,'#7b3fa0')+pa('M-306 -20l-44 -22M-306 0h-52M-306 20l-44 18','#e8c25a',10));
+ s+=`<path d="M430 790H650L684 1130H396Z" fill="#8e4ab8"/>`+R(470,1010,76,70,8,'#ffd23d')+pa('M470 1030h-10M546 1050h10M490 1010v-8','#fff',5)+pa('M480 800L500 1130M600 800L580 1130','#3d6fd1',26);
+ s+=pa('M470 760l-30 40M520 770l-6 44M580 770l10 44M620 760l30 40','#e8c25a',12)+R(425,520,230,250,90,'#e9c48b')+pa('M640 600l14 -10M640 640l14 6','#b98d4d',6);
+ const m=t<1.32?'calm':t<SV?'sad':t<BO?'joy':t<PI?'sad':boo?'wow':'sly';s+=fc(540,630,m,t,{d:52,r:32,lx:t<SV?-.7:.4,ly:t<PI?.3:.1,lid:'#e9c48b'})+C(462,690,18,'#ff8f7a','opacity=.7')+C(618,690,18,'#ff8f7a','opacity=.7');
+ s+=`<ellipse cx=540 cy=540 rx=190 ry=34 fill="#a8702c"/><path d="M430 536L470 ${444}Q540 416 606 450L650 536Z" fill="#c4873a"/>`+R(438,512,206,24,8,RD);
+ if(k>0)s+=g(at(420,836,Math.max(.001,k)),R(-40,-44,80,104,12,'#2f6fe0')+T(0,44,24,'#fff','servo',MID)+C(0,0,20,'#fff','stroke="#8ea1b3" stroke-width=5'));
+ if(pk>0){s+=g(at(620,960,pk),R(-46,-46,92,92,12,'#1f8a4c')+C(0,-4,36,'#fff')+C(0,-4,36,'none','stroke="#cfd8e2" stroke-width=5')+pa('M-24 -14H24M-30 0H30M-22 14H22M0 -38V30','#d6dee8',4)+T(0,44,18,'#fff','PIR',MID));[0,1,2].forEach(i=>{const q=(t*1.3+i/3)%1;s+=C(620,956,50+q*150,'none',`stroke="${boo?RD:'#fff'}" stroke-width=7 opacity=${(1-q)*.8}`)})}
+ c+=g(`translate(0 ${jump})`,s);
+ // crows
+ const up=u(t,DROP+.05,DROP+1.3),scare=t>SV+.7&&t<SV+1.5,tip=a/57.3;
+ [[165,0,1,'L'],[290,1,1,'L'],[790,2,-1,'R'],[920,3,-1,'R']].forEach(([x,i,f,side])=>{let y=804;if(side=='L')y=830-26-Math.sin(tip)*(440-x);const hop=scare?Math.abs(Math.sin(t*14+i))*50:0,peck=t<SV?Math.max(0,Math.sin(t*7+i*2))*14:0;
+  if(boo){const q=up*up;c+=g(at(x+(i<2?-1:1)*q*900,y-q*(700+i*120)-20,1.05),crow('wow',t,{f:i<2?-1:1,fly:1,ph:i}))}else c+=g(at(x,y-hop,1.02,peck),crow(scare?'wow':t>BO&&t<DROP?'bored':'calm',t,{f,fly:scare,ph:i}))});
+ if(boo)[...Array(14)].forEach((_,i)=>{const q=u(t,DROP,DROP+1.6);c+=g(at(200+((i*157)%700)+Math.sin(t*4+i)*40,640+((i*89)%260)+q*560,1,t*200+i*50),`<path d="M0 -22Q14 0 0 22Q-14 0 0 -22Z" fill="#1d2140"/>`,1-q)});
+ c+=panel(spr(u(t,SV+.1,SV+.6)),pl(9)+pl(2),0,'#fff8e6');
+ const j=g; const w1=u(t,SV+.55,SV+1.1),w2=u(t,PI+.7,PI+1.3);
+ c+=wr(w1,[[385,896],[385,1304],[250,1304],[250,RN]],BLK)+wr(w1,[[405,896],[405,1314],[270,1314],[270,RP]],RD)+wr(w1,[[X9,896],[X9,1328],[pin(9),1328],[pin(9),TY]],C9);
+ c+=wr(w2,[[600,1008],[600,1328],[pin(2),1328],[pin(2),TY]],'#2f9e5b')+wr(w2,[[620,1008],[620,1314],[815,1314],[815,RP]],RD)+wr(w2,[[640,1008],[640,1304],[835,1304],[835,RN]],BLK);
+ return cam(c,1+.2*(1-io(u(t,SV,SV+.5)))+kick(t,DROP,.09),540,900,boo?Math.sin(t*70)*14*Math.exp(-(t-DROP)*5):0,150*(1-io(u(t,SV,SV+.5))))};
+const endc=t=>[230,540,850].map((x,i)=>g(at(x,1650-Math.abs(Math.sin(t*6+i))*30,1.3),crow('wow',t,{f:i<2?1:-1,ph:i}))).join('');
+</script>
