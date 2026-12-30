@@ -1,418 +1,412 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "slots": {
   "2": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A scarecrow with a face in a corn field, crows sit on its arms and eat: a servo (pin 9) waves its arm, but it waves all day and the crows just get used to it, then a PIR motion sensor (pin 2) makes it jump only when they move, and they fly off.",
-   "hook": "this is a scarecrow. but nobody is scared.",
+   "idea": "A mint fridge with a face in a night kitchen: the door stays open and the food starts to sweat, a buzzer (pin 8) beeps, but it beeps all night, then a door switch (pin 2, INPUT_PULLUP) lets it beep only while the door is open.",
+   "hook": "this is a fridge. but it's open.",
    "lines": [
-    "This is a scarecrow.",
-    "But nobody's scared.",
-    "So add a servo.",
-    "But the crows got bored!",
-    "So add a motion sensor.",
-    "Boo!"
+    "This is a fridge.",
+    "But the door's open.",
+    "So add a buzzer.",
+    "But it never shuts up!",
+    "So add a door switch."
    ],
    "cut": [
     [
      0,
-     1.1,
-     "This is a scarecrow."
+     1.03,
+     "This is a fridge."
     ],
     [
-     2.41,
-     3.61,
-     "But nobody's scared."
+     1.83,
+     2.96,
+     "But the door's open."
     ],
     [
-     4.39,
-     5.6,
-     "So add a servo."
+     3.86,
+     4.93,
+     "So add a buzzer."
     ],
     [
-     6.09,
-     7.61,
-     "But the crows got bored!"
+     5.69,
+     7.3,
+     "But it never shuts up!"
     ],
     [
-     8.31,
-     9.78,
-     "So add a motion sensor."
+     8.04,
+     9.59,
+     "So add a door switch."
     ],
     [
-     10.24,
-     11.04,
-     "Boo!"
-    ],
-    [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "3": {
    "type": "EDUCATIONAL",
-   "idea": "A push button shown huge from below: four legs, but inside they are only two sides (each pair is always joined). Press, and the metal plate connects the two sides. Turned the wrong way in a breadboard it is always on.",
-   "hook": "4 legs. but why?",
+   "idea": "An LED shown huge from above: its round rim is flat on one side. The flat side marks the minus leg, so you can still tell them apart when both legs are cut to the same length.",
+   "hook": "your LED has a flat side.",
    "lines": [
-    "Why four legs?",
-    "They're really just two sides.",
-    "Press, and the sides connect."
+    "Your L E D has a flat side.",
+    "That side is minus.",
+    "Even when the legs are cut."
    ],
    "cut": [
     [
-     11.55,
-     12.63,
-     "Why four legs?"
+     10.31,
+     12.19,
+     "Your L E D has a flat side."
     ],
     [
-     13.16,
-     14.68,
-     "They're really just two sides."
+     12.52,
+     13.78,
+     "That side is minus."
     ],
     [
-     15.02,
-     16.76,
-     "Press, and the sides connect."
+     14.17,
+     15.42,
+     "Even when the legs are cut."
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "4": {
    "type": "3D ROBOT STORY",
-   "idea": "A yellow toy digger with eyes in a sandbox: the arm can't dig, a servo (pin 9) moves the bucket, but it drops the sand back into the same hole because it can't turn, a second servo (pin 10) turns the cab and it fills a toy truck. Servos on their own 5V supply, common GND.",
-   "hook": "this is a digger. but it can't dig.",
+   "idea": "A small toy elevator in a cutaway doll house: the cabin can't move, a motor with a driver and a winch pulls it up, but it bumps into the roof, then a limit switch at the top (pin 2, INPUT_PULLUP) stops it.",
+   "hook": "this is an elevator. but it's stuck.",
    "lines": [
-    "This is a digger.",
-    "But it can't dig.",
-    "So add a servo.",
-    "But it can't turn.",
-    "So add one more.",
-    "Dig in!"
+    "This is an elevator.",
+    "But it can't go up.",
+    "So add a motor.",
+    "But it can't stop!",
+    "So add a switch.",
+    "Top floor!"
    ],
    "cut": [
     [
-     17.25,
-     18.28,
-     "This is a digger."
+     16.2,
+     17.36,
+     "This is an elevator."
     ],
     [
-     18.71,
-     19.9,
-     "But it can't dig."
+     17.85,
+     18.88,
+     "But it can't go up."
     ],
     [
-     20.26,
-     21.42,
-     "So add a servo."
+     19.65,
+     20.79,
+     "So add a motor."
     ],
     [
-     21.94,
-     22.94,
-     "But it can't turn."
+     21.2,
+     22.44,
+     "But it can't stop!"
     ],
     [
-     23.29,
-     24.49,
-     "So add one more."
+     23.21,
+     24.4,
+     "So add a switch."
     ],
     [
-     24.9,
-     25.68,
-     "Dig in!"
+     24.92,
+     25.83,
+     "Top floor!"
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "6": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A green toy crocodile with a big open mouth in a bathroom: it can't bite, a servo (pin 9) snaps the jaw, but it bites the owner's finger too, then a push button (pin 2, INPUT_PULLUP) lets it bite only when pressed: it bites a biscuit.",
-   "hook": "this is a crocodile. but it can't bite.",
+   "idea": "A fan with a face on a desk in a heat wave: it can't spin, a motor with a driver (own supply, common GND) blows, but soon the owner has icicles on the nose, then a DHT22 temperature sensor (pin 2) runs it only when it's hot.",
+   "hook": "this is a fan. but it can't spin.",
    "lines": [
-    "This is a crocodile.",
-    "But it can't bite.",
-    "So add a servo.",
-    "But it bites me too!",
-    "So add a button.",
-    "Good boy!"
+    "This is a fan.",
+    "But it can't spin.",
+    "So add a motor.",
+    "But now I'm freezing!",
+    "So add a temperature sensor."
    ],
    "cut": [
     [
-     26.27,
-     27.45,
-     "This is a crocodile."
+     26.62,
+     27.62,
+     "This is a fan."
     ],
     [
-     27.88,
-     29.0,
-     "But it can't bite."
+     28.13,
+     29.29,
+     "But it can't spin."
     ],
     [
-     29.49,
-     30.7,
-     "So add a servo."
+     30.09,
+     31.16,
+     "So add a motor."
     ],
     [
-     31.17,
-     32.49,
-     "But it bites me too!"
+     31.86,
+     33.19,
+     "But now I'm freezing!"
     ],
     [
-     33.0,
-     34.05,
-     "So add a button."
+     34.02,
+     35.74,
+     "So add a temperature sensor."
     ],
     [
-     34.6,
-     35.61,
-     "Good boy!"
-    ],
-    [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "7": {
    "type": "EDUCATIONAL",
-   "idea": "An electrolytic capacitor shown huge with its pale stripe: the stripe with minus signs marks the minus leg, the longer leg is plus. Put in backwards it swells and can burst (cartoon poof).",
-   "hook": "see this stripe?",
+   "idea": "The long gap in the middle of a breadboard, shown huge: it cuts every row into two halves that are not connected. A chip sits across the gap, so each of its legs gets its own row; without the gap the legs facing each other would be joined.",
+   "hook": "see this gap?",
    "lines": [
-    "See this stripe?",
-    "It marks the minus leg.",
-    "Put it in backwards, and it can burst."
+    "See this gap?",
+    "It cuts every row in two.",
+    "So a chip can sit across it."
    ],
    "cut": [
     [
-     36.25,
-     37.19,
-     "See this stripe?"
+     36.23,
+     37.12,
+     "See this gap?"
     ],
     [
-     37.59,
-     39.05,
-     "It marks the minus leg."
+     37.38,
+     39.19,
+     "It cuts every row in two."
     ],
     [
-     39.45,
-     41.72,
-     "Put it in backwards, and it can burst."
+     39.8,
+     41.49,
+     "So a chip can sit across it."
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "9": {
    "type": "MARKETING",
-   "idea": "A calendar with one tiny LED on every page: one lesson with a one minute video each day, the circuits grow from a blinking LED to a robot arm, a radar and a gate. 54 lessons on TESTIT.",
-   "hook": "one minute a day.",
+   "idea": "Winter holidays on a sofa, a clock ticks slowly and a cat yawns. One browser tab opens: TESTIT, a servo, an Uno and a sensor drop in and a little robot arm waves. No year numbers.",
+   "hook": "bored on holiday?",
    "lines": [
-    "One short video a day.",
-    "Fifty four lessons.",
-    "And you build robots."
+    "Bored on holiday?",
+    "Open one tab.",
+    "Build a robot tonight."
    ],
    "cut": [
     [
-     42.45,
-     43.89,
-     "One short video a day."
+     42.26,
+     43.26,
+     "Bored on holiday?"
     ],
     [
-     44.19,
-     45.59,
-     "Fifty four lessons."
+     43.43,
+     44.57,
+     "Open one tab."
     ],
     [
-     45.82,
-     47.18,
-     "And you build robots."
+     45.02,
+     46.19,
+     "Build a robot tonight."
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "10": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A window with a face in a living room, rain comes in and a cat gets wet: a servo (pin 9) closes it, but nobody is home to press anything, then a rain sensor (A0) closes it with the first drops.",
-   "hook": "this is a window. but it can't close.",
+   "idea": "A grey party hat with a sad face before a party: a NeoPixel ring (pin 6) makes it glow in colours, but it's so bright that everybody wears sunglasses, then a knob (A0) dims it with setBrightness() and the party starts.",
+   "hook": "this is a party hat. but it's boring.",
    "lines": [
-    "This is a window.",
-    "But it can't close.",
-    "So add a servo.",
-    "But nobody's home!",
-    "So add a rain sensor."
+    "This is a party hat.",
+    "But it's boring.",
+    "So add a light ring.",
+    "But it's too bright!",
+    "So add a knob.",
+    "Party time!"
    ],
    "cut": [
     [
-     47.88,
-     48.85,
-     "This is a window."
+     47.02,
+     48.29,
+     "This is a party hat."
     ],
     [
-     49.35,
-     50.47,
-     "But it can't close."
+     48.89,
+     49.86,
+     "But it's boring."
     ],
     [
-     50.93,
-     51.98,
-     "So add a servo."
+     50.53,
+     51.76,
+     "So add a light ring."
     ],
     [
-     52.45,
-     53.59,
-     "But nobody's home!"
+     52.21,
+     53.49,
+     "But it's too bright!"
     ],
     [
-     54.03,
-     55.19,
-     "So add a rain sensor."
+     54.22,
+     55.3,
+     "So add a knob."
     ],
     [
-     78.45,
-     80.67,
+     56.03,
+     56.85,
+     "Party time!"
+    ],
+    [
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "11": {
    "type": "EDUCATIONAL",
-   "idea": "An OLED screen, a clock module (DS3231) and a pressure sensor (BMP280) all share SDA and SCL. The Uno calls an address like a house number (0x3C) and only the screen answers.",
-   "hook": "3 parts. 2 data wires.",
+   "idea": "A 4-digit 7-segment display shows 12:34. Slow motion: only one digit is lit at a time, one after the other, very fast, and the eye blends them into one number.",
+   "hook": "this display lies to you.",
    "lines": [
-    "Screen, clock, sensor.",
-    "All on two data wires.",
-    "Each one has an address."
+    "This display lies to you.",
+    "Only one digit is ever on.",
+    "It's just too fast to see."
    ],
    "cut": [
     [
-     55.44,
-     57.23,
-     "Screen, clock, sensor."
+     57.47,
+     58.98,
+     "This display lies to you."
     ],
     [
-     57.6,
-     59.1,
-     "All on two data wires."
+     59.27,
+     61.15,
+     "Only one digit is ever on."
     ],
     [
-     59.49,
-     60.78,
-     "Each one has an address."
+     61.57,
+     63.29,
+     "It's just too fast to see."
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "12": {
    "type": "3D ROBOT STORY",
-   "idea": "A toy car wash with eyes and big soft brushes: a muddy car waits, there is no water, a pump (through a relay or driver, own supply) sprays, but it sprays when no car is there and soaks a duck, then an HC-SR04 (trig 7, echo 6) starts it only for a car.",
-   "hook": "this is a car wash. but it's dry.",
+   "idea": "A toy garage with a face in a pastel street and a small car in front: the door is too heavy, a motor with a driver and Uno lifts it, but the driver has to get out in the rain to press the button, then an IR receiver (pin 11) and a remote open it from the car.",
+   "hook": "this is a garage. but it can't open.",
    "lines": [
-    "This is a car wash.",
-    "But it's dry.",
-    "So add a pump.",
-    "But there's no car!",
-    "So add a sensor."
+    "This is a garage.",
+    "But it can't open.",
+    "So add a motor.",
+    "But I'm in the car!",
+    "So add a remote."
    ],
    "cut": [
     [
-     61.48,
-     62.65,
-     "This is a car wash."
+     64.08,
+     65.22,
+     "This is a garage."
     ],
     [
-     63.04,
-     63.99,
-     "But it's dry."
+     65.77,
+     66.72,
+     "But it can't open."
     ],
     [
-     64.48,
-     65.4,
-     "So add a pump."
+     67.47,
+     68.64,
+     "So add a motor."
     ],
     [
-     65.93,
-     67.1,
-     "But there's no car!"
+     69.21,
+     70.32,
+     "But I'm in the car!"
     ],
     [
-     67.62,
-     68.67,
-     "So add a sensor."
+     71.07,
+     72.44,
+     "So add a remote."
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "14": {
    "type": "FLAT ROBOT STORY",
-   "idea": "An alarm clock with a face on a night table: nobody wakes up, a buzzer (pin 8) rings, but a hand presses snooze again and again, then two wheels with motors and a driver let it run away and the sleeper has to chase it.",
-   "hook": "this is an alarm clock. but nobody wakes up.",
+   "idea": "A pink piggy bank with a face: coins fall in but it can't count, an IR break-beam sensor (pin 2) at the slot counts every coin, but nobody can see the number, then an OLED screen (A4, A5) on its belly shows it.",
+   "hook": "this is a piggy bank. but it can't count.",
    "lines": [
-    "This is an alarm clock.",
-    "But nobody wakes up.",
-    "So add a buzzer.",
-    "But I hit snooze!",
-    "So add wheels.",
-    "Come back!"
+    "This is a piggy bank.",
+    "But it can't count.",
+    "So add a sensor.",
+    "But it won't tell me!",
+    "So add a screen.",
+    "I'm rich!"
    ],
    "cut": [
     [
-     69.45,
-     70.78,
-     "This is an alarm clock."
+     73.15,
+     74.33,
+     "This is a piggy bank."
     ],
     [
-     71.07,
-     72.14,
-     "But nobody wakes up."
+     74.76,
+     75.96,
+     "But it can't count."
     ],
     [
-     72.54,
-     73.64,
-     "So add a buzzer."
+     76.66,
+     77.95,
+     "So add a sensor."
     ],
     [
-     74.23,
-     75.54,
-     "But I hit snooze!"
+     78.7,
+     79.71,
+     "But it won't tell me!"
     ],
     [
-     76.06,
-     77.17,
-     "So add wheels."
+     80.42,
+     81.46,
+     "So add a screen."
     ],
     [
-     77.47,
-     78.21,
-     "Come back!"
+     81.79,
+     82.63,
+     "I'm rich!"
     ],
     [
-     78.45,
-     80.67,
+     82.76,
+     84.98,
      "comment test it, I'll send you the guide."
     ]
    ]
