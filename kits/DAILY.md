@@ -6,22 +6,22 @@ You run the Instagram account th.testitlab for TESTIT (https://testitlab.xyz), a
 TODAY'S PLAN (the owner's rule: 10 a day since 2026-12-28, to save his usage limit)
 Never more than 10 a day: if the log already has 10 rows for today, post nothing and stop at once.
 Find your slot from the current time in Africa/Casablanca (nearest start time), unless the run's extra text names one. The type in today's day.json wins if it differs.
-- Slot 2 (09:47): FLAT ROBOT STORY
+- Slot 2 (09:47): EDUCATIONAL
 - Slot 3 (10:47): EDUCATIONAL
-- Slot 4 (11:47): 3D ROBOT STORY
-- Slot 6 (13:47): FLAT ROBOT STORY
+- Slot 4 (11:47): FLAT ROBOT STORY
+- Slot 6 (13:47): EDUCATIONAL
 - Slot 7 (14:47): EDUCATIONAL
 - Slot 9 (16:47): MARKETING
 - Slot 10 (17:47): FLAT ROBOT STORY
 - Slot 11 (18:47): EDUCATIONAL
-- Slot 12 (19:47): 3D ROBOT STORY
-- Slot 14 (21:47): FLAT ROBOT STORY
+- Slot 12 (19:47): EDUCATIONAL
+- Slot 14 (21:47): MARKETING
 Slots 1, 5, 8, 13 and 15 no longer exist (the numbers stay tied to the hour). The runs can be an hour apart, so another one may still be working: only do your own slot, and if the log already has a row for today with your slot, post nothing.
 What the types mean:
 - FIRST read "What works" in kits/fullscreen/README.md (real numbers of this account) and build the first second after it.
-- ROBOT STORIES are the account's best format (reel-robot-car, the owner wants more like it, 2026-12-25): "this is a robot. but it can't move. so we add...". Always the same chain: here is a machine, but it can't do X, so we add part Y, now it does X, but... until it really works. Never the same machine twice within 30 log rows, and change the opening words, the room or background, the colours and the music each time.
+- ROBOT STORIES (2 a day since 2026-12-31: 23 of them since 12-27, none above 232 views. No 3D ones for now, they cost the most): "this is a robot. but it can't move. so we add...". Always the same chain: here is a machine, but it can't do X, so we add part Y, now it does X, but... until it really works. Never the same machine twice within 30 log rows, and change the opening words, the room or background, the colours and the music each time.
 - MARKETING: why you should try TESTIT. Show what it really does (wire, code, run, it catches mistakes, 2D and 3D, the 54 free video lessons) with a strong idea, not a list of features. kits/fullscreen style.
-- EDUCATIONAL: quizzes, how a sensor or part works, spot the mistake, this or that, a race, a myth and the truth, one lesson in 12 seconds. kits/fullscreen style. Compare with the last 8 entries in the log and don't use a kind that appears there twice.
+- EDUCATIONAL: quizzes, how a sensor or part works, spot the mistake, this or that, a race, a myth and the truth, one lesson in 12 seconds. kits/fullscreen style. BEST KIND since 2026-12-31: "one small thing everybody has seen but can't explain", shown huge, answered at the end (LED flat side 2051 views, breadboard gap 1172, why 1023 1195, capacitor stripe 841). At least 4 of the 6 a day are this kind, always a new thing; the others may be a quiz or a common mistake.
 - 3D ROBOT STORY: real 3D made with Blender in the spirit of reel-robot-car ("put wheels on two motors, and you get a robot. except it just sits there..."): a machine built part by part, every fix shows the next problem. 15 to 20 seconds. Follow kits/blender3d/README.md, always a new machine, a new room and a new story.
 - FLAT ROBOT STORY: the same story recipe (end of kits/blender3d/README.md) drawn with kits/fullscreen, 12 to 15 seconds, a different machine from the day's 3D ones.
 

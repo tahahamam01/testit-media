@@ -7,6 +7,11 @@ Work in a copy outside the repo; don't commit frames or music.
 3. `mkdir fr; for w in 0 1 2 3; do NODE_PATH=$(npm root -g) node ren.cjs $w 4 <frames> & done; wait`
 4. ffmpeg: frames at 30fps + music, loudnorm I=-15, fade out. Check a contact sheet for overlapping text.
 
+## What works now (2026-12-31, 43 Reels since 12-27; newer than the section below, so it wins)
+- Educational: 4 of 12 above 800 views. The winners explain one small thing everybody has seen: LED flat side 2051, why 1023 1195, breadboard gap 1172, capacitor stripe 841. One idea, shown huge from the first frame.
+- Marketing: 3 of 8 above 1100: a choice or a picture people know (how many of these parts do you own 1258, which board would you pick 1243, LED graveyard 1138).
+- Robot stories: 0 of 23 above 232.
+
 ## What works (numbers of 2026-12-26, 11:20 UTC)
 Small samples, and the Reels of 12-25 were only 12 to 27 hours old. Trust the direction, not the exact numbers. Views per Reel:
 - before 12-22 (screen recordings, UGC style, Ohm): 17 Reels, median 117, best 137.
