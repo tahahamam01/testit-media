@@ -1,412 +1,358 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "slots": {
   "2": {
-   "type": "FLAT ROBOT STORY",
-   "idea": "A mint fridge with a face in a night kitchen: the door stays open and the food starts to sweat, a buzzer (pin 8) beeps, but it beeps all night, then a door switch (pin 2, INPUT_PULLUP) lets it beep only while the door is open.",
-   "hook": "this is a fridge. but it's open.",
+   "type": "EDUCATIONAL",
+   "idea": "The little wave (~) printed next to pins 3, 5, 6, 9, 10, 11 of an Uno, shown huge: only those pins can do analogWrite() (PWM). Same LED on ~9 fades softly, on pin 8 it can only be on or off.",
+   "hook": "what is this little wave?",
    "lines": [
-    "This is a fridge.",
-    "But the door's open.",
-    "So add a buzzer.",
-    "But it never shuts up!",
-    "So add a door switch."
+    "See this little wave?",
+    "Only these pins can dim a light.",
+    "The others just go on and off."
    ],
    "cut": [
     [
      0,
-     1.03,
-     "This is a fridge."
+     1.06,
+     "See this little wave?"
     ],
     [
-     1.83,
-     2.96,
-     "But the door's open."
+     2.02,
+     4.27,
+     "Only these pins can dim a light."
     ],
     [
-     3.86,
-     4.93,
-     "So add a buzzer."
+     5.06,
+     6.63,
+     "The others just go on and off."
     ],
     [
-     5.69,
-     7.3,
-     "But it never shuts up!"
-    ],
-    [
-     8.04,
-     9.59,
-     "So add a door switch."
-    ],
-    [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "3": {
    "type": "EDUCATIONAL",
-   "idea": "An LED shown huge from above: its round rim is flat on one side. The flat side marks the minus leg, so you can still tell them apart when both legs are cut to the same length.",
-   "hook": "your LED has a flat side.",
+   "idea": "A DIP chip shown huge with the half-moon notch at one end: with the notch on the left, pin 1 is at the bottom left, and the pins count around. Put in the wrong way round, power hits the wrong legs and it can burn.",
+   "hook": "why is there a bite in this chip?",
    "lines": [
-    "Your L E D has a flat side.",
-    "That side is minus.",
-    "Even when the legs are cut."
+    "Why this notch?",
+    "It shows where pin one is.",
+    "Turn it around, and it can burn."
    ],
    "cut": [
     [
-     10.31,
-     12.19,
-     "Your L E D has a flat side."
+     7.46,
+     8.45,
+     "Why this notch?"
     ],
     [
-     12.52,
-     13.78,
-     "That side is minus."
+     8.82,
+     10.62,
+     "It shows where pin one is."
     ],
     [
-     14.17,
-     15.42,
-     "Even when the legs are cut."
+     11.09,
+     13.05,
+     "Turn it around, and it can burn."
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "4": {
-   "type": "3D ROBOT STORY",
-   "idea": "A small toy elevator in a cutaway doll house: the cabin can't move, a motor with a driver and a winch pulls it up, but it bumps into the roof, then a limit switch at the top (pin 2, INPUT_PULLUP) stops it.",
-   "hook": "this is an elevator. but it's stuck.",
+   "type": "FLAT ROBOT STORY",
+   "idea": "A snowman with a face on a sunny lawn: he is melting, a temperature sensor (DHT22, pin 2) feels it, but he can't call for help, so a buzzer (pin 8) screams, the owner runs out with an umbrella and finds a puddle with a carrot.",
+   "hook": "this is a snowman. but he's melting.",
    "lines": [
-    "This is an elevator.",
-    "But it can't go up.",
-    "So add a motor.",
-    "But it can't stop!",
-    "So add a switch.",
-    "Top floor!"
+    "This is a snowman.",
+    "But he's melting.",
+    "So add a temperature sensor.",
+    "But he can't call for help!",
+    "So add a buzzer.",
+    "Too late!"
    ],
    "cut": [
     [
-     16.2,
-     17.36,
-     "This is an elevator."
+     14.14,
+     15.28,
+     "This is a snowman."
     ],
     [
-     17.85,
-     18.88,
-     "But it can't go up."
+     15.72,
+     16.6,
+     "But he's melting."
     ],
     [
-     19.65,
-     20.79,
-     "So add a motor."
+     16.97,
+     18.52,
+     "So add a temperature sensor."
     ],
     [
-     21.2,
-     22.44,
-     "But it can't stop!"
+     18.7,
+     20.1,
+     "But he can't call for help!"
     ],
     [
-     23.21,
-     24.4,
-     "So add a switch."
+     20.31,
+     21.32,
+     "So add a buzzer."
     ],
     [
-     24.92,
-     25.83,
-     "Top floor!"
+     21.59,
+     22.42,
+     "Too late!"
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "6": {
-   "type": "FLAT ROBOT STORY",
-   "idea": "A fan with a face on a desk in a heat wave: it can't spin, a motor with a driver (own supply, common GND) blows, but soon the owner has icicles on the nose, then a DHT22 temperature sensor (pin 2) runs it only when it's hot.",
-   "hook": "this is a fan. but it can't spin.",
+   "type": "EDUCATIONAL",
+   "idea": "The tiny light marked L on an Uno, shown huge: it is wired to pin 13. digitalWrite(13, HIGH) makes it blink with nothing plugged in, so a first program needs no parts.",
+   "hook": "your board has a hidden light.",
    "lines": [
-    "This is a fan.",
-    "But it can't spin.",
-    "So add a motor.",
-    "But now I'm freezing!",
-    "So add a temperature sensor."
+    "See the tiny letter L?",
+    "That light is on pin thirteen.",
+    "So it can blink with no parts."
    ],
    "cut": [
     [
-     26.62,
-     27.62,
-     "This is a fan."
+     22.92,
+     24.22,
+     "See the tiny letter L?"
     ],
     [
-     28.13,
-     29.29,
-     "But it can't spin."
+     24.6,
+     26.31,
+     "That light is on pin thirteen."
     ],
     [
-     30.09,
-     31.16,
-     "So add a motor."
+     26.6,
+     28.35,
+     "So it can blink with no parts."
     ],
     [
-     31.86,
-     33.19,
-     "But now I'm freezing!"
-    ],
-    [
-     34.02,
-     35.74,
-     "So add a temperature sensor."
-    ],
-    [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "7": {
    "type": "EDUCATIONAL",
-   "idea": "The long gap in the middle of a breadboard, shown huge: it cuts every row into two halves that are not connected. A chip sits across the gap, so each of its legs gets its own row; without the gap the legs facing each other would be joined.",
-   "hook": "see this gap?",
+   "idea": "The three wires of a small hobby servo (SG90) shown huge: brown is ground, red is 5V power, orange is the signal that tells it the angle.",
+   "hook": "why 3 wires?",
    "lines": [
-    "See this gap?",
-    "It cuts every row in two.",
-    "So a chip can sit across it."
+    "Why does a servo have three wires?",
+    "Brown is ground, red is power.",
+    "Orange tells it where to go."
    ],
    "cut": [
     [
-     36.23,
-     37.12,
-     "See this gap?"
+     28.95,
+     31.11,
+     "Why does a servo have three wires?"
     ],
     [
-     37.38,
-     39.19,
-     "It cuts every row in two."
+     31.77,
+     33.71,
+     "Brown is ground, red is power."
     ],
     [
-     39.8,
-     41.49,
-     "So a chip can sit across it."
+     34.05,
+     35.5,
+     "Orange tells it where to go."
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "9": {
    "type": "MARKETING",
-   "idea": "Winter holidays on a sofa, a clock ticks slowly and a cat yawns. One browser tab opens: TESTIT, a servo, an Uno and a sensor drop in and a little robot arm waves. No year numbers.",
-   "hook": "bored on holiday?",
+   "idea": "Three doors or cards to choose from, each opens to the real TESTIT lesson circuit working: robot arm, radar, smart gate. The viewer picks one; all are free lessons on testitlab.xyz.",
+   "hook": "pick one: arm, radar or gate.",
    "lines": [
-    "Bored on holiday?",
-    "Open one tab.",
-    "Build a robot tonight."
+    "Robot arm, radar, or smart gate?",
+    "Pick one.",
+    "They're all free on Test It."
    ],
    "cut": [
     [
-     42.26,
-     43.26,
-     "Bored on holiday?"
+     36.1,
+     38.51,
+     "Robot arm, radar, or smart gate?"
     ],
     [
-     43.43,
-     44.57,
-     "Open one tab."
+     39.32,
+     39.91,
+     "Pick one."
     ],
     [
-     45.02,
-     46.19,
-     "Build a robot tonight."
+     40.33,
+     41.64,
+     "They're all free on Test It."
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "10": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A grey party hat with a sad face before a party: a NeoPixel ring (pin 6) makes it glow in colours, but it's so bright that everybody wears sunglasses, then a knob (A0) dims it with setBrightness() and the party starts.",
-   "hook": "this is a party hat. but it's boring.",
+   "idea": "A party clock with a face on New Year's Eve: it can't count, a 4-digit display counts down from 10, but everybody is dancing and nobody looks, so a buzzer (pin 8) beeps each second, 3, 2, 1, confetti. No year numbers.",
+   "hook": "this is a party clock. but it can't count.",
    "lines": [
-    "This is a party hat.",
-    "But it's boring.",
-    "So add a light ring.",
-    "But it's too bright!",
-    "So add a knob.",
-    "Party time!"
+    "This is a party clock.",
+    "But it can't count.",
+    "So add a display.",
+    "But nobody's looking!",
+    "So add a buzzer.",
+    "Happy new year!"
    ],
    "cut": [
     [
-     47.02,
-     48.29,
-     "This is a party hat."
+     42.55,
+     43.87,
+     "This is a party clock."
     ],
     [
-     48.89,
-     49.86,
-     "But it's boring."
+     43.89,
+     45.19,
+     "But it can't count."
     ],
     [
-     50.53,
-     51.76,
-     "So add a light ring."
+     45.52,
+     46.82,
+     "So add a display."
     ],
     [
-     52.21,
-     53.49,
-     "But it's too bright!"
+     47.17,
+     48.34,
+     "But nobody's looking!"
     ],
     [
-     54.22,
-     55.3,
-     "So add a knob."
+     48.7,
+     49.65,
+     "So add a buzzer."
     ],
     [
-     56.03,
-     56.85,
-     "Party time!"
+     49.93,
+     50.85,
+     "Happy new year!"
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "11": {
    "type": "EDUCATIONAL",
-   "idea": "A 4-digit 7-segment display shows 12:34. Slow motion: only one digit is lit at a time, one after the other, very fast, and the eye blends them into one number.",
-   "hook": "this display lies to you.",
+   "idea": "A finger over the reset button of an Uno, everyone is scared their code gets deleted. Myth and truth: the program stays in the flash memory, reset only starts it again from setup().",
+   "hook": "this button does NOT delete your code.",
    "lines": [
-    "This display lies to you.",
-    "Only one digit is ever on.",
-    "It's just too fast to see."
+    "Scared of this button?",
+    "It doesn't delete your code.",
+    "It just starts it again."
    ],
    "cut": [
     [
-     57.47,
-     58.98,
-     "This display lies to you."
+     51.33,
+     52.46,
+     "Scared of this button?"
     ],
     [
-     59.27,
-     61.15,
-     "Only one digit is ever on."
+     52.7,
+     54.11,
+     "It doesn't delete your code."
     ],
     [
-     61.57,
-     63.29,
-     "It's just too fast to see."
+     54.48,
+     55.92,
+     "It just starts it again."
     ],
     [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "12": {
-   "type": "3D ROBOT STORY",
-   "idea": "A toy garage with a face in a pastel street and a small car in front: the door is too heavy, a motor with a driver and Uno lifts it, but the driver has to get out in the rain to press the button, then an IR receiver (pin 11) and a remote open it from the car.",
-   "hook": "this is a garage. but it can't open.",
+   "type": "EDUCATIONAL",
+   "idea": "Pins 0 and 1 of an Uno, shown huge with RX and TX printed beside them: the USB connection to the computer uses the same two pins, so a part plugged in there can make an upload fail. Use pin 2 and up.",
+   "hook": "don't use these 2 pins.",
    "lines": [
-    "This is a garage.",
-    "But it can't open.",
-    "So add a motor.",
-    "But I'm in the car!",
-    "So add a remote."
+    "Don't use pins zero and one.",
+    "Your U S B cable needs them.",
+    "Or your upload can fail."
    ],
    "cut": [
     [
-     64.08,
-     65.22,
-     "This is a garage."
+     56.55,
+     58.39,
+     "Don't use pins zero and one."
     ],
     [
-     65.77,
-     66.72,
-     "But it can't open."
+     58.84,
+     60.51,
+     "Your U S B cable needs them."
     ],
     [
-     67.47,
-     68.64,
-     "So add a motor."
+     60.77,
+     62.55,
+     "Or your upload can fail."
     ],
     [
-     69.21,
-     70.32,
-     "But I'm in the car!"
-    ],
-    [
-     71.07,
-     72.44,
-     "So add a remote."
-    ],
-    [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "14": {
-   "type": "FLAT ROBOT STORY",
-   "idea": "A pink piggy bank with a face: coins fall in but it can't count, an IR break-beam sensor (pin 2) at the slot counts every coin, but nobody can see the number, then an OLED screen (A4, A5) on its belly shows it.",
-   "hook": "this is a piggy bank. but it can't count.",
+   "type": "MARKETING",
+   "idea": "New Year's Eve, a paper list with old resolutions crossed out one by one (gym, diet, wake up at 5). The last line gets written: build a robot. A tab opens on TESTIT, lesson 1, one LED blinks like fireworks. No year numbers.",
+   "hook": "new year. new robot.",
    "lines": [
-    "This is a piggy bank.",
-    "But it can't count.",
-    "So add a sensor.",
-    "But it won't tell me!",
-    "So add a screen.",
-    "I'm rich!"
+    "New year. New robot.",
+    "Start with one light.",
+    "The lessons are free."
    ],
    "cut": [
     [
-     73.15,
-     74.33,
-     "This is a piggy bank."
+     63.19,
+     64.66,
+     "New year. New robot."
     ],
     [
-     74.76,
-     75.96,
-     "But it can't count."
+     65.07,
+     66.07,
+     "Start with one light."
     ],
     [
-     76.66,
-     77.95,
-     "So add a sensor."
+     66.54,
+     67.61,
+     "The lessons are free."
     ],
     [
-     78.7,
-     79.71,
-     "But it won't tell me!"
-    ],
-    [
-     80.42,
-     81.46,
-     "So add a screen."
-    ],
-    [
-     81.79,
-     82.63,
-     "I'm rich!"
-    ],
-    [
-     82.76,
-     84.98,
+     67.87,
+     70.09,
      "comment test it, I'll send you the guide."
     ]
    ]
