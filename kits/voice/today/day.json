@@ -1,358 +1,352 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "slots": {
   "2": {
    "type": "EDUCATIONAL",
-   "idea": "The little wave (~) printed next to pins 3, 5, 6, 9, 10, 11 of an Uno, shown huge: only those pins can do analogWrite() (PWM). Same LED on ~9 fades softly, on pin 8 it can only be on or off.",
-   "hook": "what is this little wave?",
+   "idea": "A black buzzer shown huge with the round white sticker over its hole: the sticker keeps water and dirt out while the board is washed at the factory. A finger peels it off and the sound waves get bigger. Not every buzzer has one.",
+   "hook": "why is there a sticker on your buzzer?",
    "lines": [
-    "See this little wave?",
-    "Only these pins can dim a light.",
-    "The others just go on and off."
+    "A sticker on your buzzer?",
+    "It's just for the factory.",
+    "Peel it off, and it gets louder."
    ],
    "cut": [
     [
      0,
-     1.06,
-     "See this little wave?"
+     1.34,
+     "A sticker on your buzzer?"
     ],
     [
-     2.02,
-     4.27,
-     "Only these pins can dim a light."
+     2.59,
+     3.85,
+     "It's just for the factory."
     ],
     [
-     5.06,
-     6.63,
-     "The others just go on and off."
+     4.75,
+     6.33,
+     "Peel it off, and it gets louder."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "3": {
    "type": "EDUCATIONAL",
-   "idea": "A DIP chip shown huge with the half-moon notch at one end: with the notch on the left, pin 1 is at the bottom left, and the pins count around. Put in the wrong way round, power hits the wrong legs and it can burn.",
-   "hook": "why is there a bite in this chip?",
+   "idea": "The HC-SR04 shown huge, its two silver cans look like eyes. One (T) sends out an ultrasonic click, the other (R) waits for the echo; the time gives the distance.",
+   "hook": "these are not eyes.",
    "lines": [
-    "Why this notch?",
-    "It shows where pin one is.",
-    "Turn it around, and it can burn."
+    "These are not eyes.",
+    "One shouts. One listens.",
+    "The echo gives the distance."
    ],
    "cut": [
     [
-     7.46,
-     8.45,
-     "Why this notch?"
+     6.97,
+     8.04,
+     "These are not eyes."
     ],
     [
-     8.82,
-     10.62,
-     "It shows where pin one is."
+     8.19,
+     10.27,
+     "One shouts. One listens."
     ],
     [
-     11.09,
-     13.05,
-     "Turn it around, and it can burn."
+     10.99,
+     12.52,
+     "The echo gives the distance."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "4": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A snowman with a face on a sunny lawn: he is melting, a temperature sensor (DHT22, pin 2) feels it, but he can't call for help, so a buzzer (pin 8) screams, the owner runs out with an umbrella and finds a puddle with a carrot.",
-   "hook": "this is a snowman. but he's melting.",
+   "idea": "A brown teddy bear with open arms and a sad face in a cosy blanket room: it can't hug, a servo (pin 9) closes the arms, but it never lets go and the kid's cat is squeezed, then a touch sensor (pin 2) on its belly: it hugs while you touch it and opens when you let go.",
+   "hook": "this is a teddy. but it can't hug.",
    "lines": [
-    "This is a snowman.",
-    "But he's melting.",
-    "So add a temperature sensor.",
-    "But he can't call for help!",
-    "So add a buzzer.",
-    "Too late!"
+    "This is a teddy bear.",
+    "But it can't hug.",
+    "So add a servo.",
+    "But it won't let go!",
+    "So add a touch sensor."
    ],
    "cut": [
     [
-     14.14,
-     15.28,
-     "This is a snowman."
+     13.33,
+     14.58,
+     "This is a teddy bear."
     ],
     [
-     15.72,
-     16.6,
-     "But he's melting."
+     14.89,
+     15.88,
+     "But it can't hug."
     ],
     [
-     16.97,
-     18.52,
-     "So add a temperature sensor."
+     16.27,
+     17.42,
+     "So add a servo."
     ],
     [
-     18.7,
-     20.1,
-     "But he can't call for help!"
+     17.78,
+     19.05,
+     "But it won't let go!"
     ],
     [
-     20.31,
-     21.32,
-     "So add a buzzer."
+     19.23,
+     20.89,
+     "So add a touch sensor."
     ],
     [
-     21.59,
-     22.42,
-     "Too late!"
-    ],
-    [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "6": {
    "type": "EDUCATIONAL",
-   "idea": "The tiny light marked L on an Uno, shown huge: it is wired to pin 13. digitalWrite(13, HIGH) makes it blink with nothing plugged in, so a first program needs no parts.",
-   "hook": "your board has a hidden light.",
+   "idea": "A rainbow of jumper wires. The same LED circuit is wired with red, then all pink, then all black: it works each time. Colours only help you: red for power and black for ground is a habit.",
+   "hook": "which wire colour is the right one?",
    "lines": [
-    "See the tiny letter L?",
-    "That light is on pin thirteen.",
-    "So it can blink with no parts."
+    "Which colour is right?",
+    "Any. The wire doesn't care.",
+    "The colours are for your eyes."
    ],
    "cut": [
     [
-     22.92,
-     24.22,
-     "See the tiny letter L?"
+     21.34,
+     22.52,
+     "Which colour is right?"
     ],
     [
-     24.6,
+     22.97,
+     24.58,
+     "Any. The wire doesn't care."
+    ],
+    [
+     24.72,
      26.31,
-     "That light is on pin thirteen."
+     "The colours are for your eyes."
     ],
     [
-     26.6,
-     28.35,
-     "So it can blink with no parts."
-    ],
-    [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "7": {
    "type": "EDUCATIONAL",
-   "idea": "The three wires of a small hobby servo (SG90) shown huge: brown is ground, red is 5V power, orange is the signal that tells it the angle.",
-   "hook": "why 3 wires?",
+   "idea": "A potentiometer (knob) shown huge with its three legs: the outer two go to 5V and GND, the middle one (wiper) slides along the track inside and gives every voltage in between to A0.",
+   "hook": "why does a knob have 3 legs?",
    "lines": [
-    "Why does a servo have three wires?",
-    "Brown is ground, red is power.",
-    "Orange tells it where to go."
+    "Why does a knob have three legs?",
+    "The outer two get power.",
+    "The middle one gives the answer."
    ],
    "cut": [
     [
-     28.95,
-     31.11,
-     "Why does a servo have three wires?"
+     26.78,
+     28.69,
+     "Why does a knob have three legs?"
     ],
     [
-     31.77,
-     33.71,
-     "Brown is ground, red is power."
+     28.97,
+     30.28,
+     "The outer two get power."
     ],
     [
-     34.05,
-     35.5,
-     "Orange tells it where to go."
+     30.51,
+     32.06,
+     "The middle one gives the answer."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "9": {
    "type": "MARKETING",
-   "idea": "Three doors or cards to choose from, each opens to the real TESTIT lesson circuit working: robot arm, radar, smart gate. The viewer picks one; all are free lessons on testitlab.xyz.",
-   "hook": "pick one: arm, radar or gate.",
+   "idea": "A dark LED and a beginner sweating over a simple circuit: the wire from the LED to GND is missing. The viewer gets two seconds to find it, then TESTIT's real card E201 MISSING GROUND appears, the wire goes in and the LED lights.",
+   "hook": "can you find the mistake?",
    "lines": [
-    "Robot arm, radar, or smart gate?",
-    "Pick one.",
-    "They're all free on Test It."
+    "No light. Why?",
+    "One wire is missing.",
+    "Test It tells you which one."
    ],
    "cut": [
     [
-     36.1,
-     38.51,
-     "Robot arm, radar, or smart gate?"
+     32.92,
+     33.93,
+     "No light. Why?"
     ],
     [
-     39.32,
-     39.91,
-     "Pick one."
+     34.37,
+     35.49,
+     "One wire is missing."
     ],
     [
-     40.33,
-     41.64,
-     "They're all free on Test It."
+     35.49,
+     37.19,
+     "Test It tells you which one."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "10": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A party clock with a face on New Year's Eve: it can't count, a 4-digit display counts down from 10, but everybody is dancing and nobody looks, so a buzzer (pin 8) beeps each second, 3, 2, 1, confetti. No year numbers.",
-   "hook": "this is a party clock. but it can't count.",
+   "idea": "A small potted sunflower in a dark room with one sunny spot that moves: the pot gets two wheels with motors and a driver, but it drives the wrong way into the shadow, then two light sensors (A0, A1) left and right steer it to the brighter side.",
+   "hook": "this is a plant. but it's in the dark.",
    "lines": [
-    "This is a party clock.",
-    "But it can't count.",
-    "So add a display.",
-    "But nobody's looking!",
-    "So add a buzzer.",
-    "Happy new year!"
+    "This is a plant.",
+    "But it's in the dark.",
+    "So add wheels.",
+    "But where's the sun?",
+    "So add two light sensors.",
+    "Found it!"
    ],
    "cut": [
     [
-     42.55,
-     43.87,
-     "This is a party clock."
+     37.94,
+     39.09,
+     "This is a plant."
     ],
     [
-     43.89,
-     45.19,
-     "But it can't count."
+     39.25,
+     40.29,
+     "But it's in the dark."
     ],
     [
-     45.52,
-     46.82,
-     "So add a display."
+     40.41,
+     41.46,
+     "So add wheels."
     ],
     [
-     47.17,
-     48.34,
-     "But nobody's looking!"
+     41.65,
+     42.91,
+     "But where's the sun?"
     ],
     [
-     48.7,
-     49.65,
-     "So add a buzzer."
+     43.18,
+     44.65,
+     "So add two light sensors."
     ],
     [
-     49.93,
-     50.85,
-     "Happy new year!"
+     44.85,
+     45.53,
+     "Found it!"
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "11": {
    "type": "EDUCATIONAL",
-   "idea": "A finger over the reset button of an Uno, everyone is scared their code gets deleted. Myth and truth: the program stays in the flash memory, reset only starts it again from setup().",
-   "hook": "this button does NOT delete your code.",
+   "idea": "The silver lid on an ESP32 module shown huge, it lifts off: under it sit the chip and its memory. The metal lid is a shield against radio noise, because the board has WiFi.",
+   "hook": "what's under this silver lid?",
    "lines": [
-    "Scared of this button?",
-    "It doesn't delete your code.",
-    "It just starts it again."
+    "What's under this silver lid?",
+    "The chip, and its memory.",
+    "The metal blocks radio noise."
    ],
    "cut": [
     [
-     51.33,
-     52.46,
-     "Scared of this button?"
+     45.96,
+     47.42,
+     "What's under this silver lid?"
     ],
     [
-     52.7,
-     54.11,
-     "It doesn't delete your code."
+     47.85,
+     49.37,
+     "The chip, and its memory."
     ],
     [
-     54.48,
-     55.92,
-     "It just starts it again."
+     49.71,
+     51.3,
+     "The metal blocks radio noise."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "12": {
    "type": "EDUCATIONAL",
-   "idea": "Pins 0 and 1 of an Uno, shown huge with RX and TX printed beside them: the USB connection to the computer uses the same two pins, so a part plugged in there can make an upload fail. Use pin 2 and up.",
-   "hook": "don't use these 2 pins.",
+   "idea": "A water-clear LED shown huge, everyone guesses white. It lights up red. The colour comes from the tiny chip inside, not from the plastic; coloured plastic just helps you tell them apart.",
+   "hook": "what colour is this LED?",
    "lines": [
-    "Don't use pins zero and one.",
-    "Your U S B cable needs them.",
-    "Or your upload can fail."
+    "This L E D is clear.",
+    "But it glows red!",
+    "The colour comes from inside."
    ],
    "cut": [
     [
-     56.55,
-     58.39,
-     "Don't use pins zero and one."
+     51.78,
+     53.5,
+     "This L E D is clear."
     ],
     [
-     58.84,
-     60.51,
-     "Your U S B cable needs them."
+     53.73,
+     55.06,
+     "But it glows red!"
     ],
     [
-     60.77,
-     62.55,
-     "Or your upload can fail."
+     55.38,
+     56.95,
+     "The colour comes from inside."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "14": {
    "type": "MARKETING",
-   "idea": "New Year's Eve, a paper list with old resolutions crossed out one by one (gym, diet, wake up at 5). The last line gets written: build a robot. A tab opens on TESTIT, lesson 1, one LED blinks like fireworks. No year numbers.",
-   "hook": "new year. new robot.",
+   "idea": "A browser with ten tutorial tabs, popcorn and a sleeping cursor: a lot watched, nothing built. The tabs close one by one, one stays: TESTIT, an LED blinks within seconds. Funny, not mean.",
+   "hook": "10 tutorials watched. 0 built.",
    "lines": [
-    "New year. New robot.",
-    "Start with one light.",
-    "The lessons are free."
+    "Ten tutorials watched.",
+    "Zero things built.",
+    "Open Test It, and try."
    ],
    "cut": [
     [
-     63.19,
-     64.66,
-     "New year. New robot."
+     57.85,
+     59.37,
+     "Ten tutorials watched."
     ],
     [
-     65.07,
-     66.07,
-     "Start with one light."
+     59.67,
+     60.92,
+     "Zero things built."
     ],
     [
-     66.54,
-     67.61,
-     "The lessons are free."
+     61.23,
+     62.67,
+     "Open Test It, and try."
     ],
     [
-     67.87,
-     70.09,
+     62.59,
+     64.81,
      "comment test it, I'll send you the guide."
     ]
    ]
