@@ -1,352 +1,358 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "slots": {
   "2": {
    "type": "EDUCATIONAL",
-   "idea": "A black buzzer shown huge with the round white sticker over its hole: the sticker keeps water and dirt out while the board is washed at the factory. A finger peels it off and the sound waves get bigger. Not every buzzer has one.",
-   "hook": "why is there a sticker on your buzzer?",
+   "idea": "A yellow hobby DC motor shown huge with its two metal tabs and no plus or minus printed on them: a battery spins it one way, the two wires are swapped and it spins the other way. That's why robots need a driver to go backwards.",
+   "hook": "which wire is plus?",
    "lines": [
-    "A sticker on your buzzer?",
-    "It's just for the factory.",
-    "Peel it off, and it gets louder."
+    "Which wire is plus?",
+    "On a motor, you choose.",
+    "Swap them, and it spins backwards."
    ],
    "cut": [
     [
-     0,
-     1.34,
-     "A sticker on your buzzer?"
+     0.02,
+     1.26,
+     "Which wire is plus?"
     ],
     [
-     2.59,
-     3.85,
-     "It's just for the factory."
+     1.98,
+     3.3,
+     "On a motor, you choose."
     ],
     [
-     4.75,
-     6.33,
-     "Peel it off, and it gets louder."
+     4.96,
+     6.89,
+     "Swap them, and it spins backwards."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "3": {
    "type": "EDUCATIONAL",
-   "idea": "The HC-SR04 shown huge, its two silver cans look like eyes. One (T) sends out an ultrasonic click, the other (R) waits for the echo; the time gives the distance.",
-   "hook": "these are not eyes.",
+   "idea": "A blue DHT11 sensor shown huge with its grid of slots: air flows in, inside sit a humidity sensor and a temperature sensor. Fingers covering the holes make it slow.",
+   "hook": "why is this sensor full of holes?",
    "lines": [
-    "These are not eyes.",
-    "One shouts. One listens.",
-    "The echo gives the distance."
+    "Why is it full of holes?",
+    "The air has to get in.",
+    "It feels heat, and water in the air."
    ],
    "cut": [
     [
-     6.97,
-     8.04,
-     "These are not eyes."
+     7.53,
+     8.9,
+     "Why is it full of holes?"
     ],
     [
-     8.19,
-     10.27,
-     "One shouts. One listens."
+     9.6,
+     11.07,
+     "The air has to get in."
     ],
     [
-     10.99,
-     12.52,
-     "The echo gives the distance."
+     11.73,
+     14.48,
+     "It feels heat, and water in the air."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "4": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A brown teddy bear with open arms and a sad face in a cosy blanket room: it can't hug, a servo (pin 9) closes the arms, but it never lets go and the kid's cat is squeezed, then a touch sensor (pin 2) on its belly: it hugs while you touch it and opens when you let go.",
-   "hook": "this is a teddy. but it can't hug.",
+   "idea": "A sad purple snail on a garden path, a race flag far away and an ant overtakes it: a motor with a driver and wheels make it fast, but it drives straight into a flower pot, then a second motor lets it steer and it wins the race.",
+   "hook": "this is a snail. but it's too slow.",
    "lines": [
-    "This is a teddy bear.",
-    "But it can't hug.",
-    "So add a servo.",
-    "But it won't let go!",
-    "So add a touch sensor."
+    "This is a snail.",
+    "But it's too slow.",
+    "So add a motor.",
+    "But it can't steer!",
+    "So add one more.",
+    "We won!"
    ],
    "cut": [
     [
-     13.33,
-     14.58,
-     "This is a teddy bear."
+     15.46,
+     16.58,
+     "This is a snail."
     ],
     [
-     14.89,
-     15.88,
-     "But it can't hug."
+     16.91,
+     18.06,
+     "But it's too slow."
     ],
     [
-     16.27,
-     17.42,
-     "So add a servo."
+     18.52,
+     19.51,
+     "So add a motor."
     ],
     [
-     17.78,
-     19.05,
-     "But it won't let go!"
+     19.74,
+     21.0,
+     "But it can't steer!"
     ],
     [
-     19.23,
-     20.89,
-     "So add a touch sensor."
+     21.44,
+     22.55,
+     "So add one more."
     ],
     [
-     62.59,
-     64.81,
+     22.99,
+     23.76,
+     "We won!"
+    ],
+    [
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "6": {
    "type": "EDUCATIONAL",
-   "idea": "A rainbow of jumper wires. The same LED circuit is wired with red, then all pink, then all black: it works each time. Colours only help you: red for power and black for ground is a habit.",
-   "hook": "which wire colour is the right one?",
+   "idea": "A diode shown huge with the silver ring at one end: current runs in on the plain side and out at the ring. From the other side it is stopped like at a one-way street.",
+   "hook": "see this silver ring?",
    "lines": [
-    "Which colour is right?",
-    "Any. The wire doesn't care.",
-    "The colours are for your eyes."
+    "See this silver ring?",
+    "It's a one way street.",
+    "The current comes out at the ring."
    ],
    "cut": [
     [
-     21.34,
-     22.52,
-     "Which colour is right?"
+     24.38,
+     25.64,
+     "See this silver ring?"
     ],
     [
-     22.97,
-     24.58,
-     "Any. The wire doesn't care."
+     25.95,
+     27.25,
+     "It's a one way street."
     ],
     [
-     24.72,
-     26.31,
-     "The colours are for your eyes."
+     27.66,
+     29.25,
+     "The current comes out at the ring."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "7": {
    "type": "EDUCATIONAL",
-   "idea": "A potentiometer (knob) shown huge with its three legs: the outer two go to 5V and GND, the middle one (wiper) slides along the track inside and gives every voltage in between to A0.",
-   "hook": "why does a knob have 3 legs?",
+   "idea": "An Uno shown huge with its two power plugs: the square USB one connects to the computer and gives 5V, the round black one takes a battery or adapter (7 to 12V), so the robot can drive away without a cable.",
+   "hook": "why 2 power plugs?",
    "lines": [
-    "Why does a knob have three legs?",
-    "The outer two get power.",
-    "The middle one gives the answer."
+    "Why two power plugs?",
+    "The square one is for your computer.",
+    "The round one sets your robot free."
    ],
    "cut": [
     [
-     26.78,
-     28.69,
-     "Why does a knob have three legs?"
+     29.87,
+     31.23,
+     "Why two power plugs?"
     ],
     [
-     28.97,
-     30.28,
-     "The outer two get power."
+     31.69,
+     33.35,
+     "The square one is for your computer."
     ],
     [
-     30.51,
-     32.06,
-     "The middle one gives the answer."
+     33.62,
+     35.34,
+     "The round one sets your robot free."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "9": {
    "type": "MARKETING",
-   "idea": "A dark LED and a beginner sweating over a simple circuit: the wire from the LED to GND is missing. The viewer gets two seconds to find it, then TESTIT's real card E201 MISSING GROUND appears, the wire goes in and the LED lights.",
-   "hook": "can you find the mistake?",
+   "idea": "An LED drawn with its short leg to the resistor and pin and its long leg to GND. The viewer gets two seconds to guess. It stays dark; in TESTIT the two wires are swapped and it lights.",
+   "hook": "will this LED light up?",
    "lines": [
-    "No light. Why?",
-    "One wire is missing.",
-    "Test It tells you which one."
+    "Will this L E D light up?",
+    "No. It's backwards.",
+    "On Test It, just swap the wires."
    ],
    "cut": [
     [
-     32.92,
-     33.93,
-     "No light. Why?"
+     36.02,
+     37.83,
+     "Will this L E D light up?"
     ],
     [
-     34.37,
-     35.49,
-     "One wire is missing."
+     38.5,
+     39.95,
+     "No. It's backwards."
     ],
     [
-     35.49,
-     37.19,
-     "Test It tells you which one."
+     40.22,
+     42.35,
+     "On Test It, just swap the wires."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "10": {
    "type": "FLAT ROBOT STORY",
-   "idea": "A small potted sunflower in a dark room with one sunny spot that moves: the pot gets two wheels with motors and a driver, but it drives the wrong way into the shadow, then two light sensors (A0, A1) left and right steer it to the brighter side.",
-   "hook": "this is a plant. but it's in the dark.",
+   "idea": "A lunch box with a face in an office fridge: bite by bite the sandwich disappears, a scale (load cell with HX711) notices every gram, but the owner is at the desk, then a buzzer (pin 8) screams and the thief, a small raccoon in a tie, drops the sandwich.",
+   "hook": "this is my lunch. but someone eats it.",
    "lines": [
-    "This is a plant.",
-    "But it's in the dark.",
-    "So add wheels.",
-    "But where's the sun?",
-    "So add two light sensors.",
-    "Found it!"
+    "This is my lunch.",
+    "But someone keeps eating it.",
+    "So add a scale.",
+    "But I'm not here!",
+    "So add an alarm.",
+    "Caught you!"
    ],
    "cut": [
     [
-     37.94,
-     39.09,
-     "This is a plant."
+     43.1,
+     44.16,
+     "This is my lunch."
     ],
     [
-     39.25,
-     40.29,
-     "But it's in the dark."
+     44.53,
+     46.03,
+     "But someone keeps eating it."
     ],
     [
-     40.41,
-     41.46,
-     "So add wheels."
+     46.44,
+     47.57,
+     "So add a scale."
     ],
     [
-     41.65,
-     42.91,
-     "But where's the sun?"
+     48.03,
+     49.05,
+     "But I'm not here!"
     ],
     [
-     43.18,
-     44.65,
-     "So add two light sensors."
+     49.3,
+     50.43,
+     "So add an alarm."
     ],
     [
-     44.85,
-     45.53,
-     "Found it!"
+     50.75,
+     51.51,
+     "Caught you!"
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "11": {
    "type": "EDUCATIONAL",
-   "idea": "The silver lid on an ESP32 module shown huge, it lifts off: under it sit the chip and its memory. The metal lid is a shield against radio noise, because the board has WiFi.",
-   "hook": "what's under this silver lid?",
+   "idea": "An infrared receiver (the black dome that reads a remote) shown huge: to our eyes it is black, but infrared light goes straight through, while most other light stays out, so the sensor isn't distracted.",
+   "hook": "why is this lens black?",
    "lines": [
-    "What's under this silver lid?",
-    "The chip, and its memory.",
-    "The metal blocks radio noise."
+    "Why is this lens black?",
+    "It's only black to you.",
+    "Infrared light goes right through."
    ],
    "cut": [
     [
-     45.96,
-     47.42,
-     "What's under this silver lid?"
+     51.93,
+     53.32,
+     "Why is this lens black?"
     ],
     [
-     47.85,
-     49.37,
-     "The chip, and its memory."
+     53.94,
+     55.17,
+     "It's only black to you."
     ],
     [
-     49.71,
-     51.3,
-     "The metal blocks radio noise."
+     55.58,
+     57.37,
+     "Infrared light goes right through."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "12": {
    "type": "EDUCATIONAL",
-   "idea": "A water-clear LED shown huge, everyone guesses white. It lights up red. The colour comes from the tiny chip inside, not from the plastic; coloured plastic just helps you tell them apart.",
-   "hook": "what colour is this LED?",
+   "idea": "A blue relay cube shown huge, its side becomes glass: a coil becomes a magnet, pulls a small metal arm and click. The Arduino side and the motor side never touch. Low voltage only, no mains.",
+   "hook": "why does this box click?",
    "lines": [
-    "This L E D is clear.",
-    "But it glows red!",
-    "The colour comes from inside."
+    "Why does this box click?",
+    "A magnet pulls a tiny switch.",
+    "So a small pin can start a big motor."
    ],
    "cut": [
     [
-     51.78,
-     53.5,
-     "This L E D is clear."
+     57.87,
+     59.4,
+     "Why does this box click?"
     ],
     [
-     53.73,
-     55.06,
-     "But it glows red!"
+     59.89,
+     61.85,
+     "A magnet pulls a tiny switch."
     ],
     [
-     55.38,
-     56.95,
-     "The colour comes from inside."
+     62.06,
+     64.13,
+     "So a small pin can start a big motor."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]
   },
   "14": {
    "type": "MARKETING",
-   "idea": "A browser with ten tutorial tabs, popcorn and a sleeping cursor: a lot watched, nothing built. The tabs close one by one, one stays: TESTIT, an LED blinks within seconds. Funny, not mean.",
-   "hook": "10 tutorials watched. 0 built.",
+   "idea": "A cat walks over a desk with a breadboard, an elbow bumps the table, wires pop out like popcorn. Wipe to TESTIT: the same circuit, the cat walks over the keyboard and every wire stays. Funny.",
+   "hook": "every. single. wire.",
    "lines": [
-    "Ten tutorials watched.",
-    "Zero things built.",
-    "Open Test It, and try."
+    "Someone bumped the table.",
+    "Every wire fell out.",
+    "On Test It, they stay."
    ],
    "cut": [
     [
-     57.85,
-     59.37,
-     "Ten tutorials watched."
+     64.87,
+     66.26,
+     "Someone bumped the table."
     ],
     [
-     59.67,
-     60.92,
-     "Zero things built."
+     66.6,
+     67.96,
+     "Every wire fell out."
     ],
     [
-     61.23,
-     62.67,
-     "Open Test It, and try."
+     68.32,
+     69.8,
+     "On Test It, they stay."
     ],
     [
-     62.59,
-     64.81,
+     69.72,
+     71.94,
      "comment test it, I'll send you the guide."
     ]
    ]

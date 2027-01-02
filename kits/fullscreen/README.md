@@ -11,6 +11,7 @@ Work in a copy outside the repo; don't commit frames or music.
 - Educational: 4 of 12 above 800 views. The winners explain one small thing everybody has seen: LED flat side 2051, why 1023 1195, breadboard gap 1172, capacitor stripe 841. One idea, shown huge from the first frame.
 - Marketing: 3 of 8 above 1100: a choice or a picture people know (how many of these parts do you own 1258, which board would you pick 1243, LED graveyard 1138).
 - Robot stories: 0 of 23 above 232.
+- Update 2027-01-02 (the 20 Reels of 12-31 and 01-01): educational 6 of 12 above 900 (knob's three legs 1567, servo's three wires 1502, chip notch 1471, wire colours 1378, clear LED 1321, reset button 912). A visible feature of ONE part and "why?" works best. Marketing best 217, robot stories best 178.
 
 ## What works (numbers of 2026-12-26, 11:20 UTC)
 Small samples, and the Reels of 12-25 were only 12 to 27 hours old. Trust the direction, not the exact numbers. Views per Reel:
